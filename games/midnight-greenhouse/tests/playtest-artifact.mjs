@@ -32,7 +32,7 @@ try {
 </body>
 </html>
 `);
-  await writeFile(join(staging, 'PLAYTEST.txt'), `NHÀ KÍNH SAU NỬA ĐÊM · GH-RETRO-01 V2
+  await writeFile(join(staging, 'PLAYTEST.txt'), `NHÀ KÍNH SAU NỬA ĐÊM · GH-MOONWATER-01 V2
 PR head: ${head}
 Built from: ${revision}
 

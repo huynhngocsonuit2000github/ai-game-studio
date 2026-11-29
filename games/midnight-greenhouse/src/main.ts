@@ -617,7 +617,7 @@ async function start() {
         ${puzzle ? '<p id="puzzle-rule" class="terrain-status"></p>' : ''}
         ${content.level.zone ? '<p id="terrain-status" class="terrain-status"></p>' : ''}
         <div id="keeper-hud" class="keeper-hud" hidden>
-          <span id="keeper-status"></span><meter id="keeper-health" min="0" aria-label="Sức bền boss"></meter>
+          <span id="keeper-status"></span><span class="boss-health-track"><meter id="keeper-health" min="0" aria-label="Sức bền boss"></meter></span>
         </div>
         <p id="readout" class="readout" role="status"></p>
       </div></div>
@@ -742,7 +742,7 @@ function updateHud(game: Garden) {
   if (puzzle) renderText(byId('puzzle-rule'), `${game.placements}/${puzzle.maxPlacements} lượt trồng · ${puzzle.objective}`);
   if (content.level.zone) renderText(byId('terrain-status'), Array.from({ length: LANES }, (_, lane) => {
     const { fog, tide, warning } = game.terrain(lane);
-    return fog ? `Sương · luống ${lane + 1}` : tide ? `Ngập · luống ${lane + 1}`
+    return fog ? `◌ Sương · luống ${lane + 1}` : tide ? `≈ Ngập · luống ${lane + 1}`
       : warning ? `Luống ${lane + 1} ngập sau ${seconds(warning - game.now)} giây` : '';
   }).filter(Boolean).join(' · '));
   const keeper = game.keeper ?? game.koi;
@@ -796,6 +796,14 @@ function updateHud(game: Garden) {
     button.style.setProperty('--cooldown', String(remaining / (card.placementCooldownSeconds * HZ)));
     renderText(button.querySelector('.card-state')!, remaining ? `${seconds(remaining)}s` : status.replaceAll('.', ''));
   });
+  if (selection === 'conductor') {
+    const card = game.cards.get(selection);
+    if (card) {
+      const recharge = game.plants.find((plant) => plant.card.id === selection && plant.ready > game.now);
+      renderText(byId('card-help'), cardDescription(card, content)
+        + (recharge ? ` Tia hồi sau ${seconds(recharge.ready - game.now)} giây.` : ''));
+    }
+  }
   tileNodes.forEach((button, index) => {
     const lane = Math.floor(index / COLUMNS), col = index % COLUMNS;
     const plant = game.plants.find((unit) => unit.lane === lane && unit.col === col);

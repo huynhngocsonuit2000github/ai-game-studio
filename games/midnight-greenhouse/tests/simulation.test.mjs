@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { URL } from "node:url";
-import { ticks } from '../dist/content.js';
+import { rankedCard, ticks } from '../dist/content.js';
 import { bodyMotion, enemyPose, frameOf, plantPose, poseFrame } from '../dist/motion.js';
 import { Save } from '../dist/save.js';
 import { Garden } from '../dist/simulation.js';
@@ -534,4 +534,64 @@ test('nursery reward is derived once, validates purchases, and preserves denied 
     if (previousMedia) Object.defineProperty(globalThis, 'matchMedia', previousMedia);
     else delete globalThis.matchMedia;
   }
+});
+
+test('rank snapshots change real damage and HP without contaminating fixed puzzle cards', () => {
+  const scenario = durable(campaign.raincourt);
+  const fernBase = scenario.cards.find(({ id }) => id === 'fern');
+  for (const rank of [1, 2, 3]) {
+    const card = rankedCard(fernBase, rank, nursery);
+    assert.ok(Object.isFrozen(card));
+    const garden = new Garden({ ...scenario, cards: [card] });
+    const fern = put(garden, 'fern', 0, 1);
+    finish(garden, garden.prep);
+    const target = enemy(garden, 'walker', 0, 5.8);
+    finish(garden, garden.prep + ticks(1));
+    assert.equal(target.spec.hp - target.hp, [28, 30, 32][rank - 1]);
+    assert.equal(fern.card.rank, rank);
+  }
+  const anchorBase = campaign['moon-canal'].cards.find(({ id }) => id === 'anchor');
+  assert.equal(rankedCard(anchorBase, 3, nursery).hp, 389);
+  assert.equal(rankedCard(anchorBase, 3, nursery).protectTiles, 2.35);
+  assert.equal(campaign['dry-foot'].cards.find(({ id }) => id === 'anchor').hp, 330);
+  assert.equal(fernBase.damage, 28);
+});
+
+test('tide slows recovery in flooded tiles only and an Anchor restores the normal rate', () => {
+  const basis = durable(campaign['moon-canal']);
+  const planted = (protectedByAnchor) => {
+    const garden = new Garden(basis);
+    const attacker = put(garden, 'fern', 1, 3);
+    if (protectedByAnchor) put(garden, 'anchor', 1, 4);
+    finish(garden, ticks(17) - 1);
+    attacker.ready = garden.now + ticks(5);
+    step(garden, 30);
+    return { time: attacker.ready, flooded: garden.flooded(1, 3.5) };
+  };
+  assert.deepEqual(planted(true), { time: ticks(22) - 1, flooded: true });
+  assert.deepEqual(planted(false), { time: ticks(22) + 8, flooded: true });
+});
+
+test('clearing every puzzle enemy still fails when the teaching objective is missed', () => {
+  const garden = new Garden(campaign['dry-foot']);
+  put(garden, 'fern', 2, 0);
+  finish(garden, ticks(4));
+  put(garden, 'fern', 2, 1);
+  for (let i = 0; i < ticks(100) && !garden.result; i++) garden.step();
+  assert.equal(garden.core, 3);
+  assert.equal(garden.enemies.length, 0);
+  assert.equal(garden.result, 'defeat');
+  assert.equal(garden.puzzleFailure, campaign['dry-foot'].level.puzzle.objective);
+});
+
+test('Cá Kính shows its restrained pose when Gai Cuộn actually slows it', () => {
+  const garden = new Garden(durable(campaign['glass-koi']));
+  put(garden, 'bramble', 2, 4);
+  finish(garden, garden.prep);
+  const koi = enemy(garden, 'glass-koi', 2, 5.8);
+  step(garden, 9);
+  assert.ok(koi.slowedUntil > garden.now);
+  step(garden, 14);
+  assert.equal(enemyPose(koi, garden).clip, 'restrained');
+  assert.equal(koi.rootedUntil, 0);
 });

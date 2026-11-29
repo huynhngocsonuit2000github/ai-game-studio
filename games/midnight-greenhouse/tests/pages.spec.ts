@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
@@ -469,4 +469,22 @@ test('chapter prep retains six distinct slots and a loan stays rank one until un
   await page.locator('#fullscreen').click();
   await expect(page.locator('#fullscreen')).toHaveAttribute('aria-pressed', 'false');
   expect(errors).toEqual([]);
+});
+
+
+test('packages the exact tested Pages build as a playable review ZIP', async ({ request }, testInfo) => {
+  const studio = fileURLToPath(new URL('../../..', import.meta.url));
+  const assembled = resolve(studio, 'deployment/dist/games/midnight-greenhouse');
+  const bundle = testInfo.outputPath('midnight-greenhouse-moonwater.zip');
+  const event = process.env.GITHUB_EVENT_PATH;
+  execFileSync(process.execPath, [
+    fileURLToPath(new URL('playtest-artifact.mjs', import.meta.url)), assembled, bundle,
+    ...(event && existsSync(event) ? [event] : []),
+  ], { cwd: studio });
+  execFileSync('unzip', ['-tq', bundle]);
+  const contents = execFileSync('unzip', ['-p', bundle, 'games/midnight-greenhouse/content.json'], { encoding: 'utf8' });
+  expect(Object.keys(JSON.parse(contents))).toHaveLength(13);
+  const served = await request.get(game.replace('index.html', 'content.json'));
+  expect(served.ok()).toBe(true);
+  expect(await served.text()).toBe(contents);
 });

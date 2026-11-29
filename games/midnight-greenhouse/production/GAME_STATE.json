@@ -104,7 +104,7 @@
       "kind": "level",
       "intendedBehavior": "Use a loaned Lamp to reveal fog and hold the line through a Digger tunnel.",
       "implementation": "implemented",
-      "publicAvailability": "unknown",
+      "publicAvailability": "public",
       "acceptance": "pending",
       "evidence": [
         "design/expansion-moonwater/EXPANSION.md",
@@ -114,8 +114,11 @@
       "acceptanceEvidence": [],
       "artifactCheck": {
         "target": "assembled-pages",
-        "result": "NOT_RUN",
-        "evidence": []
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md",
+          "tests/pages.spec.ts"
+        ]
       }
     },
     {
@@ -123,7 +126,7 @@
       "kind": "level",
       "intendedBehavior": "Maintain sight as fog moves and stop Parasol and Drummer pressure.",
       "implementation": "implemented",
-      "publicAvailability": "unknown",
+      "publicAvailability": "public",
       "acceptance": "pending",
       "evidence": [
         "design/expansion-moonwater/EXPANSION.md",
@@ -133,8 +136,11 @@
       "acceptanceEvidence": [],
       "artifactCheck": {
         "target": "assembled-pages",
-        "result": "NOT_RUN",
-        "evidence": []
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md",
+          "tests/pages.spec.ts"
+        ]
       }
     },
     {
@@ -142,7 +148,7 @@
       "kind": "level",
       "intendedBehavior": "Hold both fog lanes and break up the carrier and drum groups.",
       "implementation": "implemented",
-      "publicAvailability": "unknown",
+      "publicAvailability": "public",
       "acceptance": "pending",
       "evidence": [
         "design/expansion-moonwater/EXPANSION.md",
@@ -152,8 +158,11 @@
       "acceptanceEvidence": [],
       "artifactCheck": {
         "target": "assembled-pages",
-        "result": "NOT_RUN",
-        "evidence": []
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md",
+          "tests/pages.spec.ts"
+        ]
       }
     },
     {
@@ -161,7 +170,7 @@
       "kind": "level",
       "intendedBehavior": "Protect attackers with the loaned Anchor as tide and Skaters enter.",
       "implementation": "implemented",
-      "publicAvailability": "unknown",
+      "publicAvailability": "public",
       "acceptance": "pending",
       "evidence": [
         "design/expansion-moonwater/EXPANSION.md",
@@ -171,8 +180,11 @@
       "acceptanceEvidence": [],
       "artifactCheck": {
         "target": "assembled-pages",
-        "result": "NOT_RUN",
-        "evidence": []
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md",
+          "tests/pages.spec.ts"
+        ]
       }
     },
     {
@@ -180,7 +192,7 @@
       "kind": "level",
       "intendedBehavior": "Use the loaned Conductor with Orchid and route water under staggered tide.",
       "implementation": "implemented",
-      "publicAvailability": "unknown",
+      "publicAvailability": "public",
       "acceptance": "pending",
       "evidence": [
         "design/expansion-moonwater/EXPANSION.md",
@@ -190,8 +202,11 @@
       "acceptanceEvidence": [],
       "artifactCheck": {
         "target": "assembled-pages",
-        "result": "NOT_RUN",
-        "evidence": []
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md",
+          "tests/pages.spec.ts"
+        ]
       }
     },
     {
@@ -199,7 +214,7 @@
       "kind": "level",
       "intendedBehavior": "Read both Cá Kính phases and defend the marked surface lane.",
       "implementation": "implemented",
-      "publicAvailability": "unknown",
+      "publicAvailability": "public",
       "acceptance": "pending",
       "evidence": [
         "design/expansion-moonwater/EXPANSION.md",
@@ -209,8 +224,11 @@
       "acceptanceEvidence": [],
       "artifactCheck": {
         "target": "assembled-pages",
-        "result": "NOT_RUN",
-        "evidence": []
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md",
+          "tests/pages.spec.ts"
+        ]
       }
     },
     {
@@ -218,7 +236,7 @@
       "kind": "feature",
       "intendedBehavior": "Solve four rank-one puzzles with fixed loadouts, limits and individual objectives.",
       "implementation": "implemented",
-      "publicAvailability": "unknown",
+      "publicAvailability": "public",
       "acceptance": "pending",
       "evidence": [
         "design/expansion-moonwater/QA.md",
@@ -228,8 +246,11 @@
       "acceptanceEvidence": [],
       "artifactCheck": {
         "target": "assembled-pages",
-        "result": "NOT_RUN",
-        "evidence": []
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md",
+          "tests/pages.spec.ts"
+        ]
       }
     },
     {
@@ -237,7 +258,7 @@
       "kind": "feature",
       "intendedBehavior": "Derive Hạt Ươm from best contiguous clears and carry persisted ranks into new campaign matches.",
       "implementation": "implemented",
-      "publicAvailability": "unknown",
+      "publicAvailability": "public",
       "acceptance": "pending",
       "evidence": [
         "design/expansion-moonwater/NURSERY.md",
@@ -247,16 +268,19 @@
       "acceptanceEvidence": [],
       "artifactCheck": {
         "target": "assembled-pages",
-        "result": "NOT_RUN",
-        "evidence": []
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md",
+          "tests/pages.spec.ts"
+        ]
       }
     }
   ],
   "knownGaps": [
     "Physical phone, Firefox, Safari, assistive technology, human audio mix and Producer playtest pending",
-    "Sharp animation and combat readability change awaits manual merge. GitHub Actions confirmed the baseline marker and route. A direct Cloud request was blocked",
     "reports/RETRO_QA.md",
-    "GH-MOONWATER-01 v2 hosted checks, manual merge, candidate deployment and Producer acceptance pending."
+    "GH-MOONWATER-01 v2 hosted checks, manual merge, candidate deployment and Producer acceptance pending.",
+    "The complete runtime is 16.90 MiB. The older total-runtime target is 15 MiB."
   ],
   "save": {
     "schema": "midnight-greenhouse.retro.progress",

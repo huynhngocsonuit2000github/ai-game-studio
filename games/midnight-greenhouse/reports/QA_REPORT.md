@@ -223,4 +223,40 @@ Cá Kính first warns after the phase-change pose has played for 1.3 seconds. Su
 
 ### Evidence status
 
-Local strict TypeScript and 31 simulation checks passed. The checked routes cover manual stage pressure, legal rank-one placements, both bosses' telegraphs and cleanup, early victory records, puzzle separation, legacy credits, all nine rank costs and caps, invalid ledger reads and denied writes. Browser, performance, release artifact and hosted candidate evidence follow in this record after observation. Producer acceptance and merge are pending. A direct request to the public revision marker was blocked by HTTP 403 from Cloud.
+Local strict TypeScript and 35 simulation checks passed. The checked routes cover manual stage pressure, legal rank-one placements, both bosses' telegraphs and cleanup, early victory records, puzzle separation, legacy credits, all nine rank costs and caps, invalid ledger reads and denied writes. The browser, performance and artifact checks below use the configured Pages project subpath. Producer acceptance and merge are pending. A direct request to the public revision marker was blocked by HTTP 403 from Cloud.
+
+### Browser tests and artifact
+
+| Requirement | Observation |
+| --- | --- |
+| MW01, MW09 | The canonical Pages assembly served the game via Game Library and direct entry at `/ai-game-studio/games/midnight-greenhouse/index.html`. The fresh browser campaign used every next-stage action, reached Trăng soi nhà kính, reloaded all nine earned levels and returned to Game Library. Asset and console observations were clear on those routes. The candidate keeps 32 calibrated tiles and Chrome fullscreen. |
+| MW02, N1 | All nine stages passed with legal rank-one simulation routes and browser DOM actions. Browser time was accelerated for the whole-campaign regression. Đèn Đầu Ngõ and Bờ Trăng Lên also won at normal speed with 3/3 Hạt Tim, respectively 4:30 on 1280×720 Chromium and 4:37 on emulated 844×390 touch. The two Sân Mưa replays produced 2/3 and 3/3 core. |
+| MW03, N3 | Same-origin Chromium rollback to the exact `9218e5e` game showed the original three levels and preserved the original save bytes and ranks ledger. Returning to Moonwater restored the purchased rank. Two real tabs queued the same expected-rank buy and charged 18 once. Unit checks cover denied writes, corrupt ledgers, missing predecessors, legacy/retro overlap, 378 maximum entitlement and no replay or puzzle rewards. |
+| MW04, MW05, MW06 | Source-stage routes and focused tests cover the fog reveal and tunnel surface, actual tide slowdown and Anchor recovery, cap on arc transfers, eligible damage, drum, Parasol, carrier cleanup and scaled hatch, Skater and both Cá Kính phases. The boss route shows adjacent lane choice, fixed 1.8-second signal and real surfaced position. |
+| MW07 | The built manifest registers 54 clips across the nine new units. Canvas traces from actual games recorded multiple frames in the emitted pose rows, including Lamp pulse, Digger tunnel and surface, Skater glide, Conductor spark, and Cá Kính walk, signal, dive, surface, bite, phase, hurt and fall. Its restrained state is covered by a real Gai Cuộn slow in the simulation test. Full, frozen and essential motion paths keep gameplay time and controls. |
+| MW08 | All four puzzles passed and failed with normal browser buttons under a controlled clock. A focused dry-foot case clears every enemy with full core and still fails the unfulfilled protection objective. Retrying creates a fresh board and placement count. |
+| N2, N4 | Verified title, map and prep entry, six different deck slots, locked plants and the loan rule. The rank purchase persisted across reload. Sân Mưa's Bình Hứng Mưa at Bậc 2 deposited 20 Ánh Hạt. Snapshot tests verify real hit amounts at all three Fern ranks and scaled Anchor health. Puzzles use their base stats. |
+
+The normal assembled test suite builds a standalone ZIP into the browser evidence artifact and tests its integrity and 13 included scenarios. Its contents record the PR head and the checkout revision tested by GitHub Actions. The standalone entry uses a local HTTP server as described in its PLAYTEST.txt.
+
+### Motion clips
+
+- Vườn Đom Đóm at 1920×1080 shows Đèn reveal, Nấm Đào surfacing, Nấm Dù absorbing a real lob and Nấm Trống's mallet. [Grove combat](motion/moonwater-grove.mp4)
+- Mương Trăng at 844×390 shows a tide warning, real flooding, Skater glide, Anchor bracing and a separate Tia Sét Qua Hai Luống fight with a real cross-lane transfer. [Canal combat](motion/moonwater-canal.mp4)
+- Cá Kính shows approach, phase transition, warning and submerge, adjacent-lane surface, contact, and defeat. The first part of each replay was advanced to the sample window before the live browser recording. [Boss combat](motion/moonwater-koi-combat.mp4)
+- The nursery recording shows the price and numeric preview, confirmed purchase, browser reload, restored rank and the actual 20-credit drop in Sân Mưa. [Nursery purchase and payout](motion/moonwater-nursery.mp4)
+
+### Frame time and transfer
+
+Measured display-frame intervals on Cloud Chromium during the same late Đài Chớp window, simulation seconds 267–298 including prep, with each revision's legal route. Both used the same software environment with other candidate checks running on the host.
+
+| Browser viewport | Main `9218e5e` p95 | Moonwater p95 |
+| --- | ---: | ---: |
+| 1280×720 | 33.3 ms | 16.8 ms |
+| 1920×1080 | 50.0 ms | 33.4 ms |
+
+The separate emulated touch Bờ Trăng Lên run measured 16.8 ms p95 in its late section. Cá Kính measured 33.4 ms p95 while recording the late fight at 1280×720. The new media adds 4.50 MiB over the existing sharp assets, with original first-stage media loaded independently. The complete runtime is 16.90 MiB against the older 15 MiB target. Physical Android, Firefox, Safari, assistive technology and a subjective audio mix check are pending. The recordings use Chromium.
+
+### Deployment and acceptance
+
+PR #42 is the review route. Candidate build and checks are tracked there. The approved public development preview follows manual merge. The direct live marker request returned HTTP 403 from Cloud, and no Moonwater deployment is recorded. Producer playtest acceptance and final release remain pending.

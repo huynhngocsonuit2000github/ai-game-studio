@@ -694,11 +694,11 @@ export class Garden {
       this.nextAmbient += ticks(rules.ambientEverySeconds);
     }
     this.updateValves();
-    this.updateTerrain();
+    if (this.content.level.zone) this.updateTerrain();
     this.schedule();
     for (const enemy of this.enemies) this.move(enemy);
     for (const enemy of this.enemies) this.heal(enemy);
-    for (const plant of this.plants) this.plantTerrain(plant);
+    if (this.content.level.zone) for (const plant of this.plants) this.plantTerrain(plant);
     for (const plant of this.plants) this.act(plant);
     while (this.shots[0]?.at <= this.now) {
       const shot = this.shots.shift();

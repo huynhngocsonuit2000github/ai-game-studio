@@ -513,8 +513,7 @@ export class Painter {
         const tinted = unit.hidden || unit.phaseTwo;
         if (tinted) ctx.save();
         if (unit.hidden) {
-          ctx.globalAlpha = .28;
-          ctx.filter = 'brightness(.25)';
+          ctx.globalAlpha = .20;
         } else if (unit.phaseTwo) ctx.filter = 'saturate(1.6) hue-rotate(31deg)';
         this.sprite(unit.id, unit.x, lane, pose, reduced, unit.hostile);
         if (tinted) ctx.restore();

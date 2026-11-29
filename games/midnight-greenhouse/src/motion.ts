@@ -211,7 +211,9 @@ export function enemyPose(enemy: Enemy, game: Garden): Pose {
     if (acted < 11) return animation('bite', acted + 9);
     if (hurt < 13) return animation('hurt', hurt);
     if (id === 'parasol' && (enemy.foldedUntil ?? 0) > now) return animation('folded', now - enemy.braced);
-    if (enemy.rootedUntil > now || enemy.stunnedUntil > now) return animation('restrained', now + enemy.id * 7);
+    if (enemy.rootedUntil > now || enemy.stunnedUntil > now || (id === 'glass-koi' && (enemy.slowedUntil ?? 0) > now)) {
+      return animation('restrained', now + enemy.id * 7);
+    }
     if (enemy.gliding) return animation('glide', enemy.gait);
     return animation('walk', enemy.gait);
   }

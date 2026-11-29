@@ -309,3 +309,8 @@ dialog:has(.nursery) { width: min(47rem, calc(100% - 24px)); }
 @media (max-width: 950px) and (orientation: landscape) {
   #terrain-status { top: 1.7rem; font-size: .69rem; }
 }
+.boss-health-track { position: relative; display: inline-flex; align-items: center; }
+.boss-health-track::after {
+  content: ""; position: absolute; left: 55%; height: 75%; width: 2px;
+  border-radius: 2px; background: #fff3d2; pointer-events: none;
+}
