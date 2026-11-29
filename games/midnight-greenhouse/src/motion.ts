@@ -4,9 +4,11 @@ import type { Enemy, Garden, Plant } from './simulation.js';
 type UnitId = CardId | EnemyId;
 type Clip = { firstFrame: number; frameCount: number; durationTicks: number; loop: boolean; reducedFrame: number };
 type Unit = { asset: string; source: string; cell: [number, number]; anchorPx: [number, number];
-  atlasSize: [number, number]; columns: number; feet?: [number, number]; clips: Record<string, Clip> };
+  atlasSize: [number, number]; designHeight: number; columns: number; feet?: [number, number]; clips: Record<string, Clip> };
 type Atlas = { units: Record<UnitId, Unit> };
 export type Pose = { clip: string; age: number };
+type Playback = 'full' | 'essential' | 'still';
+const calmPoses = new Set(['idle', 'blocked', 'restrained', 'wilt', 'armed', 'stunned']);
 
 const animation = (clip: string, age: number): Pose => ({ clip, age });
 const impactClips = { fern: 'fire', bramble: 'lash', orchid: 'spark' };
@@ -181,6 +183,9 @@ export function enemyPose(enemy: Enemy, game: Garden): Pose {
   const acted = now - enemy.acted;
   const hurt = now - enemy.hurt;
   const heavy = (enemy.lastDamage ?? 0) >= 35;
+  const authoredHit = heavy ? 15 : 12;
+  const hitDuration = enemy.moving ? (heavy ? 11 : 7) : authoredHit;
+  const hitAge = hurt * authoredHit / hitDuration;
   if (id === 'keeper') {
     const age = now - game.phaseAt;
     if (age < 36) return animation('phase', age);
@@ -189,10 +194,9 @@ export function enemyPose(enemy: Enemy, game: Garden): Pose {
   if (id === 'raincoat' && now - enemy.insulated < 18) return animation('insulated', now - enemy.insulated);
   if (id === 'porter' && now - enemy.braced < 18) return animation('brace', now - enemy.braced);
   if (acted === 0) return animation('bite', 0);
-  if (hurt < 5) return animation(heavy ? 'hitHeavy' : 'hurt', hurt);
+  if (hurt < 5) return animation(heavy ? 'hitHeavy' : 'hurt', hitAge);
   if (id === 'mender' && now - enemy.healed < 24) return animation('heal', now - enemy.healed);
-  const hitDuration = heavy ? 15 : 12;
-  if (hurt < hitDuration) return animation(heavy ? 'hitHeavy' : 'hurt', hurt);
+  if (hurt < hitDuration) return animation(heavy ? 'hitHeavy' : 'hurt', hitAge);
   if (enemy.stunnedUntil > now) return animation('stunned', now + enemy.id * 7);
   if (enemy.biteWindup) return animation('biteWindup', now - enemy.biteWindup.at);
   if (acted < 9) return animation('bite', acted);
@@ -215,7 +219,7 @@ export function loadImage(src: string) {
 let manifest: Promise<Atlas | null> | undefined;
 const sheets = new Map<string, Promise<HTMLImageElement | null>>();
 export function loadAtlas() {
-  return manifest ??= fetch('./art/retro/motion-library/atlas.json').then((response) => {
+  return manifest ??= fetch('./art/retro/combat-sprites/atlas.json').then((response) => {
     if (!response.ok) throw new Error('Motion manifest unavailable');
     return response.json() as Promise<Atlas>;
   }).catch(() => {
@@ -247,13 +251,23 @@ export function frameOf(clip: Clip, age: number, reduced: boolean) {
   return Math.min(clip.frameCount - 1, Math.floor(tick * clip.frameCount / clip.durationTicks));
 }
 
-export function drawPose(ctx: CanvasRenderingContext2D, { unit, image }: Motion, pose: Pose, height: number, reduced = false) {
+export function poseFrame(clip: Clip, pose: Pose, playback: Playback) {
+  if (playback === 'full') return frameOf(clip, pose.age, false);
+  if (playback === 'still' || calmPoses.has(pose.clip)) return clip.reducedFrame;
+  // In reduced motion, keep the readable contact poses while dropping continuous motion.
+  const age = clip.loop ? pose.age % clip.durationTicks : pose.age;
+  const steps = clip.loop ? 4 : 3;
+  const step = Math.min(steps - 1, Math.max(0, Math.floor(age * steps / clip.durationTicks)));
+  return Math.round(step * (clip.frameCount - 1) / (clip.loop ? steps : steps - 1));
+}
+
+export function drawPose(ctx: CanvasRenderingContext2D, { unit, image }: Motion, pose: Pose, height: number, playback: Playback = 'full') {
   const clip = unit.clips[pose.clip];
   if (!clip) return false;
   const [w, h] = unit.cell;
-  const scale = height / h;
-  const index = clip.firstFrame + frameOf(clip, pose.age, reduced);
+  const scale = height / unit.designHeight;
+  const index = clip.firstFrame + poseFrame(clip, pose, playback);
   ctx.drawImage(image, index % unit.columns * w, Math.floor(index / unit.columns) * h, w, h,
-    -unit.anchorPx[0] * scale, -unit.anchorPx[1] * scale, w * scale, height);
+    -unit.anchorPx[0] * scale, -unit.anchorPx[1] * scale, w * scale, h * scale);
   return true;
 }

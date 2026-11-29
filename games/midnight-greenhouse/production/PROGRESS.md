@@ -73,3 +73,11 @@ The Producer asked for at least five times the visible animation detail, includi
 The source art produces a 12-character library of registered foot, shield, crown, windup, hit, and recovery poses. The first 65 action sequences were expanded, and 73 character-specific sequences were added. Combat uses these poses on the same simulation ticks as damage, movement, and recovery. Sổ tay previews the expanded library. [QA and visual evidence](../reports/QA_REPORT.md#gh-stage-motion-03)
 
 **Candidate ready.** The clip shows both referenced enemies before and after plus actual plant shots, bites, blocks and phase changes. The library has 2,149 distinct visible frames, 5.73 times the baseline count. All 17 game simulation checks and 11 assembled browser cases passed locally. Manual merge and candidate Pages verification are pending.
+
+## GH-STAGE-MOTION-04
+
+The Producer reported blurry characters and too little visible motion on the live game. Trusted main was `88c658dab38c26295b19afc95860e26cbb2a1cb9`, the merge of PR #40. The Pages deploy job observed that exact marker and HTTP 200 for the game at 09:03 ICT on 29 November 2026. The direct Pages request from Cloud was blocked and the shared Chrome connection could not initialize. The official deployment archive was downloaded, matched SHA-256 `1ca0e7cbdc1039c90f60cb5200dfd0a04c2784aa6aa9e75943b53ffc53bed5a6`, and was played in local Chromium. [Baseline deploy job](https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46213259531/job/141193778444)
+
+The candidate bakes the same actions from the native-resolution approved poses, packs them with transparent gutters, and makes movement and reactions readable at gameplay scale. Reduced motion keeps a few key steps and attacks while stopping idle animation. Atlas loading stages later assets before their first use. [QA](../reports/QA_REPORT.md#gh-stage-motion-04)
+
+**Candidate ready.** Local QA confirmed the high-resolution sprite plates and the four gait and three attack poses in reduced motion. All 18 game simulation and 11 assembled browser cases passed. Manual merge and live Pages verification remain pending. [Before-and-after stills](../reports/screenshots/sharp-character-comparison.webp) · [Gameplay comparison](../reports/motion/sharp-motion-comparison.mp4)

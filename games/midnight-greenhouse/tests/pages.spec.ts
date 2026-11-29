@@ -342,11 +342,11 @@ test('unsupported fullscreen explains the windowed fallback while combat stays u
   expect(errors).toEqual([]);
 });
 
-test('live Fern and Walker use expanded frames and keep fixed reduced-motion poses', async ({ browser }) => {
+test('live Fern and Walker use sharp frames and keep essential motion', async ({ browser }) => {
   test.setTimeout(50_000);
   type Clip = { firstFrame: number; frameCount: number; reducedFrame: number };
   type Unit = { columns: number; clips: Record<string, Clip> };
-  const { units } = JSON.parse(readFileSync(new URL('../assets/runtime/art/retro/motion-library/atlas.json', import.meta.url), 'utf8')) as {
+  const { units } = JSON.parse(readFileSync(new URL('../assets/runtime/art/retro/combat-sprites/atlas.json', import.meta.url), 'utf8')) as {
     units: Record<'fern' | 'walker', Unit>;
   };
   const observed = { fern: units.fern, walker: units.walker };
@@ -394,12 +394,10 @@ test('live Fern and Walker use expanded frames and keep fixed reduced-motion pos
         await expect.poll(() => count('walker/hurt')).toBeGreaterThan(3);
         expect(await count('fern/windup')).toBeGreaterThan(5);
       } else {
-        await expect.poll(() => count('fern/fire'), { timeout: 17_000 }).toBe(1);
-        await expect.poll(() => count('walker/hurt')).toBe(1);
-        const actual = await frames();
-        for (const [actor, actions] of [['fern', ['enter', 'idle', 'windup', 'fire']], ['walker', ['enter', 'walk', 'hurt']]] as const) {
-          for (const action of actions) expect(actual[actor + '/' + action]).toEqual([observed[actor].clips[action].reducedFrame]);
-        }
+        await expect.poll(() => count('fern/fire'), { timeout: 17_000 }).toBe(3);
+        await expect.poll(() => count('walker/walk')).toBe(4);
+        await expect.poll(() => count('walker/hurt')).toBe(3);
+        expect((await frames())['fern/idle']).toEqual([observed.fern.clips.idle.reducedFrame]);
       }
       expect(errors).toEqual([]);
     } finally { await context.close(); }

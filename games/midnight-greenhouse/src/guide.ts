@@ -235,7 +235,7 @@ export class FieldGuide {
       ctx.save();
       ctx.translate(canvas.width / 2, canvas.height - 19);
       drawPose(ctx, motion, { clip: select.value, age: (elapsed * HZ / 1000) % (clip.durationTicks + (clip.loop ? 0 : 12)) },
-        151, this.reduced());
+        151, this.reduced() ? 'still' : 'full');
       ctx.restore();
       if (button.dataset.playing && !this.reduced()) this.raf = requestAnimationFrame(draw);
       else this.raf = 0;

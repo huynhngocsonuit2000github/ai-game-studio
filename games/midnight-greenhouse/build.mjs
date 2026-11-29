@@ -16,7 +16,7 @@ try {
 
   const tuning = await readJson('design/TUNING.json');
   const layout = await readJson('assets/runtime/art/retro/layout.json');
-  const atlasPath = 'retro/motion-library/atlas.json';
+  const atlasPath = 'retro/combat-sprites/atlas.json';
   const atlas = await readJson(`assets/runtime/art/${atlasPath}`);
   const guide = await readJson('design/retro/FIELD_GUIDE_VI.json');
   const media = new Set(['retro/campaign-card.webp', atlasPath,
@@ -29,7 +29,7 @@ try {
   assert.equal(tuning.schemaVersion, 1);
   assert.equal(guide.schemaVersion, 1);
   assert.equal(guide.locale, 'vi');
-  assert.equal(atlas.schemaVersion, 2);
+  assert.equal(atlas.schemaVersion, 3);
   assert.equal(atlas.tickRate, 30);
   equalIds(ids(guide.plants), ids(tuning.plants));
   equalIds(ids(guide.enemies), ids(tuning.enemies));
@@ -44,10 +44,11 @@ try {
     const [x, y] = unit.anchorPx;
     const [width, height] = unit.atlasSize;
     assert.ok(w > 0 && h > 0 && width % w === 0 && height % h === 0 && x >= 0 && x < w && y >= 0 && y < h);
+    assert.ok(Number.isInteger(unit.designHeight) && unit.designHeight + 4 >= h);
     assert.equal(unit.source, layout.sprites[id].asset);
     assert.equal(unit.columns, width / w);
     if (tuning.enemies.some((enemy) => enemy.id === id)) {
-      assert.ok(unit.feet?.length === 2 && unit.feet.every((foot) => foot >= -x && foot < w - x));
+      assert.ok(unit.feet?.length === 2 && unit.feet.every((foot) => Number.isInteger(foot) && Math.abs(foot) < unit.designHeight / 2));
     }
     const occupied = new Set();
     for (const clip of Object.values(unit.clips)) {
