@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "cell": [
+    152,
+    152
+  ],
+  "effects": {
+    "lantern-ring": {
+      "asset": "moonwater/effects/lantern-ring.webp",
+      "frameCount": 8,
+      "durationTicks": 20,
+      "anchorPx": [
+        76,
+        76
+      ]
+    },
+    "tide-splash": {
+      "asset": "moonwater/effects/tide-splash.webp",
+      "frameCount": 8,
+      "durationTicks": 25,
+      "anchorPx": [
+        76,
+        116
+      ]
+    },
+    "drum-wave": {
+      "asset": "moonwater/effects/drum-wave.webp",
+      "frameCount": 8,
+      "durationTicks": 20,
+      "anchorPx": [
+        76,
+        76
+      ]
+    },
+    "arc-spark": {
+      "asset": "moonwater/effects/arc-spark.webp",
+      "frameCount": 8,
+      "durationTicks": 20,
+      "anchorPx": [
+        76,
+        76
+      ]
+    }
+  }
+}

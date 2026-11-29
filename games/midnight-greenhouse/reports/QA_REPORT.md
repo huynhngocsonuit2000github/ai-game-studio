@@ -186,3 +186,41 @@ Cold title through Sân Mưa combat second 7 transferred 4,033,743 bytes and loa
 Two 30-second frame-time samples in isolated headless Chromium used the same late Đài Chớp fixture with 28 plants and three enemies, after required sheets had decoded. Median and p95 were 16.7 and 16.7 ms at 1280×720 over 1,698 samples, and 16.7 and 33.3 ms at 1920×1080 over 1,628 samples, both at DPR 1. The 1280×720 result met the 25 ms p95 budget. Physical-device performance remains unverified.
 
 Portal and game TypeScript, lint, 35 Vitest tests, 15 Studio Node tests, 12 validator tests, all 18 game simulation tests, all 11 assembled game browser cases and Pages artifact verification passed locally. Direct verification of the revised build on Pages follows manual merge.
+
+## GH-MOONWATER-01 v2
+
+The 55 reviewed import paths match the single validated receipt. Runtime data is built from the approved original and Moonwater schedules, with assertions on original group identity and endpoints. All nine counts match the target. Wave-one groups, wave starts, speed, attack cadence and warning duration retain their authored values. Legacy Sân Mưa, Hầm Bơm and Đài Chớp use the original map geometry, decks and progress keys.
+
+### Rank-one gameplay
+
+| Stage | Scheduled | Core | Active seconds |
+| --- | ---: | ---: | ---: |
+| Sân Mưa, collector route | 97 | 2/3 | 266.07 |
+| Sân Mưa, Fern route | 97 | 3/3 | 266.80 |
+| Hầm Bơm | 126 | 3/3 | 279.77 |
+| Đài Chớp | 171 | 3/3 | 323.00 |
+| Đèn Đầu Ngõ | 117 | 3/3 | 269.87 |
+| Luống Trong Sương | 128 | 3/3 | 274.17 |
+| Hội Đèn Mây | 146 | 3/3 | 271.17 |
+| Bờ Trăng Lên | 137 | 3/3 | 276.87 |
+| Qua Hai Dòng Nước | 151 | 3/3 | 283.57 |
+| Cá Kính Trỗi Dậy | 178 | 3/3 | 324.70 |
+
+The four supplied routes pass on built content. The added Đài Chớp replay switches water at second 282 while Keeper's first warning is visible and lets the phase-two closure resolve. The six new routes use the suggested decks, with collectors feeding staggered Fern and Orchid placements, Lamp openings in fog and Anchor protection under tide. The exact legal commands for new stages and puzzles are in [moonwater-routes.json](../tests/moonwater-routes.json).
+
+Initial rank-one trials repeatedly lost to the second-wave multi-lane pressure with the authored opening economy. The reviewed candidate leaves scheduled spawns and strengthened hostile stats at their targets. Opening support in Ánh Hạt scales by stage.
+
+| Stage | Starting stock | Opening ambient credit | Later ambient credit |
+| --- | ---: | ---: | ---: |
+| Đèn Đầu Ngõ | 170 → 235 | 28 → 55 for 6 drops | 16 |
+| Luống Trong Sương | 195 → 315 | 28 → 68 for 6 drops | 16 |
+| Hội Đèn Mây | 215 → 415 | 28 → 100 for 9 drops | 16 → 24 |
+| Bờ Trăng Lên | 205 → 270 | 28 → 55 for 6 drops | 16 |
+| Qua Hai Dòng Nước | 240 → 360 | 28 → 68 for 6 drops | 16 |
+| Cá Kính Trỗi Dậy | 265 → 405 | 28 → 83 for 9 drops | 16 → 24 |
+
+Cá Kính first warns after the phase-change pose has played for 1.3 seconds. Subsequent dives retain the 13-second cadence and each lane-change tell lasts 1.8 seconds. The rank-one route exercises both phases, adjacent-lane selection and actual surfaces. The puzzle seeds retain their original economy and rank-one cards. Ranged fog defeat, a buffed foe stopped before biting, six seconds of protected flood and a real adjacent arc all pass the four puzzle routes.
+
+### Evidence status
+
+Local strict TypeScript and 31 simulation checks passed. The checked routes cover manual stage pressure, legal rank-one placements, both bosses' telegraphs and cleanup, early victory records, puzzle separation, legacy credits, all nine rank costs and caps, invalid ledger reads and denied writes. Browser, performance, release artifact and hosted candidate evidence follow in this record after observation. Producer acceptance and merge are pending. A direct request to the public revision marker was blocked by HTTP 403 from Cloud.

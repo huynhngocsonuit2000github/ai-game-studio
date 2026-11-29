@@ -212,7 +212,7 @@ test('Vietnamese guide browses, filters, preserves spoilers and returns to a fro
   expect(requests.some((url) => url.includes('motion/') || url.endsWith('/guide.json'))).toBe(false);
   await page.locator('#title-guide').click();
   await expect(page.getByRole('heading', { name: 'Sổ tay Nhà Kính' })).toBeVisible();
-  await expect(page.locator('.guide-entry')).toHaveCount(6);
+  await expect(page.locator('.guide-entry')).toHaveCount(9);
   await expect(page.getByText('50 Ánh Hạt', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Quái', exact: true }).click();
   await page.getByRole('searchbox').fill('ao mua');
@@ -231,7 +231,7 @@ test('Vietnamese guide browses, filters, preserves spoilers and returns to a fro
   await page.getByRole('button', { name: 'Dừng' }).click();
   expect(requests.filter((url) => url.endsWith('-motion.webp')).length).toBe(1);
   await page.getByRole('button', { name: 'Kỹ năng', exact: true }).click();
-  await expect(page.locator('.guide-entry')).toHaveCount(5);
+  await expect(page.locator('.guide-entry')).toHaveCount(7);
   await expect(page.locator('#guide-detail')).toContainText('Trồng và tháo cây');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.locator('#guide-back').click();
@@ -402,4 +402,71 @@ test('live Fern and Walker use sharp frames and keep essential motion', async ({
       expect(errors).toEqual([]);
     } finally { await context.close(); }
   }
+});
+
+test('nursery purchase survives reload and changes the actual payout in a normal match', async ({ page }, testInfo) => {
+  const errors = clientErrors(page);
+  await page.addInitScript(() => {
+    const key = 'midnight-greenhouse.progress.v1';
+    if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ version: 1, raincourt: { stars: 3, fastest: 260 } }));
+  });
+  await page.goto(game);
+  await page.locator('#title-nursery').click();
+  await expect(page.locator('.balance')).toHaveText('34 Hạt Ươm');
+  await expect(page.locator('[data-nursery-card]')).toHaveCount(9);
+  await page.locator('[data-nursery-card=lamp]').click();
+  await expect(page.locator('#buy-rank')).toHaveAttribute('aria-disabled', 'true');
+  await page.locator('[data-nursery-card=pitcher]').click();
+  await expect(page.locator('dd')).toHaveText(['120', '18 → 20']);
+  await page.locator('#buy-rank').dblclick();
+  await expect(page.locator('#nursery-status')).toContainText('Bậc 2');
+  await expect(page.locator('.balance')).toHaveText('16 Hạt Ươm');
+  await page.screenshot({ path: testInfo.outputPath('bought-rank.png') });
+  await page.reload();
+  await page.locator('#title-nursery').click();
+  await expect(page.locator('[data-nursery-card=pitcher]')).toContainText('Bậc 2');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#title-nursery')).toBeFocused();
+  await page.locator('#choose-stage').click();
+  await page.locator('#map-nursery').click();
+  await page.locator('#nursery-back').click();
+  await page.locator('[data-stage=raincourt]').click();
+  const pitcher = page.locator('[data-card=pitcher]');
+  await expect(pitcher).toHaveAccessibleName(/Bậc 2/);
+  await pitcher.click();
+  await tile(page, 1, 1).click();
+  const payment = page.getByRole('button', { name: 'Thu 20 Ánh Hạt', exact: true });
+  await expect(payment).toBeVisible({ timeout: 19_500 });
+  await page.screenshot({ path: testInfo.outputPath('upgraded-payout.png') });
+  expect(errors).toEqual([]);
+});
+
+test('chapter prep retains six distinct slots and a loan stays rank one until unlocked', async ({ page }) => {
+  const errors = clientErrors(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('midnight-greenhouse.progress.v1', JSON.stringify({ version: 1,
+      raincourt: { stars: 2, fastest: 280 }, 'pump-gallery': { stars: 2, fastest: 290 }, 'lightning-dome': { stars: 2, fastest: 340 } }));
+  });
+  await page.goto(game);
+  await page.locator('#enter').click();
+  await expect(page.locator('.prep h1')).toHaveText('Đèn Đầu Ngõ');
+  const lamp = page.locator('[data-prep-card=lamp]');
+  await expect(lamp).toContainText('Mượn · Bậc 1');
+  await lamp.click();
+  await expect(page.locator('#start-deck')).toBeDisabled();
+  await page.locator('#prep-nursery').click();
+  await page.locator('[data-nursery-card=lamp]').click();
+  await expect(page.locator('#buy-rank')).toHaveAttribute('aria-disabled', 'true');
+  await page.locator('#nursery-back').click();
+  await expect(page.locator('#deck-count')).toHaveText('5/6');
+  await page.locator('#suggested-deck').click();
+  await expect(page.locator('#deck-count')).toHaveText('6/6');
+  await page.locator('#start-deck').click();
+  await expect(page.locator('.seed-card')).toHaveCount(6);
+  await expect(page.locator('.tile')).toHaveCount(32);
+  await page.locator('#fullscreen').click();
+  await expect(page.locator('#fullscreen')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#fullscreen').click();
+  await expect(page.locator('#fullscreen')).toHaveAttribute('aria-pressed', 'false');
+  expect(errors).toEqual([]);
 });

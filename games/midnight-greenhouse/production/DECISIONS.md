@@ -8,3 +8,7 @@
 | GH-D04 | G4 and Pages publication pending. | Separate Producer decision and trusted Studio catalog route required before S06. |
 | GH-D05 | Producer expressly defers the human G2 playtest for GH-THREE-LEVELS and authorizes S04–S05 together on the existing branch and PR #35. Technical G2 remains documented in S03. | Producer follow-up authorized all three levels and requires full progression, production preflight and green CI before Ready for review. Merge and release are reserved to the Producer. |
 | GH-D06 | Approved GH-RETRO-01 v2 for all three current stages in one batch, including the Vietnamese Sổ tay and twelve state-driven motion atlases. Approved the supplied original assets for the public repository and Pages development preview after manual merge. | Producer's external approval, 2026-11-28 ICT. Pack `midnight-greenhouse-gh-retro-01-v2`. Producer retains playtest, merge and G4 release decisions. |
+
+## GH-D07 · GH-MOONWATER-01 v2
+
+The Producer requested the Moonwater expansion, higher scheduled enemy pressure and permanent out-of-combat plant ranks. The external handoff clears the supplied artwork and audio for the repository and the existing public development preview following manual merge. The authorized batch includes six new campaign stages and four puzzles, with internal fog and tide slice checks in the same PR. Producer playtest acceptance and final release are pending.

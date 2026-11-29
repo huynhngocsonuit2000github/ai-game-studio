@@ -276,3 +276,36 @@ dialog input { accent-color: var(--jade); }
 @media (orientation: portrait) {
   .game-header, .game-header .badges { flex-wrap: wrap; }
 }
+
+.chapter { margin: 1.65rem 0 .7rem; }
+.prep-board { width: min(24rem, 100%); border-radius: 1rem; }
+.nursery { max-width: 46rem; }
+.nursery-layout { display: grid; grid-template-columns: 1.75fr 1fr; gap: 1rem; margin: .7rem 0 1rem; }
+.nursery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); align-content: start; gap: .5rem; }
+.nursery-grid .seed-option {
+  min-height: 44px; display: grid; justify-items: center; align-content: start; gap: .18rem;
+  text-align: center; background: #fff3d6; border: 1px solid #a58d6d; color: #263a2c;
+  border-radius: .6rem; padding: .4rem; line-height: 1.2;
+}
+.seed-option[aria-pressed="true"] { background: #d9ebc2; border-color: #365d43; box-shadow: inset 0 0 0 1px #365d43; }
+.seed-option img { height: 2.8rem; width: 3.4rem; object-fit: contain; }
+.nursery-detail { min-width: 0; background: #fff9e9; border: 1px solid #cfaf80; border-radius: .7rem; padding: .65rem; }
+.nursery-detail h3 { margin: 0; }
+.plant-stats { display: grid; grid-template-columns: 1fr auto; gap: .2rem .55rem; }
+.plant-stats dd { margin: 0; font-weight: 700; }
+.balance { display: inline-block; color: #3e4d2e; background: #f4e7aa; border-radius: 1rem; padding: .28rem .7rem; }
+#buy-rank[aria-disabled="true"] { opacity: .65; }
+.rank-success { color: #245134; animation: rank-glow .55s ease-out; }
+@keyframes rank-glow { from { background: #ffed9e; } to { background: transparent; } }
+.terrain-status { margin: 0; color: var(--ink, #213529); font-weight: 650; font-size: .88rem; }
+.terrain-status:empty { display: none; }
+@media (max-width: 580px) { .nursery-layout { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .rank-success { animation: none; } }
+dialog:has(.nursery) { width: min(47rem, calc(100% - 24px)); }
+#terrain-status {
+  position: absolute; top: 2.65rem; right: .45rem; z-index: 3; pointer-events: none;
+  padding: .22rem .45rem; border-radius: .4rem; background: #fff2cfe8;
+}
+@media (max-width: 950px) and (orientation: landscape) {
+  #terrain-status { top: 1.7rem; font-size: .69rem; }
+}

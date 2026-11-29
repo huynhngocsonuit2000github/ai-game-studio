@@ -320,7 +320,9 @@ test('legacy bytes, settings and v1 values survive retro records and a rollback'
   }
 });
 
-const routes = JSON.parse(readFileSync(new URL('./retro-routes.json', import.meta.url)));
+const routes = Object.fromEntries(JSON.parse(readFileSync(new URL('../design/expansion-moonwater/RANK1_PROBE_ROUTES.json', import.meta.url))).routes
+  .map(({ route, actions }) => [route, actions]));
+routes['lightning-dome'] = [...routes['lightning-dome'], [282, 'water', 1, null]];
 function playRoute(name, lastAction = Infinity) {
   const stage = name.startsWith('raincourt-') ? 'raincourt' : name;
   const garden = new Garden(campaign[stage]);
@@ -376,3 +378,160 @@ for (const name of Object.keys(routes)) {
     }
   });
 }
+
+const moonRoutes = JSON.parse(readFileSync(new URL('./moonwater-routes.json', import.meta.url)));
+const nursery = JSON.parse(readFileSync(new URL('../dist/nursery.json', import.meta.url))).nursery;
+
+test('campaign pressure retains canonical wave starts and first wave, with scenario-specific stats', () => {
+  const original = JSON.parse(readFileSync(new URL('../design/TUNING.json', import.meta.url)));
+  const raw = JSON.parse(readFileSync(new URL('../design/expansion-moonwater/CONTENT.json', import.meta.url)));
+  const canonical = [...original.levels, ...raw.levels];
+  const enemies = [...original.enemies, ...raw.enemies];
+  const targets = [97, 126, 171, 117, 128, 146, 137, 151, 178];
+  for (const [i, base] of canonical.entries()) {
+    const scenario = campaign[base.id];
+    assert.deepEqual(scenario.level.waves.map(({ atSeconds }) => atSeconds), base.waves.map(({ atSeconds }) => atSeconds));
+    assert.deepEqual(scenario.level.waves[0], base.waves[0]);
+    assert.equal(new Garden(scenario).spawns.length, targets[i]);
+    for (const enemy of scenario.hostiles) {
+      const authored = enemies.find(({ id }) => id === enemy.id);
+      assert.equal(enemy.speedTilesPerSecond, authored.speedTilesPerSecond);
+      assert.equal(enemy.biteSeconds, authored.biteSeconds);
+      assert.ok(enemy.hp >= authored.hp && enemy.biteDamage >= authored.biteDamage);
+    }
+  }
+  assert.equal(campaign['cross-arc'].hostiles.find(({ id }) => id === 'walker').hp, 100);
+});
+
+for (const [id, actions] of Object.entries(moonRoutes)) {
+  test(`rank-one legal inputs solve ${id}`, () => {
+    const scenario = campaign[id];
+    const cards = scenario.level.suggestedDeck?.map((id) => scenario.cards.find((card) => card.id === id)) ?? scenario.cards;
+    const garden = new Garden({ ...scenario, cards });
+    const commands = new Map(actions.map(([at, card, lane, col]) => [ticks(at),
+      card === 'water' ? { kind: 'water', lane } : { kind: 'plant', card, lane, col }]));
+    let observedDive = false;
+    let attempts = 0;
+    while (!garden.result && garden.now < ticks(375)) {
+      const action = commands.get(garden.now);
+      if (action) {
+        assert.equal(garden.check(action), '', JSON.stringify(action));
+        garden.queue(action);
+        attempts++;
+      }
+      garden.step();
+      const koi = garden.koi;
+      if (koi?.special?.kind === 'dive') {
+        assert.equal(garden.targetable(koi), false);
+        assert.equal(Math.abs(koi.special.toLane - koi.lane), 1);
+        assert.equal(koi.special.end - koi.special.start, ticks(1.8));
+        observedDive = true;
+      }
+    }
+    assert.equal(attempts, commands.size);
+    assert.equal(garden.result, 'victory');
+    assert.equal(garden.core, 3);
+    if (!scenario.level.puzzle) assert.equal(garden.zoneAction, true);
+    if (id === 'glass-koi') assert.ok(observedDive);
+  });
+}
+
+test('Digger lands once beside a blocker, and a killed carrier leaves no hatch', () => {
+  const garden = new Garden(durable(campaign['lantern-festival']));
+  put(garden, 'bramble', 1, 5);
+  finish(garden, garden.prep);
+  const digger = enemy(garden, 'digger', 1, 7.64);
+  step(garden);
+  assert.equal(enemyPose(digger, garden).clip, 'tunnel');
+  assert.equal(garden.targetable(digger), false);
+  finish(garden, digger.special.end);
+  assert.equal(digger.x, 5.92);
+  assert.equal(garden.targetable(digger), true);
+  assert.equal(enemyPose(digger, garden).clip, 'surface');
+  const carrier = enemy(garden, 'carrier', 3, 5.78);
+  step(garden);
+  finish(garden, carrier.special.end);
+  assert.ok(carrier.egg);
+  assert.ok(!garden.effects.some(({ kind }) => kind === 'basket-hatch'));
+  const hatchAt = carrier.egg.at;
+  carrier.hp = 0;
+  step(garden);
+  assert.ok(garden.effects.some(({ kind }) => kind === 'basket-puff'));
+  finish(garden, hatchAt);
+  assert.ok(!garden.effects.some(({ kind }) => kind === 'basket-hatch'));
+  const mature = enemy(garden, 'carrier', 0, 5.79);
+  step(garden);
+  finish(garden, mature.special.end);
+  finish(garden, mature.egg.at);
+  assert.ok(garden.effects.some(({ kind }) => kind === 'basket-hatch'));
+  assert.equal(garden.enemies.find(({ lane, spec }) => lane === 0 && spec.id === 'walker').spec.hp, 110);
+});
+
+test('nursery reward is derived once, validates purchases, and preserves denied writes', async (t) => {
+  const legacyKey = 'midnight-greenhouse.progress.v1';
+  const retroKey = 'midnight-greenhouse.retro.progress.v1';
+  const expansionKey = 'midnight-greenhouse.moonwater.progress.v1';
+  const profile = new Map();
+  const mock = { getItem: (key) => profile.get(key) ?? null, setItem: (key, value) => profile.set(key, value) };
+  t.mock.method(mock, 'setItem', (key, value) => {
+    if (mock.denied) throw new Error('storage denied');
+    profile.set(key, value);
+  });
+  const previousStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const previousMedia = Object.getOwnPropertyDescriptor(globalThis, 'matchMedia');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: mock });
+  Object.defineProperty(globalThis, 'matchMedia', { configurable: true, value: () => ({ matches: false }) });
+  try {
+    const fresh = new Save();
+    fresh.configureNursery(nursery);
+    assert.equal(fresh.balance, 0);
+    assert.match(await fresh.buy('fern', 1), /Chưa đủ/);
+    assert.equal(fresh.win('raincourt', 1, 266), 24);
+    assert.equal(fresh.win('raincourt', 1, 258), 0);
+    assert.equal(fresh.win('raincourt', 3, 261), 10);
+    assert.equal(fresh.record('raincourt').fastest, 258);
+    fresh.clearPuzzle('unveil');
+    assert.equal(fresh.balance, 34);
+    const legacy = '{"version":1,"raincourt":{"stars":3,"fastest":230},"pump-gallery":{"stars":3,"fastest":270},"lightning-dome":{"stars":3,"fastest":290}}';
+    profile.set(legacyKey, legacy);
+    const save = new Save();
+    save.configureNursery(nursery);
+    assert.equal(save.balance, 102);
+    assert.equal(save.unlocked('firefly-lane'), true);
+    assert.match(await save.buy('lamp', 1), /chưa mở/);
+    assert.deepEqual(await Promise.all([save.buy('fern', 1), save.buy('fern', 1)]), ['', 'Giao dịch đang xử lý.']);
+    const reloaded = new Save();
+    reloaded.configureNursery(nursery);
+    assert.equal(reloaded.rank('fern'), 2);
+    assert.equal(reloaded.balance, 84);
+    assert.match(await reloaded.buy('fern', 1), /đã thay đổi/);
+    mock.denied = true;
+    assert.match(await reloaded.buy('fern', 2), /không lưu/);
+    assert.equal(reloaded.rank('fern'), 2);
+    assert.equal(reloaded.balance, 84);
+    mock.denied = false;
+    const stages = Object.keys(campaign).slice(3, 9);
+    stages.forEach((id) => assert.equal(reloaded.win(id, 3, 300), 46));
+    assert.equal(reloaded.entitlement, 378);
+    assert.equal(reloaded.balance, 360);
+    for (const { id } of nursery.plants) {
+      if (id !== 'fern') assert.equal(await reloaded.buy(id, 1), '');
+      assert.equal(await reloaded.buy(id, 2), '');
+      assert.match(await reloaded.buy(id, 3), /tối đa/);
+    }
+    assert.equal(reloaded.balance, 0);
+    assert.equal(profile.get(legacyKey), legacy);
+    assert.deepEqual(Object.keys(JSON.parse(profile.get(retroKey))).sort(), ['raincourt', 'version']);
+    assert.equal(Object.keys(JSON.parse(profile.get(expansionKey))).length, 7);
+    profile.set(nursery.saveKey, '{"version":1,"ranks":{"fern":4}}');
+    assert.match(await reloaded.buy('fern', 1), /Không đọc/);
+    assert.equal(reloaded.rank('fern'), 3);
+    profile.set(expansionKey, '{"version":1,"moon-canal":{"stars":3,"fastest":260}}');
+    assert.equal(new Save().unlocked('tidal-crossing'), false);
+  } finally {
+    if (previousStorage) Object.defineProperty(globalThis, 'localStorage', previousStorage);
+    else delete globalThis.localStorage;
+    if (previousMedia) Object.defineProperty(globalThis, 'matchMedia', previousMedia);
+    else delete globalThis.matchMedia;
+  }
+});
