@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { URL } from "node:url";
 import { ticks } from '../dist/content.js';
-import { bodyMotion, enemyPose, frameOf, plantPose } from '../dist/motion.js';
+import { bodyMotion, enemyPose, frameOf, plantPose, poseFrame } from '../dist/motion.js';
 import { Save } from '../dist/save.js';
 import { Garden } from '../dist/simulation.js';
 
@@ -12,7 +12,7 @@ function durable(stage) {
   return { ...stage, level: { ...stage.level, coreHealth: 100 } };
 }
 
-const atlas = JSON.parse(readFileSync(new URL('../dist/art/retro/motion-library/atlas.json', import.meta.url)));
+const atlas = JSON.parse(readFileSync(new URL('../dist/art/retro/combat-sprites/atlas.json', import.meta.url)));
 const step = (garden, n = 1) => { for (let i = 0; i < n; i++) garden.step(); };
 const finish = (garden, at) => step(garden, at - garden.now);
 const put = (garden, card, lane, col) => {
@@ -235,6 +235,19 @@ test('higher pose ages use different atlas columns while reduced motion uses the
     assert.equal(frameOf(clip, clip.durationTicks * 4, true), clip.reducedFrame);
     assert.equal(frameOf(clip, clip.durationTicks, false), clip.loop ? 0 : clip.frameCount - 1);
   }
+});
+
+test('essential playback holds idle while continuing steps and attacks', () => {
+  const sequence = (unit, clip, style) => {
+    const action = atlas.units[unit].clips[clip];
+    return new Set(Array.from({ length: action.durationTicks }, (_, age) => poseFrame(action, { clip, age }, style)));
+  };
+  assert.equal(sequence('fern', 'idle', 'essential').size, 1);
+  assert.equal(sequence('fern', 'fire', 'essential').size, 3);
+  assert.equal(sequence('walker', 'walk', 'essential').size, 4);
+  assert.equal(sequence('walker', 'walk', 'still').size, 1);
+  assert.equal(atlas.units.fern.designHeight, 156);
+  assert.ok(atlas.units.fern.cell[0] > 104 && atlas.units.fern.cell[1] > 104);
 });
 
 test('a bite loads away from the plant and snaps forward on the same tick as damage', () => {

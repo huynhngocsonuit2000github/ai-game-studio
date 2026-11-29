@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "gameId": "midnight-greenhouse",
-  "baselineCommit": "a2cd2603653d45dd6933f43ec49781da6be13533",
+  "baselineCommit": "88c658dab38c26295b19afc95860e26cbb2a1cb9",
   "records": [
     {
       "id": "raincourt",
@@ -102,7 +102,7 @@
   ],
   "knownGaps": [
     "Physical phone, Firefox, Safari, assistive technology, human audio mix and Producer playtest pending",
-    "Character animation library awaits manual merge. GitHub Actions confirmed the baseline marker and route. A direct Cloud request was blocked",
+    "Sharp animation and combat readability change awaits manual merge. GitHub Actions confirmed the baseline marker and route. A direct Cloud request was blocked",
     "reports/RETRO_QA.md"
   ],
   "save": {
@@ -124,20 +124,20 @@
     ]
   },
   "deployment": {
-    "deployedCommit": "a2cd2603653d45dd6933f43ec49781da6be13533",
+    "deployedCommit": "88c658dab38c26295b19afc95860e26cbb2a1cb9",
     "url": "https://huynhngocsonuit2000github.github.io/ai-game-studio/games/midnight-greenhouse/index.html",
-    "observedAt": "2026-11-28T11:16:07.445Z",
+    "observedAt": "2026-11-29T02:03:45.726Z",
     "checks": {
       "revision": {
         "result": "PASS",
         "evidence": [
-          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46138300772/job/140960706623"
+          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46213259531/job/141193778444"
         ]
       },
       "http": {
         "result": "PASS",
         "evidence": [
-          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46138300772/job/140960706623"
+          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46213259531/job/141193778444"
         ]
       },
       "gameplay": {

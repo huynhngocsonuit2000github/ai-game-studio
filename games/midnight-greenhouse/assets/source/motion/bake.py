@@ -8,12 +8,12 @@ import math
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from scipy.ndimage import map_coordinates
 
 ART = Path(__file__).resolve().parents[2] / 'runtime' / 'art'
 BASE = ART / 'retro/motion'
-DEST = ART / 'retro/motion-library'
+DEST = ART / 'retro/combat-sprites'
 COLUMNS = 15
 TAU = math.tau
 
@@ -249,24 +249,24 @@ def porter_step(image, boot, phase, anchor):
 def bake(unit_id, original):
     source = Image.open(ART / original['asset']).convert('RGBA')
     width, height = original['cell']
-    size = 136 if unit_id == 'keeper' else 104
+    # Keep the approved plate's native resolution. The packed tile is cropped later.
+    size = height
     anchor = [round(p * size / length) for p, length in zip(original['anchorPx'], (width, height))]
     clips = clip_specs(unit_id, original['clips'])
-    frame_count = sum(clip[4] for clip in clips)
-    sheet = Image.new('RGBA', (COLUMNS * size, math.ceil(frame_count / COLUMNS) * size))
     mesh = Mesh(size, anchor[1] / size)
     porter_boot = None
     if unit_id == 'porter':
         porter_boot = shield_boot(source.crop((width, 0, 2 * width, height)).resize((size, size), Image.Resampling.LANCZOS))
-    reduced = {}
-    index = 0
+    metadata = {}
+    frames = []
+    bounds = [size, size, 0, 0]
     for name, parent, duration, loop, count, still in clips:
         row = original['clips'][parent]['row']
         base_count = original['clips'][parent]['frameCount']
         poses = [np.asarray(source.crop((i * width, row * height, (i+1) * width, (row+1) * height))
                             .resize((size, size), Image.Resampling.LANCZOS)) for i in range(base_count)]
-        reduced[name] = {'firstFrame': index, 'frameCount': count, 'durationTicks': duration,
-                         'loop': loop, 'reducedFrame': round(still * (count - 1))}
+        metadata[name] = {'firstFrame': len(frames), 'frameCount': count, 'durationTicks': duration,
+                          'loop': loop, 'reducedFrame': round(still * (count - 1))}
         for i in range(count):
             phase = i / (count if loop else count - 1)
             pose = poses[source_column(name, phase, base_count, unit_id in ANATOMY)]
@@ -278,22 +278,42 @@ def bake(unit_id, original):
             rendered = warp(pose, mesh.rig(unit_id, name, phase))
             if porter_boot is not None and name in ('walk', 'limp', 'enter'):
                 rendered = porter_step(rendered, porter_boot, phase * .4 if name == 'enter' else phase, anchor[1])
-            sheet.paste(rendered, ((index % COLUMNS) * size, (index // COLUMNS) * size))
-            index += 1
-    asset = f'retro/motion-library/{unit_id}-motion.webp'
-    sheet.save(ART / asset, quality=61, alpha_quality=84, method=6)
-    entry = {'asset': asset, 'source': original['source'], 'cell': [size, size], 'anchorPx': anchor,
-             'atlasSize': list(sheet.size), 'columns': COLUMNS, 'clips': reduced}
+            visible = rendered.getbbox(alpha_only=True)
+            if visible:
+                alpha = rendered.getchannel('A')
+                ink = rendered.convert('RGB')
+                detailed = ink.filter(ImageFilter.UnsharpMask(radius=.65, percent=92, threshold=3))
+                ink.paste(detailed, mask=alpha.point(lambda value: min(255, max(0, (value-170)*3))))
+                ink.putalpha(alpha)
+                rendered = ink
+                bounds[:2] = [min(a, b) for a, b in zip(bounds[:2], visible[:2])]
+                bounds[2:] = [max(a, b) for a, b in zip(bounds[2:], visible[2:])]
+            frames.append(rendered)
+    # Common crop keeps every frame registered. Transparent gutters isolate adjacent cels.
+    left = min(bounds[0], anchor[0]) - 2
+    top = min(bounds[1], anchor[1]) - 2
+    right = max(bounds[2], anchor[0]+1) + 2
+    bottom = max(bounds[3], anchor[1]+1) + 2
+    cell_width, cell_height = right-left, bottom-top
+    sheet = Image.new('RGBA', (COLUMNS * cell_width, math.ceil(len(frames) / COLUMNS) * cell_height))
+    for index, frame in enumerate(frames):
+        sheet.paste(frame.crop((left, top, right, bottom)),
+                    ((index % COLUMNS) * cell_width, (index // COLUMNS) * cell_height))
+    asset = f'retro/combat-sprites/{unit_id}-motion.webp'
+    sheet.save(ART / asset, quality=77, alpha_quality=100, method=6)
+    entry = {'asset': asset, 'source': original['source'], 'cell': [cell_width, cell_height],
+             'designHeight': size, 'anchorPx': [anchor[0]-left, anchor[1]-top],
+             'atlasSize': list(sheet.size), 'columns': COLUMNS, 'clips': metadata}
     if unit_id in ANATOMY:
         left, right, _, _, _ = ANATOMY[unit_id]
         front_toe = .278 + GAIT[0][0] * 1.80 if unit_id == 'porter' else left[0] + GAIT[0][0] * 1.4
         entry['feet'] = [round(front_toe * size - anchor[0]), round((right[0] + GAIT[4][2] * 1.4) * size - anchor[0])]
-    print(unit_id, frame_count, len(clips), (ART / asset).stat().st_size, flush=True)
+    print(unit_id, len(frames), cell_width, cell_height, (ART / asset).stat().st_size, flush=True)
     return entry
 
 if __name__ == '__main__':
     DEST.mkdir(parents=True, exist_ok=True)
     previous = json.loads((BASE / 'atlas.json').read_text())
-    manifest = {'schemaVersion': 2, 'tickRate': 30,
+    manifest = {'schemaVersion': 3, 'tickRate': 30,
                 'units': {key: bake(key, entry) for key, entry in previous['units'].items()}}
     (DEST / 'atlas.json').write_text(json.dumps(manifest, indent=2) + '\n')

@@ -1,4 +1,4 @@
-import { COLUMNS, HZ, LANES } from './content.js';
+import { COLUMNS, HZ, LANES, ticks } from './content.js';
 import type { CardId, Content, EnemyId } from './content.js';
 import type { Garden, Effect } from './simulation.js';
 
@@ -10,20 +10,45 @@ const groundGaits = new Set(['walk', 'limp', 'phaseWalk']);
 export async function loadArena(content: Content) {
   const images = new Map<string, HTMLImageElement>();
   const motion = new Map<string, Motion>();
+  const lead = 18;
+  const firstUse = new Map<CardId | EnemyId, number>();
+  const readyAt = (seconds: number) => Math.max(0, ticks(content.preparationSeconds + seconds - lead));
+  for (const card of content.cards) {
+    const unlock = content.level.waves.find(({ number }) => number === content.level.cardUnlocks[card.id]?.wave);
+    firstUse.set(card.id, unlock ? readyAt(unlock.atSeconds - unlock.announceLeadSeconds) : 0);
+  }
+  for (const { atSeconds, groups } of content.level.waves) for (const group of groups) {
+    const deadline = readyAt(atSeconds + group.offsetSeconds);
+    firstUse.set(group.enemy, Math.min(firstUse.get(group.enemy) ?? Infinity, deadline));
+  }
+  const scheduled = [...firstUse].filter(([, at]) => at > 0).sort((a, b) => a[1] - b[1]);
+  let next = 0;
+  let missingMotion = false;
+  const loadStill = async (id: CardId | EnemyId) => {
+    const still = await loadImage('./art/' + content.sprites[id].asset).catch(() => undefined);
+    if (still) images.set(id, still);
+  };
+  const loadActor = async (id: CardId | EnemyId) => {
+    const animation = await loadMotion(id).catch(() => undefined);
+    if (animation) {
+      motion.set(id, animation);
+      return;
+    }
+    missingMotion = true;
+    console.warn('Greenhouse animation unavailable:', id);
+    if (!images.has(id)) await loadStill(id);
+  };
   const [board] = await Promise.all([
     loadImage('./art/' + content.arena.boardAsset),
-    ...Object.entries(content.sprites).map(async ([id, sprite]) => {
-      const animation = await loadMotion(id as CardId | EnemyId).catch(() => undefined);
-      if (animation) {
-        motion.set(id, animation);
-        return;
-      }
-      console.warn('Greenhouse animation unavailable:', id);
-      const still = await loadImage('./art/' + sprite.asset).catch(() => undefined);
-      if (still) images.set(id, still);
-    }),
+    ...[...firstUse].map(([id, at]) => at === 0 ? loadActor(id) : loadStill(id)),
   ]);
-  return { board, images, motion };
+  return {
+    board, images, motion,
+    hasMissingMotion: () => missingMotion,
+    preloadThrough(now: number) {
+      while (next < scheduled.length && scheduled[next][1] <= now) void loadActor(scheduled[next++][0]);
+    },
+  };
 }
 
 export class Painter {
@@ -111,17 +136,19 @@ export class Painter {
     context.save();
     context.translate(this.x(x), this.feet[lane]);
     context.scale(this.visualAspect, 1);
-    const movement = reduced || frames ? undefined : bodyMotion(id, pose);
-    const lift = -(movement?.y ?? 0);
+    const gait = groundGaits.has(pose.clip);
+    const movement = reduced ? undefined : bodyMotion(id, pose);
+    const accent = frames ? (gait ? .35 : .64) : 1;
+    const lift = gait && id !== 'courier' && frames ? 0 : -(movement?.y ?? 0) * accent;
     context.fillStyle = lift > .08 ? '#2c251932' : '#2c25194b';
     context.beginPath();
     context.ellipse(0, 0, sprite.size[0] * scale * (.36 - lift * .5), 7 - lift * 12, 0, 0, Math.PI * 2);
     context.fill();
-    if (!reduced && frames?.unit.feet && groundGaits.has(pose.clip)) {
+    if (!reduced && frames?.unit.feet && gait) {
       const halfStep = pose.age / frames.unit.clips[pose.clip].durationTicks % 1 * 2;
       const age = halfStep % 1;
       if (age < .28) {
-        const foot = frames.unit.feet[Math.floor(halfStep)] * height / frames.unit.cell[1];
+        const foot = frames.unit.feet[Math.floor(halfStep)] * height / frames.unit.designHeight;
         context.save();
         context.globalAlpha = .56 * (1 - age / .28);
         context.fillStyle = '#68543d';
@@ -133,11 +160,12 @@ export class Painter {
     }
     if (pose.clip === 'fall') context.globalAlpha = Math.min(1, (45 - pose.age) / 13);
     if (movement) {
-      const { x, y, lean, stretch } = movement;
+      const { x, lean, stretch } = movement;
       // The shear bends the upper body while keeping the atlas foot registration in place.
-      context.transform(1 - stretch * .38, 0, -lean, 1 + stretch, x * visibleHeight, y * visibleHeight);
+      context.transform(1 - stretch * accent * .38, 0, -lean * accent, 1 + stretch * accent,
+        x * visibleHeight * accent, -lift * visibleHeight);
     }
-    if ((!frames || !drawPose(context, frames, pose, height, reduced)) && image) {
+    if ((!frames || !drawPose(context, frames, pose, height, reduced ? 'essential' : 'full')) && image) {
       context.drawImage(image, -sprite.anchorPx[0] * scale, -sprite.anchorPx[1] * scale,
         sprite.size[0] * scale, sprite.size[1] * scale);
     }
@@ -312,6 +340,7 @@ export class Painter {
   draw(game: Garden, reduced: boolean, aftermath = 0, ghost?: { id: CardId; lane: number; col: number }, fraction = 0) {
     this.lastDraw = () => this.draw(game, reduced, aftermath, ghost, fraction);
     this.fitCanvas();
+    this.art.preloadThrough(game.now);
     const ctx = this.ctx;
     const motion = !reduced;
     ctx.drawImage(this.art.board, 0, 0, this.width, this.height);

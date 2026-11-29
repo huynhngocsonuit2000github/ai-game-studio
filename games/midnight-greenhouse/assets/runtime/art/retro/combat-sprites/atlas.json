@@ -1,21 +1,22 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "tickRate": 30,
   "units": {
     "pitcher": {
-      "asset": "retro/motion-library/pitcher-motion.webp",
+      "asset": "retro/combat-sprites/pitcher-motion.webp",
       "source": "retro/plants/pitcher.webp",
       "cell": [
-        104,
-        104
+        106,
+        138
       ],
+      "designHeight": 156,
       "anchorPx": [
-        52,
-        89
+        55,
+        115
       ],
       "atlasSize": [
-        1560,
-        1040
+        1590,
+        1380
       ],
       "columns": 15,
       "clips": {
@@ -85,19 +86,20 @@
       }
     },
     "fern": {
-      "asset": "retro/motion-library/fern-motion.webp",
+      "asset": "retro/combat-sprites/fern-motion.webp",
       "source": "retro/plants/fern.webp",
       "cell": [
-        104,
-        104
+        132,
+        141
       ],
+      "designHeight": 156,
       "anchorPx": [
-        52,
-        89
+        69,
+        118
       ],
       "atlasSize": [
-        1560,
-        1040
+        1980,
+        1410
       ],
       "columns": 15,
       "clips": {
@@ -167,19 +169,20 @@
       }
     },
     "bramble": {
-      "asset": "retro/motion-library/bramble-motion.webp",
+      "asset": "retro/combat-sprites/bramble-motion.webp",
       "source": "retro/plants/bramble.webp",
       "cell": [
-        104,
-        104
+        135,
+        142
       ],
+      "designHeight": 156,
       "anchorPx": [
-        52,
-        89
+        69,
+        119
       ],
       "atlasSize": [
-        1560,
-        1040
+        2025,
+        1420
       ],
       "columns": 15,
       "clips": {
@@ -249,19 +252,20 @@
       }
     },
     "orchid": {
-      "asset": "retro/motion-library/orchid-motion.webp",
+      "asset": "retro/combat-sprites/orchid-motion.webp",
       "source": "retro/plants/orchid.webp",
       "cell": [
-        104,
-        104
+        127,
+        137
       ],
+      "designHeight": 156,
       "anchorPx": [
-        52,
-        89
+        62,
+        114
       ],
       "atlasSize": [
-        1560,
-        1040
+        1905,
+        1370
       ],
       "columns": 15,
       "clips": {
@@ -331,19 +335,20 @@
       }
     },
     "moss": {
-      "asset": "retro/motion-library/moss-motion.webp",
+      "asset": "retro/combat-sprites/moss-motion.webp",
       "source": "retro/plants/moss.webp",
       "cell": [
-        104,
-        104
+        128,
+        137
       ],
+      "designHeight": 156,
       "anchorPx": [
-        52,
-        89
+        66,
+        113
       ],
       "atlasSize": [
-        1560,
-        1040
+        1920,
+        1370
       ],
       "columns": 15,
       "clips": {
@@ -413,19 +418,20 @@
       }
     },
     "pod": {
-      "asset": "retro/motion-library/pod-motion.webp",
+      "asset": "retro/combat-sprites/pod-motion.webp",
       "source": "retro/plants/pod.webp",
       "cell": [
-        104,
-        104
+        132,
+        142
       ],
+      "designHeight": 156,
       "anchorPx": [
-        52,
-        89
+        63,
+        118
       ],
       "atlasSize": [
-        1560,
-        1040
+        1980,
+        1420
       ],
       "columns": 15,
       "clips": {
@@ -495,19 +501,20 @@
       }
     },
     "walker": {
-      "asset": "retro/motion-library/walker-motion.webp",
+      "asset": "retro/combat-sprites/walker-motion.webp",
       "source": "retro/enemies/walker.webp",
       "cell": [
-        104,
-        104
+        136,
+        139
       ],
+      "designHeight": 156,
       "anchorPx": [
-        52,
-        89
+        68,
+        116
       ],
       "atlasSize": [
-        1560,
-        1456
+        2040,
+        1946
       ],
       "columns": 15,
       "clips": {
@@ -604,24 +611,25 @@
         }
       },
       "feet": [
-        -20,
-        6
+        -31,
+        9
       ]
     },
     "courier": {
-      "asset": "retro/motion-library/courier-motion.webp",
+      "asset": "retro/combat-sprites/courier-motion.webp",
       "source": "retro/enemies/courier.webp",
       "cell": [
-        104,
-        104
+        152,
+        131
       ],
+      "designHeight": 156,
       "anchorPx": [
-        52,
-        89
+        80,
+        108
       ],
       "atlasSize": [
-        1560,
-        1456
+        2280,
+        1834
       ],
       "columns": 15,
       "clips": {
@@ -718,24 +726,25 @@
         }
       },
       "feet": [
-        -25,
-        -1
+        -37,
+        -2
       ]
     },
     "porter": {
-      "asset": "retro/motion-library/porter-motion.webp",
+      "asset": "retro/combat-sprites/porter-motion.webp",
       "source": "retro/enemies/porter.webp",
       "cell": [
-        104,
-        104
+        134,
+        137
       ],
+      "designHeight": 156,
       "anchorPx": [
-        52,
-        89
+        69,
+        114
       ],
       "atlasSize": [
-        1560,
-        1560
+        2010,
+        2055
       ],
       "columns": 15,
       "clips": {
@@ -839,24 +848,25 @@
         }
       },
       "feet": [
-        -33,
-        13
+        -50,
+        20
       ]
     },
     "raincoat": {
-      "asset": "retro/motion-library/raincoat-motion.webp",
+      "asset": "retro/combat-sprites/raincoat-motion.webp",
       "source": "retro/enemies/raincoat.webp",
       "cell": [
-        104,
-        104
+        113,
+        139
       ],
+      "designHeight": 156,
       "anchorPx": [
-        52,
-        89
+        61,
+        116
       ],
       "atlasSize": [
-        1560,
-        1560
+        1695,
+        2085
       ],
       "columns": 15,
       "clips": {
@@ -960,24 +970,25 @@
         }
       },
       "feet": [
-        -25,
-        9
+        -37,
+        14
       ]
     },
     "mender": {
-      "asset": "retro/motion-library/mender-motion.webp",
+      "asset": "retro/combat-sprites/mender-motion.webp",
       "source": "retro/enemies/mender.webp",
       "cell": [
-        104,
-        104
+        136,
+        140
       ],
+      "designHeight": 156,
       "anchorPx": [
-        52,
-        89
+        73,
+        117
       ],
       "atlasSize": [
-        1560,
-        1560
+        2040,
+        2100
       ],
       "columns": 15,
       "clips": {
@@ -1081,24 +1092,25 @@
         }
       },
       "feet": [
-        -22,
-        8
+        -32,
+        12
       ]
     },
     "keeper": {
-      "asset": "retro/motion-library/keeper-motion.webp",
+      "asset": "retro/combat-sprites/keeper-motion.webp",
       "source": "retro/enemies/keeper.webp",
       "cell": [
-        136,
-        136
+        173,
+        154
       ],
+      "designHeight": 192,
       "anchorPx": [
-        68,
-        116
+        86,
+        127
       ],
       "atlasSize": [
-        2040,
-        2448
+        2595,
+        2772
       ],
       "columns": 15,
       "clips": {
@@ -1216,8 +1228,8 @@
         }
       },
       "feet": [
-        -28,
-        9
+        -40,
+        13
       ]
     }
   }

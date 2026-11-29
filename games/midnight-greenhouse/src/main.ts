@@ -214,19 +214,19 @@ function enterStage(id: LevelId) {
   void start();
 }
 
-function getArena(stage: Content) {
+function getArena(stage: Content): ReturnType<typeof loadArena> {
   const id = stage.level.id;
-  let promise = arenaPromises.get(id);
-  if (!promise) {
-    promise = loadArena(stage).then((media) => {
-      if (media.motion.size < Object.keys(stage.sprites).length) arenaPromises.delete(id);
-      return media;
-    }, (error: unknown) => {
-      arenaPromises.delete(id);
-      throw error;
-    });
-    arenaPromises.set(id, promise);
-  }
+  const cached = arenaPromises.get(id);
+  if (cached) return cached.then((media) => {
+    if (!media.hasMissingMotion()) return media;
+    arenaPromises.delete(id);
+    return getArena(stage);
+  });
+  const promise = loadArena(stage).catch((error: unknown) => {
+    arenaPromises.delete(id);
+    throw error;
+  });
+  arenaPromises.set(id, promise);
   return promise;
 }
 
@@ -288,7 +288,7 @@ function settings() {
       `<label class="slider">${label}<input id="mix-${key}" type="range" min="0" max="100" value="${Math.round(save.settings[key] * 100)}"></label>`).join('')}
     <label class="toggle"><input id="mix-mute" type="checkbox" ${save.settings.mute ? 'checked' : ''}>Tắt tiếng</label>
     <label class="toggle"><input id="mix-reduced" type="checkbox" ${save.settings.reduced ? 'checked' : ''}>Giảm chuyển động</label>
-    <p>Giữ tư thế ra đòn và phản ứng, giảm chuyển động trang trí.</p>
+    <p>Giảm chuyển động trang trí, vẫn giữ bước chân và các nhịp ra đòn.</p>
     <p id="save-status">${storageMessage()}</p>
     <div class="actions"><button id="settings-done" class="primary">Xong</button></div></div>`, () => {
     const changed = () => {
