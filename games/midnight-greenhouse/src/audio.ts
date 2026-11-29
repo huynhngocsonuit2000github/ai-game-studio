@@ -2,12 +2,14 @@ import type { Cue } from './simulation.js';
 import type { Settings } from './save.js';
 
 type Bed = 'off' | 'watch' | 'storm';
-type Track = 'retro/courtyard' | 'retro/rush';
+type Track = 'retro/courtyard' | 'retro/rush' | 'moonwater/lantern-theme' | 'moonwater/moonwater-theme';
 type Voice = { source: AudioBufferSourceNode; cue: Cue };
 type Loop = { source: AudioBufferSourceNode; gain: GainNode };
 
-const priority: Partial<Record<Cue, number>> = { breach: 2, warning: 2, bell: 3, unlock: 2, "valve-lock": 2, victory: 3, defeat: 3 };
-const tracks: Track[] = ['retro/courtyard', 'retro/rush'];
+const priority: Partial<Record<Cue, number>> = { breach: 2, warning: 2, bell: 3, unlock: 2, "valve-lock": 2, victory: 3, defeat: 3, 'koi-surge': 3, 'tide-warning': 2 };
+const tracks: Track[] = ['retro/courtyard', 'retro/rush', 'moonwater/lantern-theme', 'moonwater/moonwater-theme'];
+export const moonCues = ['lantern-pulse', 'tide-warning', 'drum-command', 'arc-transfer', 'burrow-up',
+  'parasol-block', 'basket-hatch', 'koi-surge'] as const;
 
 export class Sound {
   private context?: AudioContext;
@@ -20,6 +22,7 @@ export class Sound {
   private voices = new Set<Voice>();
   private last = new Map<Cue, number>();
   private scene: Bed = 'off';
+  private zone: 'grove' | 'canal' | undefined;
   private paused = false;
   private voiceGeneration = 0;
   private blendStart = 0;
@@ -45,6 +48,8 @@ export class Sound {
       console.warn('Greenhouse Web Audio unavailable');
     }
   }
+
+  setZone(zone: 'grove' | 'canal' | undefined) { this.zone = zone; }
 
   setScene(scene: Bed) {
     if (this.scene === scene) return;
@@ -89,10 +94,13 @@ export class Sound {
   }
 
   private wantsLoop(name: Track) {
-    return this.scene !== 'off' && (name === 'retro/courtyard' || this.scene === 'storm');
+    if (this.scene === 'off') return false;
+    if (this.zone) return name === (this.zone === 'grove' ? 'moonwater/lantern-theme' : 'moonwater/moonwater-theme');
+    return name === 'retro/courtyard' || (name === 'retro/rush' && this.scene === 'storm');
   }
 
   private loopGain(name: Track) {
+    if (this.zone) return 0.65 + this.blend * 0.10;
     return name === 'retro/courtyard' ? (1 - this.blend) * 0.72 : this.blend * 0.68;
   }
 
@@ -139,7 +147,8 @@ export class Sound {
     this.last.set(cue, now);
     const generation = this.voiceGeneration;
     const retro = cue === 'collect' || cue === 'bell' || cue === 'unlock' || cue === 'shield-chip';
-    const buffer = await this.load(retro ? 'retro/' + cue : cue, context);
+    const moonwater = moonCues.some((id) => id === cue);
+    const buffer = await this.load((retro ? 'retro/' : moonwater ? 'moonwater/' : '') + cue, context);
     if (!buffer || generation !== this.voiceGeneration || this.paused || this.settings.mute) return;
     if (this.voices.size >= 8) {
       const interrupted = [...this.voices].find((voice) => (priority[voice.cue] ?? 0) < (priority[cue] ?? 0));

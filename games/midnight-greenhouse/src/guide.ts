@@ -1,4 +1,4 @@
-import { HZ } from './content.js';
+import { cardStats, HZ } from './content.js';
 import type { Card, CardId, Content, EnemyId, Hostile } from './content.js';
 import { drawPose, loadMotion } from './motion.js';
 
@@ -15,6 +15,8 @@ const names: Record<string, string> = {
   hurt: 'Nhận đòn', fall: 'Gục ngã', enter: 'Xuất hiện', recover: 'Lấy lại thăng bằng',
   hitHeavy: 'Nhận đòn mạnh', wilt: 'Héo khi yếu', biteWindup: 'Lấy đà vồ',
   biteRecovery: 'Thu thế sau khi vồ', blocked: 'Dừng trước vật cản', stunned: 'Bị choáng',
+  pulse: 'Rọi sương', tunnel: 'Đào hầm', surface: 'Trồi lên', drum: 'Gõ trống', folded: 'Thu tán dù',
+  place: 'Đặt giỏ', glide: 'Lướt nước', dive: 'Lặn',
   limp: 'Bước khập khiễng', phaseWalk: 'Bước ở pha hai',
 };
 
@@ -36,7 +38,7 @@ export class FieldGuide {
   private generation = 0;
   private guide?: Guide;
 
-  constructor(private back: () => void, private reduced: () => boolean) {
+  constructor(private back: () => void, private reduced: () => boolean, private card: (id: CardId) => Card | undefined) {
     this.node.className = 'field-guide';
     this.node.innerHTML = `<button id="guide-back" class="secondary">← Quay lại</button>
       <h1 tabindex="-1">Sổ tay Nhà Kính</h1>
@@ -132,16 +134,18 @@ export class FieldGuide {
 
   private badges(entry: Entry) {
     const guide = this.guide!;
-    const stats = entry.stats;
+    const stats = entry.stats && 'cost' in entry.stats ? (this.card(entry.stats.id) ?? entry.stats) : entry.stats;
     if (stats && 'cost' in stats) {
-      const base = [`${stats.cost} Ánh Hạt`, `${stats.hp} HP`, `Hồi thẻ ${number(stats.placementCooldownSeconds)} giây`];
+      const base = [`Bậc ${stats.rank ?? 1}`, `${stats.cost} Ánh Hạt`, `${stats.hp} HP`, `Hồi thẻ ${number(stats.placementCooldownSeconds)} giây`];
       switch (stats.id) {
         case 'pitcher': return [...base, `+${stats.payout} mỗi ${stats.payoutSeconds} giây`, `Tối đa ${guide.drops.maxPitchers} bình`];
-        case 'orchid': return [...base, `${stats.dryAdditionalTargets + 1} địch khi khô · ${stats.wetAdditionalTargets + 1} khi tưới`];
+        case 'orchid': return [...base, `${stats.damage} sát thương`, `${stats.dryAdditionalTargets + 1} địch khi khô · ${stats.wetAdditionalTargets + 1} khi tưới`];
         case 'moss': return [...base, `+${stats.wetHealPerSecond} HP/giây khi tưới`];
         case 'pod': return [...base, `Nạp ${number(stats.armSeconds)} giây`, `${stats.damage} sát thương`];
         case 'bramble': return [...base, `Giữ ${number(stats.rootSeconds)} giây`];
-        case 'fern': return [...base, `Tầm ${number(stats.rangeTiles)} ô`];
+        case 'lamp': case 'anchor': case 'conductor':
+          return [...base, ...Object.entries(cardStats(stats)).slice(1).map(([label, value]) => `${label} ${number(value)}`)];
+        case 'fern': return [...base, `${stats.damage} sát thương`, `Tầm ${number(stats.rangeTiles)} ô`];
       }
     }
     if (stats && 'speedTilesPerSecond' in stats) return [`${stats.hp} HP`, `${number(stats.speedTilesPerSecond)} ô/giây`];

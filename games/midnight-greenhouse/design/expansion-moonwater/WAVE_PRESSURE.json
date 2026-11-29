@@ -1,0 +1,1237 @@
+{
+  "schemaVersion": 1,
+  "levels": [
+    {
+      "levelId": "raincourt",
+      "expectedOriginalScheduled": 89,
+      "targetScheduled": 97,
+      "regularHpPct": 104,
+      "regularDamagePct": 103,
+      "bossHpPct": 100,
+      "bossDamagePct": 100,
+      "groups": [
+        {
+          "waveNumber": 2,
+          "groupIndex": 0,
+          "enemy": "walker",
+          "lane": 3,
+          "offsetSeconds": 0,
+          "beforeCount": 3,
+          "beforeGapSeconds": 3.0,
+          "afterCount": 4,
+          "afterGapSeconds": 2.0
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 0,
+          "enemy": "walker",
+          "lane": 2,
+          "offsetSeconds": 0,
+          "beforeCount": 5,
+          "beforeGapSeconds": 1.6,
+          "afterCount": 6,
+          "afterGapSeconds": 1.28
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 2,
+          "enemy": "courier",
+          "lane": 2,
+          "offsetSeconds": 12,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.0,
+          "afterCount": 6,
+          "afterGapSeconds": 1.2
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 0,
+          "enemy": "courier",
+          "lane": 4,
+          "offsetSeconds": 0,
+          "beforeCount": 5,
+          "beforeGapSeconds": 1.7,
+          "afterCount": 7,
+          "afterGapSeconds": 1.1333
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 1,
+          "enemy": "courier",
+          "lane": 4,
+          "offsetSeconds": 3,
+          "beforeCount": 5,
+          "beforeGapSeconds": 1.5,
+          "afterCount": 7,
+          "afterGapSeconds": 1.0
+        }
+      ]
+    },
+    {
+      "levelId": "pump-gallery",
+      "expectedOriginalScheduled": 113,
+      "targetScheduled": 126,
+      "regularHpPct": 106,
+      "regularDamagePct": 104,
+      "bossHpPct": 100,
+      "bossDamagePct": 100,
+      "groups": [
+        {
+          "waveNumber": 2,
+          "groupIndex": 4,
+          "enemy": "walker",
+          "lane": 1,
+          "offsetSeconds": 32,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.0,
+          "afterCount": 5,
+          "afterGapSeconds": 1.5
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 2,
+          "enemy": "walker",
+          "lane": 3,
+          "offsetSeconds": 13,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.6,
+          "afterCount": 8,
+          "afterGapSeconds": 1.1429
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 2,
+          "enemy": "courier",
+          "lane": 4,
+          "offsetSeconds": 10,
+          "beforeCount": 5,
+          "beforeGapSeconds": 1.5,
+          "afterCount": 7,
+          "afterGapSeconds": 1.0
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 4,
+          "enemy": "walker",
+          "lane": 2,
+          "offsetSeconds": 31,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.4,
+          "afterCount": 7,
+          "afterGapSeconds": 1.1667
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 0,
+          "enemy": "courier",
+          "lane": 1,
+          "offsetSeconds": 0,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.55,
+          "afterCount": 8,
+          "afterGapSeconds": 1.1071
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 5,
+          "enemy": "walker",
+          "lane": 1,
+          "offsetSeconds": 41,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.45,
+          "afterCount": 7,
+          "afterGapSeconds": 1.2083
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 2,
+          "enemy": "courier",
+          "lane": 1,
+          "offsetSeconds": 9,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.6,
+          "afterCount": 8,
+          "afterGapSeconds": 1.1429
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 3,
+          "enemy": "walker",
+          "lane": 2,
+          "offsetSeconds": 17,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.33,
+          "afterCount": 8,
+          "afterGapSeconds": 0.95
+        }
+      ]
+    },
+    {
+      "levelId": "lightning-dome",
+      "expectedOriginalScheduled": 152,
+      "targetScheduled": 171,
+      "regularHpPct": 108,
+      "regularDamagePct": 105,
+      "bossHpPct": 105,
+      "bossDamagePct": 103,
+      "groups": [
+        {
+          "waveNumber": 2,
+          "groupIndex": 3,
+          "enemy": "walker",
+          "lane": 4,
+          "offsetSeconds": 19,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.0,
+          "afterCount": 5,
+          "afterGapSeconds": 1.5
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 3,
+          "enemy": "courier",
+          "lane": 2,
+          "offsetSeconds": 23,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.4,
+          "afterCount": 8,
+          "afterGapSeconds": 1.0
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 1,
+          "enemy": "courier",
+          "lane": 4,
+          "offsetSeconds": 6,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.7,
+          "afterCount": 8,
+          "afterGapSeconds": 1.2143
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 4,
+          "enemy": "walker",
+          "lane": 3,
+          "offsetSeconds": 29,
+          "beforeCount": 7,
+          "beforeGapSeconds": 1.45,
+          "afterCount": 8,
+          "afterGapSeconds": 1.2429
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 3,
+          "enemy": "courier",
+          "lane": 1,
+          "offsetSeconds": 20,
+          "beforeCount": 7,
+          "beforeGapSeconds": 1.35,
+          "afterCount": 9,
+          "afterGapSeconds": 1.0125
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 5,
+          "enemy": "walker",
+          "lane": 2,
+          "offsetSeconds": 40,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.4,
+          "afterCount": 8,
+          "afterGapSeconds": 1.0
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 3,
+          "enemy": "courier",
+          "lane": 2,
+          "offsetSeconds": 20,
+          "beforeCount": 7,
+          "beforeGapSeconds": 1.25,
+          "afterCount": 9,
+          "afterGapSeconds": 0.9375
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 5,
+          "enemy": "walker",
+          "lane": 4,
+          "offsetSeconds": 34,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.5,
+          "afterCount": 8,
+          "afterGapSeconds": 1.0714
+        },
+        {
+          "waveNumber": 7,
+          "groupIndex": 1,
+          "enemy": "walker",
+          "lane": 3,
+          "offsetSeconds": 2,
+          "beforeCount": 4,
+          "beforeGapSeconds": 1.75,
+          "afterCount": 6,
+          "afterGapSeconds": 1.05
+        },
+        {
+          "waveNumber": 7,
+          "groupIndex": 3,
+          "enemy": "courier",
+          "lane": 4,
+          "offsetSeconds": 10,
+          "beforeCount": 5,
+          "beforeGapSeconds": 1.7,
+          "afterCount": 7,
+          "afterGapSeconds": 1.1333
+        },
+        {
+          "waveNumber": 7,
+          "groupIndex": 7,
+          "enemy": "courier",
+          "lane": 2,
+          "offsetSeconds": 34,
+          "beforeCount": 5,
+          "beforeGapSeconds": 1.6,
+          "afterCount": 6,
+          "afterGapSeconds": 1.28
+        }
+      ]
+    },
+    {
+      "levelId": "firefly-lane",
+      "expectedOriginalScheduled": 99,
+      "targetScheduled": 117,
+      "regularHpPct": 108,
+      "regularDamagePct": 105,
+      "bossHpPct": 100,
+      "bossDamagePct": 100,
+      "groups": [
+        {
+          "waveNumber": 2,
+          "groupIndex": 2,
+          "enemy": "walker",
+          "lane": 2,
+          "offsetSeconds": 25,
+          "beforeCount": 5,
+          "beforeGapSeconds": 2.1,
+          "afterCount": 7,
+          "afterGapSeconds": 1.4
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 0,
+          "enemy": "walker",
+          "lane": 4,
+          "offsetSeconds": 0,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.0,
+          "afterCount": 6,
+          "afterGapSeconds": 1.2
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 2,
+          "enemy": "courier",
+          "lane": 3,
+          "offsetSeconds": 18,
+          "beforeCount": 4,
+          "beforeGapSeconds": 1.8,
+          "afterCount": 5,
+          "afterGapSeconds": 1.35
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 1,
+          "enemy": "courier",
+          "lane": 4,
+          "offsetSeconds": 8,
+          "beforeCount": 5,
+          "beforeGapSeconds": 1.65,
+          "afterCount": 7,
+          "afterGapSeconds": 1.1
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 4,
+          "enemy": "walker",
+          "lane": 2,
+          "offsetSeconds": 40,
+          "beforeCount": 5,
+          "beforeGapSeconds": 1.5,
+          "afterCount": 7,
+          "afterGapSeconds": 1.0
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 2,
+          "enemy": "walker",
+          "lane": 3,
+          "offsetSeconds": 15,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.4,
+          "afterCount": 8,
+          "afterGapSeconds": 1.0
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 3,
+          "enemy": "courier",
+          "lane": 4,
+          "offsetSeconds": 26,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.45,
+          "afterCount": 8,
+          "afterGapSeconds": 1.0357
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 2,
+          "enemy": "courier",
+          "lane": 1,
+          "offsetSeconds": 18,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.65,
+          "afterCount": 8,
+          "afterGapSeconds": 1.1786
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 4,
+          "enemy": "walker",
+          "lane": 3,
+          "offsetSeconds": 29,
+          "beforeCount": 7,
+          "beforeGapSeconds": 1.35,
+          "afterCount": 9,
+          "afterGapSeconds": 1.0125
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 1,
+          "enemy": "digger",
+          "lane": 2,
+          "offsetSeconds": 7,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.8,
+          "afterCount": 5,
+          "afterGapSeconds": 2.1
+        }
+      ]
+    },
+    {
+      "levelId": "veil-garden",
+      "expectedOriginalScheduled": 107,
+      "targetScheduled": 128,
+      "regularHpPct": 109,
+      "regularDamagePct": 106,
+      "bossHpPct": 100,
+      "bossDamagePct": 100,
+      "groups": [
+        {
+          "waveNumber": 2,
+          "groupIndex": 1,
+          "enemy": "walker",
+          "lane": 4,
+          "offsetSeconds": 6,
+          "beforeCount": 5,
+          "beforeGapSeconds": 2.0,
+          "afterCount": 7,
+          "afterGapSeconds": 1.3333
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 3,
+          "enemy": "walker",
+          "lane": 3,
+          "offsetSeconds": 22,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.4,
+          "afterCount": 8,
+          "afterGapSeconds": 1.0
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 4,
+          "enemy": "courier",
+          "lane": 4,
+          "offsetSeconds": 35,
+          "beforeCount": 5,
+          "beforeGapSeconds": 1.45,
+          "afterCount": 6,
+          "afterGapSeconds": 1.16
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 2,
+          "enemy": "courier",
+          "lane": 1,
+          "offsetSeconds": 14,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.3,
+          "afterCount": 8,
+          "afterGapSeconds": 0.9286
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 5,
+          "enemy": "walker",
+          "lane": 2,
+          "offsetSeconds": 38,
+          "beforeCount": 4,
+          "beforeGapSeconds": 1.5,
+          "afterCount": 6,
+          "afterGapSeconds": 0.9
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 2,
+          "enemy": "walker",
+          "lane": 1,
+          "offsetSeconds": 16,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.6,
+          "afterCount": 8,
+          "afterGapSeconds": 1.1429
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 4,
+          "enemy": "courier",
+          "lane": 2,
+          "offsetSeconds": 34,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.25,
+          "afterCount": 8,
+          "afterGapSeconds": 0.8929
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 0,
+          "enemy": "porter",
+          "lane": 4,
+          "offsetSeconds": 0,
+          "beforeCount": 3,
+          "beforeGapSeconds": 3.6,
+          "afterCount": 4,
+          "afterGapSeconds": 2.4
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 4,
+          "enemy": "courier",
+          "lane": 1,
+          "offsetSeconds": 30,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.5,
+          "afterCount": 8,
+          "afterGapSeconds": 1.0714
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 5,
+          "enemy": "walker",
+          "lane": 2,
+          "offsetSeconds": 40,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.4,
+          "afterCount": 8,
+          "afterGapSeconds": 1.0
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 0,
+          "enemy": "digger",
+          "lane": 2,
+          "offsetSeconds": 0,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.8,
+          "afterCount": 6,
+          "afterGapSeconds": 1.68
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 2,
+          "enemy": "parasol",
+          "lane": 4,
+          "offsetSeconds": 11,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.8,
+          "afterCount": 5,
+          "afterGapSeconds": 2.1
+        }
+      ]
+    },
+    {
+      "levelId": "lantern-festival",
+      "expectedOriginalScheduled": 122,
+      "targetScheduled": 146,
+      "regularHpPct": 110,
+      "regularDamagePct": 106,
+      "bossHpPct": 100,
+      "bossDamagePct": 100,
+      "groups": [
+        {
+          "waveNumber": 2,
+          "groupIndex": 2,
+          "enemy": "walker",
+          "lane": 4,
+          "offsetSeconds": 10,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.0,
+          "afterCount": 6,
+          "afterGapSeconds": 1.2
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 4,
+          "enemy": "walker",
+          "lane": 4,
+          "offsetSeconds": 30,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.35,
+          "afterCount": 8,
+          "afterGapSeconds": 0.9643
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 1,
+          "enemy": "digger",
+          "lane": 1,
+          "offsetSeconds": 8,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.6,
+          "afterCount": 6,
+          "afterGapSeconds": 1.56
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 4,
+          "enemy": "courier",
+          "lane": 1,
+          "offsetSeconds": 30,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.3,
+          "afterCount": 8,
+          "afterGapSeconds": 0.9286
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 0,
+          "enemy": "parasol",
+          "lane": 4,
+          "offsetSeconds": 0,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.8,
+          "afterCount": 6,
+          "afterGapSeconds": 1.68
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 2,
+          "enemy": "carrier",
+          "lane": 2,
+          "offsetSeconds": 12,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.8,
+          "afterCount": 5,
+          "afterGapSeconds": 2.1
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 1,
+          "enemy": "walker",
+          "lane": 1,
+          "offsetSeconds": 7,
+          "beforeCount": 7,
+          "beforeGapSeconds": 1.45,
+          "afterCount": 9,
+          "afterGapSeconds": 1.0875
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 2,
+          "enemy": "parasol",
+          "lane": 3,
+          "offsetSeconds": 16,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.8,
+          "afterCount": 6,
+          "afterGapSeconds": 1.68
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 3,
+          "enemy": "raincoat",
+          "lane": 2,
+          "offsetSeconds": 24,
+          "beforeCount": 4,
+          "beforeGapSeconds": 3.0,
+          "afterCount": 6,
+          "afterGapSeconds": 1.8
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 1,
+          "enemy": "walker",
+          "lane": 3,
+          "offsetSeconds": 5,
+          "beforeCount": 7,
+          "beforeGapSeconds": 1.3,
+          "afterCount": 9,
+          "afterGapSeconds": 0.975
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 4,
+          "enemy": "courier",
+          "lane": 1,
+          "offsetSeconds": 30,
+          "beforeCount": 7,
+          "beforeGapSeconds": 1.45,
+          "afterCount": 9,
+          "afterGapSeconds": 1.0875
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 2,
+          "enemy": "carrier",
+          "lane": 2,
+          "offsetSeconds": 12,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.6,
+          "afterCount": 6,
+          "afterGapSeconds": 1.56
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 3,
+          "enemy": "parasol",
+          "lane": 4,
+          "offsetSeconds": 20,
+          "beforeCount": 4,
+          "beforeGapSeconds": 3.0,
+          "afterCount": 5,
+          "afterGapSeconds": 2.25
+        }
+      ]
+    },
+    {
+      "levelId": "moon-canal",
+      "expectedOriginalScheduled": 114,
+      "targetScheduled": 137,
+      "regularHpPct": 110,
+      "regularDamagePct": 106,
+      "bossHpPct": 100,
+      "bossDamagePct": 100,
+      "groups": [
+        {
+          "waveNumber": 2,
+          "groupIndex": 1,
+          "enemy": "walker",
+          "lane": 4,
+          "offsetSeconds": 9,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.0,
+          "afterCount": 6,
+          "afterGapSeconds": 1.2
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 0,
+          "enemy": "skater",
+          "lane": 1,
+          "offsetSeconds": 0,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.55,
+          "afterCount": 6,
+          "afterGapSeconds": 1.53
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 2,
+          "enemy": "walker",
+          "lane": 2,
+          "offsetSeconds": 15,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.55,
+          "afterCount": 7,
+          "afterGapSeconds": 1.2917
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 0,
+          "enemy": "skater",
+          "lane": 3,
+          "offsetSeconds": 0,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.6,
+          "afterCount": 6,
+          "afterGapSeconds": 1.56
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 2,
+          "enemy": "courier",
+          "lane": 1,
+          "offsetSeconds": 17,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.65,
+          "afterCount": 8,
+          "afterGapSeconds": 1.1786
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 1,
+          "enemy": "carrier",
+          "lane": 4,
+          "offsetSeconds": 6,
+          "beforeCount": 3,
+          "beforeGapSeconds": 3.2,
+          "afterCount": 4,
+          "afterGapSeconds": 2.1333
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 0,
+          "enemy": "skater",
+          "lane": 2,
+          "offsetSeconds": 0,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.85,
+          "afterCount": 8,
+          "afterGapSeconds": 1.3214
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 4,
+          "enemy": "walker",
+          "lane": 2,
+          "offsetSeconds": 40,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.45,
+          "afterCount": 8,
+          "afterGapSeconds": 1.0357
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 1,
+          "enemy": "digger",
+          "lane": 3,
+          "offsetSeconds": 9,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.6,
+          "afterCount": 6,
+          "afterGapSeconds": 1.56
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 0,
+          "enemy": "skater",
+          "lane": 4,
+          "offsetSeconds": 0,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.8,
+          "afterCount": 8,
+          "afterGapSeconds": 1.2857
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 3,
+          "enemy": "courier",
+          "lane": 1,
+          "offsetSeconds": 24,
+          "beforeCount": 7,
+          "beforeGapSeconds": 1.4,
+          "afterCount": 9,
+          "afterGapSeconds": 1.05
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 4,
+          "enemy": "carrier",
+          "lane": 3,
+          "offsetSeconds": 33,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.8,
+          "afterCount": 6,
+          "afterGapSeconds": 1.68
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 1,
+          "enemy": "porter",
+          "lane": 2,
+          "offsetSeconds": 9,
+          "beforeCount": 3,
+          "beforeGapSeconds": 4.5,
+          "afterCount": 4,
+          "afterGapSeconds": 3.0
+        }
+      ]
+    },
+    {
+      "levelId": "tidal-crossing",
+      "expectedOriginalScheduled": 125,
+      "targetScheduled": 151,
+      "regularHpPct": 111,
+      "regularDamagePct": 107,
+      "bossHpPct": 100,
+      "bossDamagePct": 100,
+      "groups": [
+        {
+          "waveNumber": 2,
+          "groupIndex": 1,
+          "enemy": "skater",
+          "lane": 1,
+          "offsetSeconds": 4,
+          "beforeCount": 5,
+          "beforeGapSeconds": 2.0,
+          "afterCount": 7,
+          "afterGapSeconds": 1.3333
+        },
+        {
+          "waveNumber": 2,
+          "groupIndex": 4,
+          "enemy": "courier",
+          "lane": 4,
+          "offsetSeconds": 35,
+          "beforeCount": 5,
+          "beforeGapSeconds": 1.6,
+          "afterCount": 6,
+          "afterGapSeconds": 1.28
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 0,
+          "enemy": "skater",
+          "lane": 2,
+          "offsetSeconds": 0,
+          "beforeCount": 5,
+          "beforeGapSeconds": 1.9,
+          "afterCount": 7,
+          "afterGapSeconds": 1.2667
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 2,
+          "enemy": "digger",
+          "lane": 1,
+          "offsetSeconds": 15,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.8,
+          "afterCount": 6,
+          "afterGapSeconds": 1.68
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 0,
+          "enemy": "skater",
+          "lane": 4,
+          "offsetSeconds": 0,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.8,
+          "afterCount": 8,
+          "afterGapSeconds": 1.2857
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 4,
+          "enemy": "courier",
+          "lane": 4,
+          "offsetSeconds": 37,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.45,
+          "afterCount": 8,
+          "afterGapSeconds": 1.0357
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 1,
+          "enemy": "carrier",
+          "lane": 3,
+          "offsetSeconds": 8,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.8,
+          "afterCount": 5,
+          "afterGapSeconds": 2.1
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 0,
+          "enemy": "skater",
+          "lane": 1,
+          "offsetSeconds": 0,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.8,
+          "afterCount": 8,
+          "afterGapSeconds": 1.2857
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 2,
+          "enemy": "walker",
+          "lane": 2,
+          "offsetSeconds": 12,
+          "beforeCount": 7,
+          "beforeGapSeconds": 1.33,
+          "afterCount": 9,
+          "afterGapSeconds": 0.9975
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 3,
+          "enemy": "porter",
+          "lane": 3,
+          "offsetSeconds": 24,
+          "beforeCount": 4,
+          "beforeGapSeconds": 3.3,
+          "afterCount": 6,
+          "afterGapSeconds": 1.98
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 0,
+          "enemy": "skater",
+          "lane": 3,
+          "offsetSeconds": 0,
+          "beforeCount": 7,
+          "beforeGapSeconds": 1.65,
+          "afterCount": 9,
+          "afterGapSeconds": 1.2375
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 1,
+          "enemy": "carrier",
+          "lane": 4,
+          "offsetSeconds": 8,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.5,
+          "afterCount": 6,
+          "afterGapSeconds": 1.5
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 2,
+          "enemy": "parasol",
+          "lane": 1,
+          "offsetSeconds": 18,
+          "beforeCount": 5,
+          "beforeGapSeconds": 2.6,
+          "afterCount": 7,
+          "afterGapSeconds": 1.7333
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 3,
+          "enemy": "raincoat",
+          "lane": 2,
+          "offsetSeconds": 29,
+          "beforeCount": 5,
+          "beforeGapSeconds": 2.9,
+          "afterCount": 7,
+          "afterGapSeconds": 1.9333
+        }
+      ]
+    },
+    {
+      "levelId": "glass-koi",
+      "expectedOriginalScheduled": 147,
+      "targetScheduled": 178,
+      "regularHpPct": 112,
+      "regularDamagePct": 108,
+      "bossHpPct": 108,
+      "bossDamagePct": 105,
+      "groups": [
+        {
+          "waveNumber": 2,
+          "groupIndex": 1,
+          "enemy": "skater",
+          "lane": 4,
+          "offsetSeconds": 6,
+          "beforeCount": 5,
+          "beforeGapSeconds": 2.0,
+          "afterCount": 7,
+          "afterGapSeconds": 1.3333
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 0,
+          "enemy": "skater",
+          "lane": 1,
+          "offsetSeconds": 0,
+          "beforeCount": 5,
+          "beforeGapSeconds": 2.13,
+          "afterCount": 7,
+          "afterGapSeconds": 1.42
+        },
+        {
+          "waveNumber": 3,
+          "groupIndex": 4,
+          "enemy": "walker",
+          "lane": 3,
+          "offsetSeconds": 31,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.5,
+          "afterCount": 7,
+          "afterGapSeconds": 1.25
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 0,
+          "enemy": "skater",
+          "lane": 2,
+          "offsetSeconds": 0,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.85,
+          "afterCount": 8,
+          "afterGapSeconds": 1.3214
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 2,
+          "enemy": "raincoat",
+          "lane": 4,
+          "offsetSeconds": 15,
+          "beforeCount": 4,
+          "beforeGapSeconds": 3.0,
+          "afterCount": 6,
+          "afterGapSeconds": 1.8
+        },
+        {
+          "waveNumber": 4,
+          "groupIndex": 3,
+          "enemy": "digger",
+          "lane": 1,
+          "offsetSeconds": 25,
+          "beforeCount": 5,
+          "beforeGapSeconds": 2.3,
+          "afterCount": 6,
+          "afterGapSeconds": 1.84
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 0,
+          "enemy": "skater",
+          "lane": 4,
+          "offsetSeconds": 0,
+          "beforeCount": 7,
+          "beforeGapSeconds": 1.55,
+          "afterCount": 9,
+          "afterGapSeconds": 1.1625
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 1,
+          "enemy": "parasol",
+          "lane": 1,
+          "offsetSeconds": 10,
+          "beforeCount": 5,
+          "beforeGapSeconds": 2.5,
+          "afterCount": 7,
+          "afterGapSeconds": 1.6667
+        },
+        {
+          "waveNumber": 5,
+          "groupIndex": 2,
+          "enemy": "carrier",
+          "lane": 2,
+          "offsetSeconds": 22,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.6,
+          "afterCount": 6,
+          "afterGapSeconds": 1.56
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 2,
+          "enemy": "skater",
+          "lane": 3,
+          "offsetSeconds": 14,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.7,
+          "afterCount": 8,
+          "afterGapSeconds": 1.2143
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 3,
+          "enemy": "courier",
+          "lane": 4,
+          "offsetSeconds": 25,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.45,
+          "afterCount": 8,
+          "afterGapSeconds": 1.0357
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 0,
+          "enemy": "digger",
+          "lane": 2,
+          "offsetSeconds": 0,
+          "beforeCount": 5,
+          "beforeGapSeconds": 2.4,
+          "afterCount": 7,
+          "afterGapSeconds": 1.6
+        },
+        {
+          "waveNumber": 6,
+          "groupIndex": 4,
+          "enemy": "parasol",
+          "lane": 1,
+          "offsetSeconds": 35,
+          "beforeCount": 4,
+          "beforeGapSeconds": 3.0,
+          "afterCount": 5,
+          "afterGapSeconds": 2.25
+        },
+        {
+          "waveNumber": 7,
+          "groupIndex": 1,
+          "enemy": "skater",
+          "lane": 4,
+          "offsetSeconds": 6,
+          "beforeCount": 5,
+          "beforeGapSeconds": 2.1,
+          "afterCount": 7,
+          "afterGapSeconds": 1.4
+        },
+        {
+          "waveNumber": 7,
+          "groupIndex": 4,
+          "enemy": "walker",
+          "lane": 1,
+          "offsetSeconds": 30,
+          "beforeCount": 6,
+          "beforeGapSeconds": 1.5,
+          "afterCount": 8,
+          "afterGapSeconds": 1.0714
+        },
+        {
+          "waveNumber": 7,
+          "groupIndex": 6,
+          "enemy": "skater",
+          "lane": 3,
+          "offsetSeconds": 49,
+          "beforeCount": 4,
+          "beforeGapSeconds": 2.5,
+          "afterCount": 6,
+          "afterGapSeconds": 1.5
+        },
+        {
+          "waveNumber": 7,
+          "groupIndex": 2,
+          "enemy": "parasol",
+          "lane": 2,
+          "offsetSeconds": 15,
+          "beforeCount": 4,
+          "beforeGapSeconds": 3.0,
+          "afterCount": 6,
+          "afterGapSeconds": 1.8
+        }
+      ]
+    }
+  ]
+}

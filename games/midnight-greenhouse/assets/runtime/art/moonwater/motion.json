@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 1,
+  "tickRate": 30,
+  "units": {
+    "lamp": {
+      "asset": "moonwater/motion/lamp.webp",
+      "source": "moonwater/portraits/lamp.webp",
+      "cell": [
+        168,
+        168
+      ],
+      "anchorPx": [
+        84,
+        139
+      ],
+      "atlasSize": [
+        1344,
+        672
+      ],
+      "visibleHeightRatio": 0.685,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frameCount": 8,
+          "durationTicks": 42,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "pulse": {
+          "row": 1,
+          "frameCount": 8,
+          "durationTicks": 27,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "hurt": {
+          "row": 2,
+          "frameCount": 8,
+          "durationTicks": 13,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "fall": {
+          "row": 3,
+          "frameCount": 8,
+          "durationTicks": 30,
+          "loop": false,
+          "reducedFrame": 3
+        }
+      }
+    },
+    "anchor": {
+      "asset": "moonwater/motion/anchor.webp",
+      "source": "moonwater/portraits/anchor.webp",
+      "cell": [
+        168,
+        168
+      ],
+      "anchorPx": [
+        84,
+        139
+      ],
+      "atlasSize": [
+        1344,
+        672
+      ],
+      "visibleHeightRatio": 0.524,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frameCount": 8,
+          "durationTicks": 42,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "brace": {
+          "row": 1,
+          "frameCount": 8,
+          "durationTicks": 21,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "hurt": {
+          "row": 2,
+          "frameCount": 8,
+          "durationTicks": 13,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "fall": {
+          "row": 3,
+          "frameCount": 8,
+          "durationTicks": 30,
+          "loop": false,
+          "reducedFrame": 3
+        }
+      }
+    },
+    "conductor": {
+      "asset": "moonwater/motion/conductor.webp",
+      "source": "moonwater/portraits/conductor.webp",
+      "cell": [
+        168,
+        168
+      ],
+      "anchorPx": [
+        84,
+        139
+      ],
+      "atlasSize": [
+        1344,
+        840
+      ],
+      "visibleHeightRatio": 0.69,
+      "clips": {
+        "idle": {
+          "row": 0,
+          "frameCount": 8,
+          "durationTicks": 42,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "charge": {
+          "row": 1,
+          "frameCount": 8,
+          "durationTicks": 18,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "spark": {
+          "row": 2,
+          "frameCount": 8,
+          "durationTicks": 20,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "hurt": {
+          "row": 3,
+          "frameCount": 8,
+          "durationTicks": 13,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "fall": {
+          "row": 4,
+          "frameCount": 8,
+          "durationTicks": 30,
+          "loop": false,
+          "reducedFrame": 3
+        }
+      }
+    },
+    "digger": {
+      "asset": "moonwater/motion/digger.webp",
+      "source": "moonwater/portraits/digger.webp",
+      "cell": [
+        168,
+        168
+      ],
+      "anchorPx": [
+        84,
+        139
+      ],
+      "atlasSize": [
+        1344,
+        1176
+      ],
+      "visibleHeightRatio": 0.667,
+      "clips": {
+        "walk": {
+          "row": 0,
+          "frameCount": 8,
+          "durationTicks": 22,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "bite": {
+          "row": 1,
+          "frameCount": 8,
+          "durationTicks": 19,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "tunnel": {
+          "row": 2,
+          "frameCount": 8,
+          "durationTicks": 54,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "surface": {
+          "row": 3,
+          "frameCount": 8,
+          "durationTicks": 17,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "restrained": {
+          "row": 4,
+          "frameCount": 8,
+          "durationTicks": 34,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "hurt": {
+          "row": 5,
+          "frameCount": 8,
+          "durationTicks": 13,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "fall": {
+          "row": 6,
+          "frameCount": 8,
+          "durationTicks": 30,
+          "loop": false,
+          "reducedFrame": 3
+        }
+      }
+    },
+    "drummer": {
+      "asset": "moonwater/motion/drummer.webp",
+      "source": "moonwater/portraits/drummer.webp",
+      "cell": [
+        168,
+        168
+      ],
+      "anchorPx": [
+        84,
+        139
+      ],
+      "atlasSize": [
+        1344,
+        1008
+      ],
+      "visibleHeightRatio": 0.685,
+      "clips": {
+        "walk": {
+          "row": 0,
+          "frameCount": 8,
+          "durationTicks": 28,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "bite": {
+          "row": 1,
+          "frameCount": 8,
+          "durationTicks": 24,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "drum": {
+          "row": 2,
+          "frameCount": 8,
+          "durationTicks": 18,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "restrained": {
+          "row": 3,
+          "frameCount": 8,
+          "durationTicks": 34,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "hurt": {
+          "row": 4,
+          "frameCount": 8,
+          "durationTicks": 13,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "fall": {
+          "row": 5,
+          "frameCount": 8,
+          "durationTicks": 30,
+          "loop": false,
+          "reducedFrame": 3
+        }
+      }
+    },
+    "parasol": {
+      "asset": "moonwater/motion/parasol.webp",
+      "source": "moonwater/portraits/parasol.webp",
+      "cell": [
+        168,
+        168
+      ],
+      "anchorPx": [
+        84,
+        139
+      ],
+      "atlasSize": [
+        1344,
+        1176
+      ],
+      "visibleHeightRatio": 0.679,
+      "clips": {
+        "walk": {
+          "row": 0,
+          "frameCount": 8,
+          "durationTicks": 30,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "bite": {
+          "row": 1,
+          "frameCount": 8,
+          "durationTicks": 19,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "brace": {
+          "row": 2,
+          "frameCount": 8,
+          "durationTicks": 19,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "folded": {
+          "row": 3,
+          "frameCount": 8,
+          "durationTicks": 66,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "restrained": {
+          "row": 4,
+          "frameCount": 8,
+          "durationTicks": 34,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "hurt": {
+          "row": 5,
+          "frameCount": 8,
+          "durationTicks": 13,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "fall": {
+          "row": 6,
+          "frameCount": 8,
+          "durationTicks": 30,
+          "loop": false,
+          "reducedFrame": 3
+        }
+      }
+    },
+    "carrier": {
+      "asset": "moonwater/motion/carrier.webp",
+      "source": "moonwater/portraits/carrier.webp",
+      "cell": [
+        168,
+        168
+      ],
+      "anchorPx": [
+        84,
+        139
+      ],
+      "atlasSize": [
+        1344,
+        1008
+      ],
+      "visibleHeightRatio": 0.631,
+      "clips": {
+        "walk": {
+          "row": 0,
+          "frameCount": 8,
+          "durationTicks": 28,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "bite": {
+          "row": 1,
+          "frameCount": 8,
+          "durationTicks": 20,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "place": {
+          "row": 2,
+          "frameCount": 8,
+          "durationTicks": 30,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "restrained": {
+          "row": 3,
+          "frameCount": 8,
+          "durationTicks": 34,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "hurt": {
+          "row": 4,
+          "frameCount": 8,
+          "durationTicks": 13,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "fall": {
+          "row": 5,
+          "frameCount": 8,
+          "durationTicks": 30,
+          "loop": false,
+          "reducedFrame": 3
+        }
+      }
+    },
+    "skater": {
+      "asset": "moonwater/motion/skater.webp",
+      "source": "moonwater/portraits/skater.webp",
+      "cell": [
+        168,
+        168
+      ],
+      "anchorPx": [
+        84,
+        139
+      ],
+      "atlasSize": [
+        1344,
+        1008
+      ],
+      "visibleHeightRatio": 0.351,
+      "clips": {
+        "walk": {
+          "row": 0,
+          "frameCount": 8,
+          "durationTicks": 22,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "glide": {
+          "row": 1,
+          "frameCount": 8,
+          "durationTicks": 17,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "bite": {
+          "row": 2,
+          "frameCount": 8,
+          "durationTicks": 18,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "restrained": {
+          "row": 3,
+          "frameCount": 8,
+          "durationTicks": 34,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "hurt": {
+          "row": 4,
+          "frameCount": 8,
+          "durationTicks": 13,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "fall": {
+          "row": 5,
+          "frameCount": 8,
+          "durationTicks": 30,
+          "loop": false,
+          "reducedFrame": 3
+        }
+      }
+    },
+    "glass-koi": {
+      "asset": "moonwater/motion/glass-koi.webp",
+      "source": "moonwater/portraits/glass-koi.webp",
+      "cell": [
+        224,
+        224
+      ],
+      "anchorPx": [
+        112,
+        186
+      ],
+      "atlasSize": [
+        1792,
+        2016
+      ],
+      "visibleHeightRatio": 0.496,
+      "clips": {
+        "walk": {
+          "row": 0,
+          "frameCount": 8,
+          "durationTicks": 32,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "signal": {
+          "row": 1,
+          "frameCount": 8,
+          "durationTicks": 54,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "dive": {
+          "row": 2,
+          "frameCount": 8,
+          "durationTicks": 54,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "surface": {
+          "row": 3,
+          "frameCount": 8,
+          "durationTicks": 18,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "bite": {
+          "row": 4,
+          "frameCount": 8,
+          "durationTicks": 27,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "phase": {
+          "row": 5,
+          "frameCount": 8,
+          "durationTicks": 38,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "restrained": {
+          "row": 6,
+          "frameCount": 8,
+          "durationTicks": 22,
+          "loop": true,
+          "reducedFrame": 4
+        },
+        "hurt": {
+          "row": 7,
+          "frameCount": 8,
+          "durationTicks": 18,
+          "loop": false,
+          "reducedFrame": 4
+        },
+        "fall": {
+          "row": 8,
+          "frameCount": 8,
+          "durationTicks": 43,
+          "loop": false,
+          "reducedFrame": 3
+        }
+      }
+    }
+  }
+}

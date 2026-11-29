@@ -1,3 +1,4 @@
+import { moonwaterUnits } from './content.js';
 import type { CardId, EnemyId } from './content.js';
 import type { Enemy, Garden, Plant } from './simulation.js';
 
@@ -5,10 +6,13 @@ type UnitId = CardId | EnemyId;
 type Clip = { firstFrame: number; frameCount: number; durationTicks: number; loop: boolean; reducedFrame: number };
 type Unit = { asset: string; source: string; cell: [number, number]; anchorPx: [number, number];
   atlasSize: [number, number]; designHeight: number; columns: number; feet?: [number, number]; clips: Record<string, Clip> };
-type Atlas = { units: Record<UnitId, Unit> };
+type Atlas = { units: Partial<Record<UnitId, Unit>> };
+type MoonAtlas = { units: Record<string, Omit<Unit, 'clips' | 'columns' | 'designHeight'> & {
+  visibleHeightRatio: number; clips: Record<string, Omit<Clip, 'firstFrame'> & { row: number }>;
+}> };
 export type Pose = { clip: string; age: number };
 type Playback = 'full' | 'essential' | 'still';
-const calmPoses = new Set(['idle', 'blocked', 'restrained', 'wilt', 'armed', 'stunned']);
+const calmPoses = new Set(['idle', 'blocked', 'restrained', 'wilt', 'armed', 'stunned', 'folded']);
 
 const animation = (clip: string, age: number): Pose => ({ clip, age });
 const impactClips = { fern: 'fire', bramble: 'lash', orchid: 'spark' };
@@ -39,7 +43,7 @@ export function bodyMotion(id: UnitId, { clip, age }: Pose) {
   let x = 0, y = 0, lean = 0, stretch = 0;
   switch (clip) {
     case 'idle': {
-      const sway = idleSway[id as CardId] ?? .09;
+      const sway = idleSway[id as keyof typeof idleSway] ?? .09;
       lean = Math.sin(age * .16) * sway;
       stretch = Math.sin(age * .24 + 1) * (.035 + sway * .42);
       break;
@@ -47,7 +51,7 @@ export function bodyMotion(id: UnitId, { clip, age }: Pose) {
     case 'walk':
     case 'limp':
     case 'phaseWalk': {
-      const gait = stride[id as EnemyId];
+      const gait = stride[id as keyof typeof stride];
       if (!gait) break;
       const step = Math.sin(age * 2 * Math.PI / gait.cycle);
       const airborne = Math.abs(step);
@@ -144,6 +148,16 @@ export function plantPose(plant: Plant, game: Garden): Pose {
   const acted = now - plant.acted;
   const hurt = now - plant.hurt;
   const planted = now - plant.placed;
+  if (moonwaterUnits.has(plant.card.id)) {
+    if (plant.card.id === 'conductor') {
+      if (acted < 20) return animation('spark', acted);
+      if (plant.chargeAt !== undefined && now - plant.chargeAt < 18) return animation('charge', now - plant.chargeAt);
+    }
+    if (hurt < 13 && !(plant.card.id === 'anchor' && hurt < 5)) return animation('hurt', hurt);
+    if (plant.card.id === 'lamp' && acted < 27) return animation('pulse', acted);
+    if (plant.card.id === 'anchor' && Math.min(acted, hurt) < 21) return animation('brace', Math.min(acted, hurt));
+    return animation('idle', planted + plant.col * 4);
+  }
   const heavy = (plant.lastDamage ?? 0) >= 26;
   const hitDuration = heavy ? 15 : 12;
   if (hurt < hitDuration && acted !== 0 && (hurt < 5 || !plant.windup)) {
@@ -182,6 +196,27 @@ export function enemyPose(enemy: Enemy, game: Garden): Pose {
   const id = enemy.spec.id;
   const acted = now - enemy.acted;
   const hurt = now - enemy.hurt;
+  if (moonwaterUnits.has(id)) {
+    const special = enemy.special;
+    if (special) {
+      const age = now - special.start;
+      const duration = special.end - special.start;
+      if (special.kind === 'dive') return age < duration / 2 ? animation('signal', age) : animation('dive', age - duration / 2);
+      return animation(special.kind, age);
+    }
+    if (enemy.surfaced !== undefined && now - enemy.surfaced < 22) return animation('surface', now - enemy.surfaced);
+    if (id === 'glass-koi' && enemy.phaseAt !== undefined && now - enemy.phaseAt < 36) return animation('phase', now - enemy.phaseAt);
+    if (id === 'parasol' && now - enemy.braced < 17) return animation('brace', now - enemy.braced);
+    if (enemy.biteWindup) return animation('bite', Math.min(8, (now - enemy.biteWindup.at) * 8 / (enemy.biteWindup.fires - enemy.biteWindup.at)));
+    if (acted < 11) return animation('bite', acted + 9);
+    if (hurt < 13) return animation('hurt', hurt);
+    if (id === 'parasol' && (enemy.foldedUntil ?? 0) > now) return animation('folded', now - enemy.braced);
+    if (enemy.rootedUntil > now || enemy.stunnedUntil > now || (id === 'glass-koi' && (enemy.slowedUntil ?? 0) > now)) {
+      return animation('restrained', now + enemy.id * 7);
+    }
+    if (enemy.gliding) return animation('glide', enemy.gait);
+    return animation('walk', enemy.gait);
+  }
   const heavy = (enemy.lastDamage ?? 0) >= 35;
   const authoredHit = heavy ? 15 : 12;
   const hitDuration = enemy.moving ? (heavy ? 11 : 7) : authoredHit;
@@ -228,8 +263,22 @@ export function loadAtlas() {
   });
 }
 
+let moonManifest: Promise<Atlas | null> | undefined;
+function loadMoonAtlas() {
+  return moonManifest ??= fetch('./art/moonwater/motion.json').then(async (response) => {
+    if (!response.ok) throw new Error('Moonwater motion manifest unavailable');
+    const { units } = await response.json() as MoonAtlas;
+    return { units: Object.fromEntries(Object.entries(units).map(([id, unit]) => {
+      const columns = unit.atlasSize[0] / unit.cell[0];
+      const clips = Object.fromEntries(Object.entries(unit.clips).map(([name, clip]) =>
+        [name, { ...clip, firstFrame: clip.row * columns }]));
+      return [id, { ...unit, columns, clips, designHeight: unit.cell[1] * unit.visibleHeightRatio }];
+    })) };
+  }).catch(() => { moonManifest = undefined; return null; });
+}
+
 export async function loadMotion(id: UnitId) {
-  const atlas = await loadAtlas();
+  const atlas = await (moonwaterUnits.has(id) ? loadMoonAtlas() : loadAtlas());
   const unit = atlas?.units[id];
   if (!unit) return;
   let sheet = sheets.get(unit.asset);

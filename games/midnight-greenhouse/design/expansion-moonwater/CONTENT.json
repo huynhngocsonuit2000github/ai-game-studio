@@ -1,0 +1,2375 @@
+{
+  "schemaVersion": 1,
+  "stageOrder": [
+    "raincourt",
+    "pump-gallery",
+    "lightning-dome",
+    "firefly-lane",
+    "veil-garden",
+    "lantern-festival",
+    "moon-canal",
+    "tidal-crossing",
+    "glass-koi"
+  ],
+  "levels": [
+    {
+      "id": "firefly-lane",
+      "title": "Đèn Đầu Ngõ",
+      "zone": "grove",
+      "startingStock": 170,
+      "coreHealth": 3,
+      "preparationSeconds": 6,
+      "waterEnabled": true,
+      "loanCardId": "lamp",
+      "suggestedDeck": [
+        "pitcher",
+        "fern",
+        "bramble",
+        "orchid",
+        "moss",
+        "lamp"
+      ],
+      "stars": [
+        "clear",
+        "two-hearts",
+        "zone-action"
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "atSeconds": 4,
+          "announceLeadSeconds": 3,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 2,
+              "enemy": "walker",
+              "count": 3,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 10,
+              "lane": 3,
+              "enemy": "walker",
+              "count": 3,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 24,
+              "lane": 2,
+              "enemy": "digger",
+              "count": 1,
+              "gapSeconds": 0.0
+            },
+            {
+              "offsetSeconds": 30,
+              "lane": 4,
+              "enemy": "walker",
+              "count": 2,
+              "gapSeconds": 4.0
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "atSeconds": 43,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 3,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 12,
+              "lane": 3,
+              "enemy": "digger",
+              "count": 2,
+              "gapSeconds": 7.0
+            },
+            {
+              "offsetSeconds": 25,
+              "lane": 2,
+              "enemy": "walker",
+              "count": 5,
+              "gapSeconds": 2.1
+            },
+            {
+              "offsetSeconds": 34,
+              "lane": 4,
+              "enemy": "walker",
+              "count": 3,
+              "gapSeconds": 4.0
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "atSeconds": 86,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 4,
+              "enemy": "walker",
+              "count": 4,
+              "gapSeconds": 2.0
+            },
+            {
+              "offsetSeconds": 9,
+              "lane": 1,
+              "enemy": "digger",
+              "count": 2,
+              "gapSeconds": 5.0
+            },
+            {
+              "offsetSeconds": 18,
+              "lane": 3,
+              "enemy": "courier",
+              "count": 4,
+              "gapSeconds": 1.8
+            },
+            {
+              "offsetSeconds": 30,
+              "lane": 2,
+              "enemy": "porter",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 35,
+              "lane": 1,
+              "enemy": "walker",
+              "count": 3,
+              "gapSeconds": 2.0
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "atSeconds": 129,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 2,
+              "enemy": "digger",
+              "count": 3,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 8,
+              "lane": 4,
+              "enemy": "courier",
+              "count": 5,
+              "gapSeconds": 1.65
+            },
+            {
+              "offsetSeconds": 21,
+              "lane": 1,
+              "enemy": "raincoat",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 28,
+              "lane": 3,
+              "enemy": "porter",
+              "count": 2,
+              "gapSeconds": 5.0
+            },
+            {
+              "offsetSeconds": 40,
+              "lane": 2,
+              "enemy": "walker",
+              "count": 5,
+              "gapSeconds": 1.5
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "atSeconds": 177,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 1,
+              "enemy": "porter",
+              "count": 2,
+              "gapSeconds": 5.0
+            },
+            {
+              "offsetSeconds": 8,
+              "lane": 2,
+              "enemy": "digger",
+              "count": 3,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 15,
+              "lane": 3,
+              "enemy": "walker",
+              "count": 6,
+              "gapSeconds": 1.4
+            },
+            {
+              "offsetSeconds": 26,
+              "lane": 4,
+              "enemy": "courier",
+              "count": 6,
+              "gapSeconds": 1.45
+            },
+            {
+              "offsetSeconds": 40,
+              "lane": 2,
+              "enemy": "raincoat",
+              "count": 3,
+              "gapSeconds": 3.0
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "atSeconds": 224,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 3,
+              "enemy": "porter",
+              "count": 3,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 7,
+              "lane": 2,
+              "enemy": "digger",
+              "count": 4,
+              "gapSeconds": 2.8
+            },
+            {
+              "offsetSeconds": 18,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 6,
+              "gapSeconds": 1.65
+            },
+            {
+              "offsetSeconds": 24,
+              "lane": 4,
+              "enemy": "raincoat",
+              "count": 3,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 29,
+              "lane": 3,
+              "enemy": "walker",
+              "count": 7,
+              "gapSeconds": 1.35
+            },
+            {
+              "offsetSeconds": 38,
+              "lane": 2,
+              "enemy": "porter",
+              "count": 2,
+              "gapSeconds": 5.0
+            }
+          ]
+        }
+      ],
+      "fog": [
+        {
+          "startSeconds": 11,
+          "endSeconds": 46,
+          "lane": 2
+        },
+        {
+          "startSeconds": 55,
+          "endSeconds": 82,
+          "lane": 3
+        },
+        {
+          "startSeconds": 94,
+          "endSeconds": 124,
+          "lane": 1
+        },
+        {
+          "startSeconds": 138,
+          "endSeconds": 170,
+          "lane": 2
+        },
+        {
+          "startSeconds": 192,
+          "endSeconds": 220,
+          "lane": 4
+        },
+        {
+          "startSeconds": 232,
+          "endSeconds": 269,
+          "lane": 2
+        }
+      ],
+      "tide": []
+    },
+    {
+      "id": "veil-garden",
+      "title": "Luống Trong Sương",
+      "zone": "grove",
+      "startingStock": 195,
+      "coreHealth": 3,
+      "preparationSeconds": 6,
+      "waterEnabled": true,
+      "loanCardId": null,
+      "suggestedDeck": [
+        "pitcher",
+        "fern",
+        "bramble",
+        "orchid",
+        "moss",
+        "lamp"
+      ],
+      "stars": [
+        "clear",
+        "two-hearts",
+        "zone-action"
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "atSeconds": 4,
+          "announceLeadSeconds": 3,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 2,
+              "enemy": "parasol",
+              "count": 1,
+              "gapSeconds": 0.0
+            },
+            {
+              "offsetSeconds": 5,
+              "lane": 2,
+              "enemy": "walker",
+              "count": 3,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 17,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 4,
+              "gapSeconds": 2.0
+            },
+            {
+              "offsetSeconds": 29,
+              "lane": 3,
+              "enemy": "digger",
+              "count": 2,
+              "gapSeconds": 5.0
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "atSeconds": 43,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 4,
+              "enemy": "drummer",
+              "count": 1,
+              "gapSeconds": 0.0
+            },
+            {
+              "offsetSeconds": 6,
+              "lane": 4,
+              "enemy": "walker",
+              "count": 5,
+              "gapSeconds": 2.0
+            },
+            {
+              "offsetSeconds": 18,
+              "lane": 2,
+              "enemy": "parasol",
+              "count": 2,
+              "gapSeconds": 5.0
+            },
+            {
+              "offsetSeconds": 29,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 4,
+              "gapSeconds": 2.0
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "atSeconds": 85,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 1,
+              "enemy": "parasol",
+              "count": 3,
+              "gapSeconds": 3.2
+            },
+            {
+              "offsetSeconds": 8,
+              "lane": 3,
+              "enemy": "digger",
+              "count": 3,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 16,
+              "lane": 3,
+              "enemy": "drummer",
+              "count": 1,
+              "gapSeconds": 0.0
+            },
+            {
+              "offsetSeconds": 22,
+              "lane": 3,
+              "enemy": "walker",
+              "count": 6,
+              "gapSeconds": 1.4
+            },
+            {
+              "offsetSeconds": 35,
+              "lane": 4,
+              "enemy": "courier",
+              "count": 5,
+              "gapSeconds": 1.45
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "atSeconds": 127,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 2,
+              "enemy": "drummer",
+              "count": 1,
+              "gapSeconds": 0.0
+            },
+            {
+              "offsetSeconds": 4,
+              "lane": 2,
+              "enemy": "parasol",
+              "count": 3,
+              "gapSeconds": 3.5
+            },
+            {
+              "offsetSeconds": 14,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 6,
+              "gapSeconds": 1.3
+            },
+            {
+              "offsetSeconds": 24,
+              "lane": 4,
+              "enemy": "raincoat",
+              "count": 3,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 31,
+              "lane": 3,
+              "enemy": "digger",
+              "count": 4,
+              "gapSeconds": 2.6
+            },
+            {
+              "offsetSeconds": 38,
+              "lane": 2,
+              "enemy": "walker",
+              "count": 4,
+              "gapSeconds": 1.5
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "atSeconds": 172,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 4,
+              "enemy": "porter",
+              "count": 3,
+              "gapSeconds": 3.6
+            },
+            {
+              "offsetSeconds": 10,
+              "lane": 1,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 16,
+              "lane": 1,
+              "enemy": "walker",
+              "count": 6,
+              "gapSeconds": 1.6
+            },
+            {
+              "offsetSeconds": 24,
+              "lane": 3,
+              "enemy": "parasol",
+              "count": 3,
+              "gapSeconds": 3.5
+            },
+            {
+              "offsetSeconds": 34,
+              "lane": 2,
+              "enemy": "courier",
+              "count": 6,
+              "gapSeconds": 1.25
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "atSeconds": 217,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 2,
+              "enemy": "digger",
+              "count": 4,
+              "gapSeconds": 2.8
+            },
+            {
+              "offsetSeconds": 6,
+              "lane": 4,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 11,
+              "lane": 4,
+              "enemy": "parasol",
+              "count": 4,
+              "gapSeconds": 2.8
+            },
+            {
+              "offsetSeconds": 21,
+              "lane": 3,
+              "enemy": "raincoat",
+              "count": 4,
+              "gapSeconds": 2.8
+            },
+            {
+              "offsetSeconds": 30,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 6,
+              "gapSeconds": 1.5
+            },
+            {
+              "offsetSeconds": 40,
+              "lane": 2,
+              "enemy": "walker",
+              "count": 6,
+              "gapSeconds": 1.4
+            }
+          ]
+        }
+      ],
+      "fog": [
+        {
+          "startSeconds": 7,
+          "endSeconds": 37,
+          "lane": 2
+        },
+        {
+          "startSeconds": 48,
+          "endSeconds": 74,
+          "lane": 4
+        },
+        {
+          "startSeconds": 82,
+          "endSeconds": 122,
+          "lane": 1
+        },
+        {
+          "startSeconds": 133,
+          "endSeconds": 169,
+          "lane": 2
+        },
+        {
+          "startSeconds": 178,
+          "endSeconds": 214,
+          "lane": 4
+        },
+        {
+          "startSeconds": 218,
+          "endSeconds": 270,
+          "lane": 3
+        }
+      ],
+      "tide": []
+    },
+    {
+      "id": "lantern-festival",
+      "title": "Hội Đèn Mây",
+      "zone": "grove",
+      "startingStock": 215,
+      "coreHealth": 3,
+      "preparationSeconds": 6,
+      "waterEnabled": true,
+      "loanCardId": null,
+      "suggestedDeck": [
+        "pitcher",
+        "fern",
+        "bramble",
+        "orchid",
+        "moss",
+        "lamp"
+      ],
+      "stars": [
+        "clear",
+        "two-hearts",
+        "zone-action"
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "atSeconds": 4,
+          "announceLeadSeconds": 3,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 2,
+              "enemy": "carrier",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 7,
+              "lane": 2,
+              "enemy": "walker",
+              "count": 4,
+              "gapSeconds": 2.0
+            },
+            {
+              "offsetSeconds": 19,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 4,
+              "gapSeconds": 2.0
+            },
+            {
+              "offsetSeconds": 30,
+              "lane": 3,
+              "enemy": "digger",
+              "count": 2,
+              "gapSeconds": 4.0
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "atSeconds": 43,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 4,
+              "enemy": "parasol",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 5,
+              "lane": 4,
+              "enemy": "drummer",
+              "count": 1,
+              "gapSeconds": 0.0
+            },
+            {
+              "offsetSeconds": 10,
+              "lane": 4,
+              "enemy": "walker",
+              "count": 4,
+              "gapSeconds": 2.0
+            },
+            {
+              "offsetSeconds": 19,
+              "lane": 2,
+              "enemy": "carrier",
+              "count": 3,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 29,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 5,
+              "gapSeconds": 1.8
+            },
+            {
+              "offsetSeconds": 36,
+              "lane": 3,
+              "enemy": "porter",
+              "count": 2,
+              "gapSeconds": 4.0
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "atSeconds": 83,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 3,
+              "enemy": "carrier",
+              "count": 3,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 8,
+              "lane": 1,
+              "enemy": "digger",
+              "count": 4,
+              "gapSeconds": 2.6
+            },
+            {
+              "offsetSeconds": 15,
+              "lane": 2,
+              "enemy": "parasol",
+              "count": 3,
+              "gapSeconds": 3.2
+            },
+            {
+              "offsetSeconds": 23,
+              "lane": 4,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 30,
+              "lane": 4,
+              "enemy": "walker",
+              "count": 6,
+              "gapSeconds": 1.35
+            },
+            {
+              "offsetSeconds": 37,
+              "lane": 3,
+              "enemy": "carrier",
+              "count": 2,
+              "gapSeconds": 4.0
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "atSeconds": 125,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 4,
+              "enemy": "parasol",
+              "count": 4,
+              "gapSeconds": 2.8
+            },
+            {
+              "offsetSeconds": 8,
+              "lane": 4,
+              "enemy": "drummer",
+              "count": 1,
+              "gapSeconds": 0.0
+            },
+            {
+              "offsetSeconds": 12,
+              "lane": 2,
+              "enemy": "carrier",
+              "count": 4,
+              "gapSeconds": 2.8
+            },
+            {
+              "offsetSeconds": 22,
+              "lane": 3,
+              "enemy": "digger",
+              "count": 4,
+              "gapSeconds": 2.75
+            },
+            {
+              "offsetSeconds": 30,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 6,
+              "gapSeconds": 1.3
+            },
+            {
+              "offsetSeconds": 39,
+              "lane": 4,
+              "enemy": "raincoat",
+              "count": 2,
+              "gapSeconds": 4.0
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "atSeconds": 171,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 1,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 7,
+              "lane": 1,
+              "enemy": "walker",
+              "count": 7,
+              "gapSeconds": 1.45
+            },
+            {
+              "offsetSeconds": 16,
+              "lane": 3,
+              "enemy": "parasol",
+              "count": 4,
+              "gapSeconds": 2.8
+            },
+            {
+              "offsetSeconds": 24,
+              "lane": 2,
+              "enemy": "raincoat",
+              "count": 4,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 29,
+              "lane": 4,
+              "enemy": "carrier",
+              "count": 4,
+              "gapSeconds": 2.8
+            },
+            {
+              "offsetSeconds": 36,
+              "lane": 3,
+              "enemy": "digger",
+              "count": 4,
+              "gapSeconds": 2.5
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "atSeconds": 219,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 3,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 5,
+              "lane": 3,
+              "enemy": "walker",
+              "count": 7,
+              "gapSeconds": 1.3
+            },
+            {
+              "offsetSeconds": 12,
+              "lane": 2,
+              "enemy": "carrier",
+              "count": 4,
+              "gapSeconds": 2.6
+            },
+            {
+              "offsetSeconds": 20,
+              "lane": 4,
+              "enemy": "parasol",
+              "count": 4,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 30,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 7,
+              "gapSeconds": 1.45
+            },
+            {
+              "offsetSeconds": 38,
+              "lane": 3,
+              "enemy": "porter",
+              "count": 3,
+              "gapSeconds": 5.0
+            }
+          ]
+        }
+      ],
+      "fog": [
+        {
+          "startSeconds": 9,
+          "endSeconds": 37,
+          "lane": 2
+        },
+        {
+          "startSeconds": 11,
+          "endSeconds": 42,
+          "lane": 3
+        },
+        {
+          "startSeconds": 48,
+          "endSeconds": 77,
+          "lane": 4
+        },
+        {
+          "startSeconds": 84,
+          "endSeconds": 123,
+          "lane": 1
+        },
+        {
+          "startSeconds": 102,
+          "endSeconds": 121,
+          "lane": 3
+        },
+        {
+          "startSeconds": 130,
+          "endSeconds": 166,
+          "lane": 2
+        },
+        {
+          "startSeconds": 175,
+          "endSeconds": 214,
+          "lane": 1
+        },
+        {
+          "startSeconds": 188,
+          "endSeconds": 213,
+          "lane": 3
+        },
+        {
+          "startSeconds": 225,
+          "endSeconds": 251,
+          "lane": 2
+        },
+        {
+          "startSeconds": 226,
+          "endSeconds": 258,
+          "lane": 4
+        }
+      ],
+      "tide": []
+    },
+    {
+      "id": "moon-canal",
+      "title": "Bờ Trăng Lên",
+      "zone": "canal",
+      "startingStock": 205,
+      "coreHealth": 3,
+      "preparationSeconds": 6,
+      "waterEnabled": true,
+      "loanCardId": "anchor",
+      "suggestedDeck": [
+        "pitcher",
+        "fern",
+        "bramble",
+        "orchid",
+        "anchor",
+        "pod"
+      ],
+      "stars": [
+        "clear",
+        "two-hearts",
+        "zone-action"
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "atSeconds": 4,
+          "announceLeadSeconds": 3,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 2,
+              "enemy": "skater",
+              "count": 2,
+              "gapSeconds": 5.0
+            },
+            {
+              "offsetSeconds": 10,
+              "lane": 3,
+              "enemy": "walker",
+              "count": 4,
+              "gapSeconds": 2.5
+            },
+            {
+              "offsetSeconds": 23,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 3,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 32,
+              "lane": 4,
+              "enemy": "walker",
+              "count": 3,
+              "gapSeconds": 3.0
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "atSeconds": 45,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 4,
+              "enemy": "skater",
+              "count": 3,
+              "gapSeconds": 3.5
+            },
+            {
+              "offsetSeconds": 9,
+              "lane": 4,
+              "enemy": "walker",
+              "count": 4,
+              "gapSeconds": 2.0
+            },
+            {
+              "offsetSeconds": 18,
+              "lane": 2,
+              "enemy": "parasol",
+              "count": 3,
+              "gapSeconds": 3.5
+            },
+            {
+              "offsetSeconds": 28,
+              "lane": 3,
+              "enemy": "digger",
+              "count": 3,
+              "gapSeconds": 3.4
+            },
+            {
+              "offsetSeconds": 37,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 4,
+              "gapSeconds": 1.8
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "atSeconds": 90,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 1,
+              "enemy": "skater",
+              "count": 4,
+              "gapSeconds": 2.55
+            },
+            {
+              "offsetSeconds": 9,
+              "lane": 2,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 15,
+              "lane": 2,
+              "enemy": "walker",
+              "count": 6,
+              "gapSeconds": 1.55
+            },
+            {
+              "offsetSeconds": 24,
+              "lane": 4,
+              "enemy": "porter",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 35,
+              "lane": 3,
+              "enemy": "raincoat",
+              "count": 3,
+              "gapSeconds": 3.8
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "atSeconds": 133,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 3,
+              "enemy": "skater",
+              "count": 4,
+              "gapSeconds": 2.6
+            },
+            {
+              "offsetSeconds": 6,
+              "lane": 4,
+              "enemy": "carrier",
+              "count": 3,
+              "gapSeconds": 3.2
+            },
+            {
+              "offsetSeconds": 17,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 6,
+              "gapSeconds": 1.65
+            },
+            {
+              "offsetSeconds": 25,
+              "lane": 2,
+              "enemy": "porter",
+              "count": 3,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 34,
+              "lane": 3,
+              "enemy": "parasol",
+              "count": 3,
+              "gapSeconds": 3.5
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "atSeconds": 179,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 2,
+              "enemy": "skater",
+              "count": 6,
+              "gapSeconds": 1.85
+            },
+            {
+              "offsetSeconds": 9,
+              "lane": 3,
+              "enemy": "digger",
+              "count": 4,
+              "gapSeconds": 2.6
+            },
+            {
+              "offsetSeconds": 19,
+              "lane": 4,
+              "enemy": "parasol",
+              "count": 4,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 29,
+              "lane": 1,
+              "enemy": "raincoat",
+              "count": 4,
+              "gapSeconds": 3.2
+            },
+            {
+              "offsetSeconds": 40,
+              "lane": 2,
+              "enemy": "walker",
+              "count": 6,
+              "gapSeconds": 1.45
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "atSeconds": 226,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 4,
+              "enemy": "skater",
+              "count": 6,
+              "gapSeconds": 1.8
+            },
+            {
+              "offsetSeconds": 9,
+              "lane": 2,
+              "enemy": "porter",
+              "count": 3,
+              "gapSeconds": 4.5
+            },
+            {
+              "offsetSeconds": 16,
+              "lane": 2,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 24,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 7,
+              "gapSeconds": 1.4
+            },
+            {
+              "offsetSeconds": 33,
+              "lane": 3,
+              "enemy": "carrier",
+              "count": 4,
+              "gapSeconds": 2.8
+            },
+            {
+              "offsetSeconds": 40,
+              "lane": 4,
+              "enemy": "raincoat",
+              "count": 3,
+              "gapSeconds": 4.0
+            }
+          ]
+        }
+      ],
+      "fog": [],
+      "tide": [
+        {
+          "startSeconds": 11,
+          "endSeconds": 31,
+          "lane": 2,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 50,
+          "endSeconds": 69,
+          "lane": 4,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 95,
+          "endSeconds": 117,
+          "lane": 1,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 138,
+          "endSeconds": 157,
+          "lane": 3,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 188,
+          "endSeconds": 210,
+          "lane": 2,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 231,
+          "endSeconds": 258,
+          "lane": 4,
+          "warningSeconds": 3
+        }
+      ]
+    },
+    {
+      "id": "tidal-crossing",
+      "title": "Qua Hai Dòng Nước",
+      "zone": "canal",
+      "startingStock": 240,
+      "coreHealth": 3,
+      "preparationSeconds": 6,
+      "waterEnabled": true,
+      "loanCardId": "conductor",
+      "suggestedDeck": [
+        "pitcher",
+        "fern",
+        "moss",
+        "orchid",
+        "anchor",
+        "conductor"
+      ],
+      "stars": [
+        "clear",
+        "two-hearts",
+        "zone-action"
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "atSeconds": 4,
+          "announceLeadSeconds": 3,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 3,
+              "enemy": "skater",
+              "count": 3,
+              "gapSeconds": 3.8
+            },
+            {
+              "offsetSeconds": 12,
+              "lane": 2,
+              "enemy": "walker",
+              "count": 4,
+              "gapSeconds": 2.0
+            },
+            {
+              "offsetSeconds": 22,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 4,
+              "gapSeconds": 2.1
+            },
+            {
+              "offsetSeconds": 32,
+              "lane": 4,
+              "enemy": "parasol",
+              "count": 2,
+              "gapSeconds": 4.0
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "atSeconds": 47,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 1,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 4,
+              "lane": 1,
+              "enemy": "skater",
+              "count": 5,
+              "gapSeconds": 2.0
+            },
+            {
+              "offsetSeconds": 15,
+              "lane": 3,
+              "enemy": "raincoat",
+              "count": 3,
+              "gapSeconds": 3.4
+            },
+            {
+              "offsetSeconds": 25,
+              "lane": 2,
+              "enemy": "carrier",
+              "count": 4,
+              "gapSeconds": 2.6
+            },
+            {
+              "offsetSeconds": 35,
+              "lane": 4,
+              "enemy": "courier",
+              "count": 5,
+              "gapSeconds": 1.6
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "atSeconds": 90,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 2,
+              "enemy": "skater",
+              "count": 5,
+              "gapSeconds": 1.9
+            },
+            {
+              "offsetSeconds": 6,
+              "lane": 4,
+              "enemy": "porter",
+              "count": 3,
+              "gapSeconds": 3.6
+            },
+            {
+              "offsetSeconds": 15,
+              "lane": 1,
+              "enemy": "digger",
+              "count": 4,
+              "gapSeconds": 2.8
+            },
+            {
+              "offsetSeconds": 25,
+              "lane": 3,
+              "enemy": "parasol",
+              "count": 4,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 35,
+              "lane": 2,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 5.0
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "atSeconds": 134,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 4,
+              "enemy": "skater",
+              "count": 6,
+              "gapSeconds": 1.8
+            },
+            {
+              "offsetSeconds": 8,
+              "lane": 3,
+              "enemy": "carrier",
+              "count": 4,
+              "gapSeconds": 2.8
+            },
+            {
+              "offsetSeconds": 19,
+              "lane": 1,
+              "enemy": "raincoat",
+              "count": 4,
+              "gapSeconds": 3.6
+            },
+            {
+              "offsetSeconds": 29,
+              "lane": 2,
+              "enemy": "parasol",
+              "count": 4,
+              "gapSeconds": 2.7
+            },
+            {
+              "offsetSeconds": 37,
+              "lane": 4,
+              "enemy": "courier",
+              "count": 6,
+              "gapSeconds": 1.45
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "atSeconds": 179,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 1,
+              "enemy": "skater",
+              "count": 6,
+              "gapSeconds": 1.8
+            },
+            {
+              "offsetSeconds": 9,
+              "lane": 2,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 12,
+              "lane": 2,
+              "enemy": "walker",
+              "count": 7,
+              "gapSeconds": 1.33
+            },
+            {
+              "offsetSeconds": 24,
+              "lane": 3,
+              "enemy": "porter",
+              "count": 4,
+              "gapSeconds": 3.3
+            },
+            {
+              "offsetSeconds": 38,
+              "lane": 4,
+              "enemy": "raincoat",
+              "count": 4,
+              "gapSeconds": 3.2
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "atSeconds": 227,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 3,
+              "enemy": "skater",
+              "count": 7,
+              "gapSeconds": 1.65
+            },
+            {
+              "offsetSeconds": 8,
+              "lane": 4,
+              "enemy": "carrier",
+              "count": 4,
+              "gapSeconds": 2.5
+            },
+            {
+              "offsetSeconds": 18,
+              "lane": 1,
+              "enemy": "parasol",
+              "count": 5,
+              "gapSeconds": 2.6
+            },
+            {
+              "offsetSeconds": 29,
+              "lane": 2,
+              "enemy": "raincoat",
+              "count": 5,
+              "gapSeconds": 2.9
+            },
+            {
+              "offsetSeconds": 39,
+              "lane": 4,
+              "enemy": "digger",
+              "count": 4,
+              "gapSeconds": 2.6
+            },
+            {
+              "offsetSeconds": 44,
+              "lane": 3,
+              "enemy": "porter",
+              "count": 3,
+              "gapSeconds": 3.5
+            }
+          ]
+        }
+      ],
+      "fog": [],
+      "tide": [
+        {
+          "startSeconds": 11,
+          "endSeconds": 32,
+          "lane": 3,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 47,
+          "endSeconds": 75,
+          "lane": 1,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 66,
+          "endSeconds": 86,
+          "lane": 3,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 94,
+          "endSeconds": 118,
+          "lane": 2,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 108,
+          "endSeconds": 129,
+          "lane": 4,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 137,
+          "endSeconds": 160,
+          "lane": 4,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 155,
+          "endSeconds": 176,
+          "lane": 3,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 184,
+          "endSeconds": 211,
+          "lane": 1,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 203,
+          "endSeconds": 219,
+          "lane": 2,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 231,
+          "endSeconds": 259,
+          "lane": 3,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 246,
+          "endSeconds": 276,
+          "lane": 4,
+          "warningSeconds": 3
+        }
+      ]
+    },
+    {
+      "id": "glass-koi",
+      "title": "Cá Kính Trỗi Dậy",
+      "zone": "canal",
+      "startingStock": 265,
+      "coreHealth": 3,
+      "preparationSeconds": 6,
+      "waterEnabled": true,
+      "loanCardId": null,
+      "suggestedDeck": [
+        "pitcher",
+        "fern",
+        "anchor",
+        "orchid",
+        "conductor",
+        "pod"
+      ],
+      "stars": [
+        "clear",
+        "two-hearts",
+        "zone-action"
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "atSeconds": 4,
+          "announceLeadSeconds": 3,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 3,
+              "enemy": "skater",
+              "count": 3,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 10,
+              "lane": 2,
+              "enemy": "parasol",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 21,
+              "lane": 1,
+              "enemy": "courier",
+              "count": 5,
+              "gapSeconds": 2.0
+            },
+            {
+              "offsetSeconds": 33,
+              "lane": 4,
+              "enemy": "walker",
+              "count": 4,
+              "gapSeconds": 2.0
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "atSeconds": 46,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 4,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 6,
+              "lane": 4,
+              "enemy": "skater",
+              "count": 5,
+              "gapSeconds": 2.0
+            },
+            {
+              "offsetSeconds": 15,
+              "lane": 3,
+              "enemy": "digger",
+              "count": 4,
+              "gapSeconds": 2.7
+            },
+            {
+              "offsetSeconds": 27,
+              "lane": 2,
+              "enemy": "carrier",
+              "count": 4,
+              "gapSeconds": 2.8
+            },
+            {
+              "offsetSeconds": 36,
+              "lane": 1,
+              "enemy": "raincoat",
+              "count": 3,
+              "gapSeconds": 3.7
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "atSeconds": 87,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 1,
+              "enemy": "skater",
+              "count": 5,
+              "gapSeconds": 2.13
+            },
+            {
+              "offsetSeconds": 6,
+              "lane": 2,
+              "enemy": "parasol",
+              "count": 4,
+              "gapSeconds": 2.8
+            },
+            {
+              "offsetSeconds": 16,
+              "lane": 4,
+              "enemy": "porter",
+              "count": 3,
+              "gapSeconds": 4.1
+            },
+            {
+              "offsetSeconds": 24,
+              "lane": 3,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 31,
+              "lane": 3,
+              "enemy": "walker",
+              "count": 6,
+              "gapSeconds": 1.5
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "atSeconds": 130,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 2,
+              "enemy": "skater",
+              "count": 6,
+              "gapSeconds": 1.85
+            },
+            {
+              "offsetSeconds": 7,
+              "lane": 2,
+              "enemy": "drummer",
+              "count": 1,
+              "gapSeconds": 0.0
+            },
+            {
+              "offsetSeconds": 15,
+              "lane": 4,
+              "enemy": "raincoat",
+              "count": 4,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 25,
+              "lane": 1,
+              "enemy": "digger",
+              "count": 5,
+              "gapSeconds": 2.3
+            },
+            {
+              "offsetSeconds": 36,
+              "lane": 3,
+              "enemy": "carrier",
+              "count": 4,
+              "gapSeconds": 2.6
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "atSeconds": 176,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 4,
+              "enemy": "skater",
+              "count": 7,
+              "gapSeconds": 1.55
+            },
+            {
+              "offsetSeconds": 10,
+              "lane": 1,
+              "enemy": "parasol",
+              "count": 5,
+              "gapSeconds": 2.5
+            },
+            {
+              "offsetSeconds": 22,
+              "lane": 2,
+              "enemy": "carrier",
+              "count": 4,
+              "gapSeconds": 2.6
+            },
+            {
+              "offsetSeconds": 30,
+              "lane": 3,
+              "enemy": "raincoat",
+              "count": 4,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 38,
+              "lane": 4,
+              "enemy": "porter",
+              "count": 3,
+              "gapSeconds": 4.0
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "atSeconds": 220,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 2,
+              "enemy": "digger",
+              "count": 5,
+              "gapSeconds": 2.4
+            },
+            {
+              "offsetSeconds": 9,
+              "lane": 3,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 5.0
+            },
+            {
+              "offsetSeconds": 14,
+              "lane": 3,
+              "enemy": "skater",
+              "count": 6,
+              "gapSeconds": 1.7
+            },
+            {
+              "offsetSeconds": 25,
+              "lane": 4,
+              "enemy": "courier",
+              "count": 6,
+              "gapSeconds": 1.45
+            },
+            {
+              "offsetSeconds": 35,
+              "lane": 1,
+              "enemy": "parasol",
+              "count": 4,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 38,
+              "lane": 2,
+              "enemy": "raincoat",
+              "count": 4,
+              "gapSeconds": 3.0
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "atSeconds": 266,
+          "announceLeadSeconds": 6,
+          "groups": [
+            {
+              "offsetSeconds": 0,
+              "lane": 3,
+              "enemy": "glass-koi",
+              "count": 1,
+              "gapSeconds": 0.0
+            },
+            {
+              "offsetSeconds": 6,
+              "lane": 4,
+              "enemy": "skater",
+              "count": 5,
+              "gapSeconds": 2.1
+            },
+            {
+              "offsetSeconds": 15,
+              "lane": 2,
+              "enemy": "parasol",
+              "count": 4,
+              "gapSeconds": 3.0
+            },
+            {
+              "offsetSeconds": 27,
+              "lane": 1,
+              "enemy": "drummer",
+              "count": 2,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 30,
+              "lane": 1,
+              "enemy": "walker",
+              "count": 6,
+              "gapSeconds": 1.5
+            },
+            {
+              "offsetSeconds": 38,
+              "lane": 4,
+              "enemy": "carrier",
+              "count": 3,
+              "gapSeconds": 4.0
+            },
+            {
+              "offsetSeconds": 49,
+              "lane": 3,
+              "enemy": "skater",
+              "count": 4,
+              "gapSeconds": 2.5
+            }
+          ]
+        }
+      ],
+      "fog": [],
+      "tide": [
+        {
+          "startSeconds": 9,
+          "endSeconds": 33,
+          "lane": 3,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 49,
+          "endSeconds": 78,
+          "lane": 4,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 64,
+          "endSeconds": 83,
+          "lane": 2,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 90,
+          "endSeconds": 112,
+          "lane": 1,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 135,
+          "endSeconds": 160,
+          "lane": 2,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 149,
+          "endSeconds": 171,
+          "lane": 4,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 180,
+          "endSeconds": 209,
+          "lane": 4,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 225,
+          "endSeconds": 250,
+          "lane": 3,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 271,
+          "endSeconds": 299,
+          "lane": 4,
+          "warningSeconds": 3
+        },
+        {
+          "startSeconds": 289,
+          "endSeconds": 318,
+          "lane": 2,
+          "warningSeconds": 3
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "id": "lamp",
+      "label": "Đèn Đom Đóm",
+      "role": "Chiếu sáng",
+      "cost": 65,
+      "hp": 145,
+      "placementCooldownSeconds": 5.5,
+      "ability": {
+        "revealTiles": 3
+      }
+    },
+    {
+      "id": "anchor",
+      "label": "Bèo Neo",
+      "role": "Chặn và giữ nền",
+      "cost": 70,
+      "hp": 330,
+      "placementCooldownSeconds": 7,
+      "ability": {
+        "protectTiles": 2
+      }
+    },
+    {
+      "id": "conductor",
+      "label": "Cỏ Dẫn Sét",
+      "role": "Nối sét sang luống",
+      "cost": 100,
+      "hp": 125,
+      "placementCooldownSeconds": 9,
+      "ability": {
+        "nearOrchidTiles": 2,
+        "transferReachTiles": 1.5,
+        "damage": 32,
+        "transferCooldownSeconds": 5
+      }
+    }
+  ],
+  "enemies": [
+    {
+      "id": "digger",
+      "label": "Nấm Đào",
+      "role": "Đào đường tắt",
+      "hp": 105,
+      "speedTilesPerSecond": 0.275,
+      "biteDamage": 22,
+      "biteSeconds": 1.35,
+      "coreDamage": 1,
+      "ability": {
+        "triggerX": 7.65,
+        "emergeX": 5.65,
+        "tunnelSeconds": 1.8
+      }
+    },
+    {
+      "id": "drummer",
+      "label": "Nấm Trống",
+      "role": "Tăng tốc cho nhóm",
+      "hp": 160,
+      "speedTilesPerSecond": 0.205,
+      "biteDamage": 19,
+      "biteSeconds": 1.5,
+      "coreDamage": 1,
+      "ability": {
+        "cadenceSeconds": 9,
+        "tellSeconds": 0.6,
+        "reachTiles": 2.2,
+        "maxAllies": 3,
+        "buffSeconds": 2.8,
+        "speedMultiplier": 1.25
+      }
+    },
+    {
+      "id": "parasol",
+      "label": "Nấm Dù",
+      "role": "Che đạn cầu vồng",
+      "hp": 205,
+      "speedTilesPerSecond": 0.205,
+      "biteDamage": 27,
+      "biteSeconds": 1.45,
+      "coreDamage": 1,
+      "ability": {
+        "lobMultiplier": 0.45,
+        "foldedSeconds": 2.2
+      }
+    },
+    {
+      "id": "carrier",
+      "label": "Nấm Gánh",
+      "role": "Đặt ổ nấm",
+      "hp": 145,
+      "speedTilesPerSecond": 0.225,
+      "biteDamage": 20,
+      "biteSeconds": 1.4,
+      "coreDamage": 1,
+      "ability": {
+        "dropX": 5.8,
+        "tellSeconds": 1,
+        "hatchSeconds": 2,
+        "hatchEnemy": "walker",
+        "maxHatches": 1
+      }
+    },
+    {
+      "id": "skater",
+      "label": "Rêu Lướt",
+      "role": "Lướt qua nước dâng",
+      "hp": 125,
+      "speedTilesPerSecond": 0.26,
+      "biteDamage": 21,
+      "biteSeconds": 1.2,
+      "coreDamage": 1,
+      "ability": {
+        "floodedSpeedMultiplier": 1.55
+      }
+    },
+    {
+      "id": "glass-koi",
+      "label": "Cá Kính",
+      "role": "Boss hai pha",
+      "hp": 1650,
+      "speedTilesPerSecond": 0.1,
+      "biteDamage": 61,
+      "biteSeconds": 2.35,
+      "coreDamage": 3,
+      "ability": {
+        "phaseTwoHpRatio": 0.55,
+        "biteTellSeconds": 0.9,
+        "diveCadenceSeconds": 13,
+        "diveTellSeconds": 1.8,
+        "diveAdvanceTiles": 0.55,
+        "diveMinX": 3.5
+      }
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "unveil",
+      "title": "Một Đốm Sáng",
+      "zone": "grove",
+      "stock": 200,
+      "plants": [
+        "lamp",
+        "fern",
+        "bramble"
+      ],
+      "maxPlacements": 3,
+      "requires": "Win and have a ranged kill in a fog-covered row while Lamp is revealing the enemy.",
+      "fog": [
+        {
+          "startSeconds": 1,
+          "endSeconds": 55,
+          "lane": 2
+        }
+      ],
+      "tide": [],
+      "groups": [
+        [
+          4,
+          2,
+          "walker",
+          3,
+          4
+        ],
+        [
+          18,
+          2,
+          "digger",
+          1,
+          0
+        ]
+      ],
+      "routeHint": "Lantern row 2 col 5; Fern row 2 col 2; Gai row 2 col 4 if needed.",
+      "mode": "puzzle",
+      "preparationSeconds": 8,
+      "ambientPayouts": false,
+      "allowCollector": false,
+      "waterEnabled": false,
+      "coreHealth": 3,
+      "puzzleBell": false
+    },
+    {
+      "id": "drum-stop",
+      "title": "Ngắt Nhịp Trống",
+      "zone": "grove",
+      "stock": 235,
+      "plants": [
+        "fern",
+        "bramble",
+        "pod",
+        "moss"
+      ],
+      "maxPlacements": 4,
+      "requires": "Win with all hearts; defeat or pin a buffed enemy before its first bite.",
+      "fog": [],
+      "tide": [],
+      "groups": [
+        [
+          4,
+          3,
+          "drummer",
+          1,
+          0
+        ],
+        [
+          6,
+          3,
+          "walker",
+          4,
+          1.8
+        ],
+        [
+          29,
+          3,
+          "courier",
+          2,
+          3
+        ]
+      ],
+      "routeHint": "Gai in row 3 col 5 and Fern behind it. Use Pod in the path of the cluster.",
+      "mode": "puzzle",
+      "preparationSeconds": 8,
+      "ambientPayouts": false,
+      "allowCollector": false,
+      "waterEnabled": false,
+      "coreHealth": 3,
+      "puzzleBell": false
+    },
+    {
+      "id": "dry-foot",
+      "title": "Đứng Vững Khi Nước Lên",
+      "zone": "canal",
+      "stock": 230,
+      "plants": [
+        "anchor",
+        "fern",
+        "orchid"
+      ],
+      "maxPlacements": 4,
+      "requires": "Win and keep one attacker tide-protected for at least 6 s of actual flood.",
+      "fog": [],
+      "tide": [
+        {
+          "startSeconds": 6,
+          "endSeconds": 34,
+          "lane": 3,
+          "warningSeconds": 3
+        }
+      ],
+      "groups": [
+        [
+          8,
+          3,
+          "skater",
+          3,
+          4
+        ],
+        [
+          22,
+          3,
+          "walker",
+          2,
+          3
+        ]
+      ],
+      "routeHint": "Bèo at row 3 col 5 and Fern at row 3 col 4. Reposition or reinforce with a second Fern.",
+      "mode": "puzzle",
+      "preparationSeconds": 8,
+      "ambientPayouts": false,
+      "allowCollector": false,
+      "waterEnabled": true,
+      "coreHealth": 3,
+      "puzzleBell": false
+    },
+    {
+      "id": "cross-arc",
+      "title": "Tia Sét Qua Hai Luống",
+      "zone": "canal",
+      "stock": 265,
+      "plants": [
+        "conductor",
+        "orchid",
+        "fern",
+        "anchor"
+      ],
+      "maxPlacements": 4,
+      "requires": "Win and land at least one real cross-lane discharge.",
+      "fog": [],
+      "tide": [],
+      "groups": [
+        [
+          6,
+          2,
+          "walker",
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          "walker",
+          4,
+          2.4
+        ],
+        [
+          26,
+          3,
+          "raincoat",
+          1,
+          0
+        ]
+      ],
+      "routeHint": "Water row 2. Orchid row 2 col 5, Cỏ row 2 col 6, and Fern row 3 col 4. Aim for joined pressure.",
+      "mode": "puzzle",
+      "preparationSeconds": 8,
+      "ambientPayouts": false,
+      "allowCollector": false,
+      "waterEnabled": true,
+      "coreHealth": 3,
+      "puzzleBell": false
+    }
+  ],
+  "systems": {
+    "tideSpan": [
+      2,
+      7
+    ],
+    "tideCooldownRate": 0.7,
+    "fogRevealLeftTiles": 2
+  }
+}

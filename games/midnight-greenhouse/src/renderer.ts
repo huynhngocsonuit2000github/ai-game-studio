@@ -1,4 +1,4 @@
-import { COLUMNS, HZ, LANES, ticks } from './content.js';
+import { COLUMNS, HZ, LANES, moonwaterUnits, ticks } from './content.js';
 import type { CardId, Content, EnemyId } from './content.js';
 import type { Garden, Effect } from './simulation.js';
 
@@ -6,6 +6,23 @@ import { bodyMotion, drawPose, enemyPose, loadImage, loadMotion, plantPose } fro
 import type { Motion, Pose } from './motion.js';
 
 const groundGaits = new Set(['walk', 'limp', 'phaseWalk']);
+
+type EffectStrip = { image: HTMLImageElement; frameCount: number; durationTicks: number; anchorPx: [number, number] };
+type EffectArt = { cell: [number, number]; strips: Record<string, EffectStrip> };
+let moonEffects: Promise<EffectArt | undefined> | undefined;
+function loadEffects() {
+  return moonEffects ??= fetch('./art/moonwater/effects.json').then(async (response) => {
+    if (!response.ok) throw new Error('Moonwater effects unavailable');
+    const data = await response.json() as { cell: EffectArt['cell']; effects: Record<string, Omit<EffectStrip, 'image'> & { asset: string }> };
+    const strips = await Promise.all(Object.entries(data.effects).map(async ([name, spec]) =>
+      [name, { ...spec, image: await loadImage('./art/' + spec.asset) }] as const));
+    return { cell: data.cell, strips: Object.fromEntries(strips) };
+  }).catch(() => {
+    moonEffects = undefined;
+    console.warn('Moonwater effects unavailable');
+    return undefined;
+  });
+}
 
 export async function loadArena(content: Content) {
   const images = new Map<string, HTMLImageElement>();
@@ -38,12 +55,13 @@ export async function loadArena(content: Content) {
     console.warn('Greenhouse animation unavailable:', id);
     if (!images.has(id)) await loadStill(id);
   };
-  const [board] = await Promise.all([
+  const [board, effects] = await Promise.all([
     loadImage('./art/' + content.arena.boardAsset),
+    content.level.zone ? loadEffects() : undefined,
     ...[...firstUse].map(([id, at]) => at === 0 ? loadActor(id) : loadStill(id)),
   ]);
   return {
-    board, images, motion,
+    board, images, motion, effects,
     hasMissingMotion: () => missingMotion,
     preloadThrough(now: number) {
       while (next < scheduled.length && scheduled[next][1] <= now) void loadActor(scheduled[next++][0]);
@@ -127,17 +145,18 @@ export class Painter {
     const frames = this.art.motion.get(id);
     if (!sprite || (!image && !frames)) return;
     const row = this.edges[lane + 1] - this.edges[lane];
-    const size = id === 'keeper' ? 1.03 : hostile ? 0.9 : 0.85;
+    const boss = id === 'keeper' || id === 'glass-koi';
+    const size = boss ? 1.03 : hostile ? 0.9 : 0.85;
     const rowHeight = row * size;
     const largest = Math.max(1, sprite.size[0] / sprite.size[1]);
-    const visibleHeight = Math.min(rowHeight, this.tile * (id === 'keeper' ? 1.28 : 0.96) / (this.visualAspect * largest));
-    const height = visibleHeight / (id === 'keeper' ? 0.64 : 0.67);
+    const visibleHeight = Math.min(rowHeight, this.tile * (id === 'keeper' ? 1.28 : boss ? 1.44 : 0.96) / (this.visualAspect * largest));
+    const height = moonwaterUnits.has(id) ? visibleHeight : visibleHeight / (id === 'keeper' ? 0.64 : 0.67);
     const scale = visibleHeight / sprite.size[1];
     context.save();
     context.translate(this.x(x), this.feet[lane]);
     context.scale(this.visualAspect, 1);
     const gait = groundGaits.has(pose.clip);
-    const movement = reduced ? undefined : bodyMotion(id, pose);
+    const movement = reduced || moonwaterUnits.has(id) ? undefined : bodyMotion(id, pose);
     const accent = frames ? (gait ? .35 : .64) : 1;
     const lift = gait && id !== 'courier' && frames ? 0 : -(movement?.y ?? 0) * accent;
     context.fillStyle = lift > .08 ? '#2c251932' : '#2c25194b';
@@ -235,12 +254,37 @@ export class Painter {
     ctx.restore();
   }
 
+  private effectStrip(name: string, x: number, y: number, age: number, motion: boolean) {
+    const art = this.art.effects;
+    const strip = art?.strips[name];
+    if (!art || !strip || age >= strip.durationTicks) return;
+    const [width, height] = art.cell;
+    const frame = motion ? Math.floor(age * strip.frameCount / strip.durationTicks) : Math.floor(strip.frameCount / 2);
+    this.ctx.drawImage(strip.image, frame * width, 0, width, height, x - strip.anchorPx[0], y - strip.anchorPx[1], width, height);
+  }
+
   private effect(effect: Effect, now: number, motion: boolean) {
     if (effect.lane < 0) return;
     const ctx = this.ctx;
     const age = (now - effect.at) / HZ;
     const y = this.feet[effect.lane];
     const x = this.x(effect.x);
+    const strip = { 'lantern-pulse': 'lantern-ring', 'tide-splash': 'tide-splash', 'drum-command': 'drum-wave',
+      'arc-transfer': 'arc-spark' }[effect.kind as 'lantern-pulse' | 'tide-splash' | 'drum-command' | 'arc-transfer'];
+    if (strip) this.effectStrip(strip, x, y - 32, age * HZ, motion);
+    if (effect.kind === 'arc-transfer' && effect.targetLane !== undefined && age < 0.26) {
+      const to = this.x(effect.targets![0]);
+      const ty = this.feet[effect.targetLane] - 75;
+      const points: [number, number][] = [[x, y - 70], [(x + to) / 2 - 34, (y + ty) / 2 - 52], [to, ty]];
+      this.line(points, '#5bdcdf', 12);
+      this.line(points, effect.value === 3 ? '#ffd673' : '#fff7c3', 4);
+    }
+    if (effect.kind === 'drum-command' && age < 0.36) for (const target of effect.targets ?? []) {
+      this.line([[this.x(target) - 24, y + 3], [this.x(target) + 24, y + 3]], '#ffce82', 5);
+    }
+    if (['burrow-up', 'basket-hatch', 'basket-puff', 'koi-surge', 'rank-action', 'parasol-block'].includes(effect.kind) && age < .42) {
+      this.sparks(x, y - 26, motion ? age / .42 : .30, 55, effect.kind === 'koi-surge' ? '#8cf2ff' : '#ffe7a0');
+    }
     if (effect.kind === 'warning') return;
     if (effect.kind === 'bell' && age < 1.05) {
       const right = this.x(COLUMNS);
@@ -320,7 +364,7 @@ export class Painter {
         points.push([previous + (tx - previous) * 0.36, y - 100 + bend], [previous + (tx - previous) * 0.72, y - 56 - bend], [tx, y - 82]);
       }
       this.line(points, '#81ebea99', 17);
-      this.line(points, '#fff4b2', 5);
+      this.line(points, '#fff4b2', effect.value === 3 ? 8 : 5);
     } else if (effect.kind === 'root') {
       const tx = this.x(effect.targets?.[0] ?? effect.x);
       this.line([[x, y - 23], [tx - 22, y - 10], [tx, y - 34], [tx + 16, y - 14]], '#c5ee98', 5);
@@ -367,6 +411,48 @@ export class Painter {
           this.line([[px, top + height - 12], [px + 9, top + height - 8], [px + 17, top + height - 12]], '#b8fff0a0', 2);
         }
       }
+      const terrain = game.terrain(lane);
+      if (terrain.fog || terrain.tide || terrain.warning) {
+        const start = this.x(2), end = this.x(terrain.fog ? 8 : 7);
+        if (!reduced && (terrain.fog || terrain.tide)) {
+          ctx.fillStyle = terrain.fog ? '#bebee955' : '#4daabb68';
+          ctx.fillRect(start, top + 3, end - start, height - 6);
+        }
+        const foam = terrain.tide && motion ? Math.sin(game.now / 12) * 4 : 0;
+        this.line([[start, top + 5], [start, top + height - 7 + foam], [end, top + height - 7 - foam], [end, top + 5]],
+          terrain.fog ? '#e2d6ff' : terrain.tide ? '#a5fff7' : '#ffd685', terrain.warning ? 5 : 3);
+      }
+      const marker = (tile: number, color: string, feet = this.feet[lane]) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.ellipse(this.x(tile), feet - 2, 37, 11, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      };
+      if (this.content.level.zone) for (const enemy of game.enemies) {
+        const special = enemy.special;
+        if (enemy.lane === lane && enemy.egg) {
+          marker(enemy.egg.x, '#d8a16a');
+          ctx.fillStyle = '#dcad7d';
+          ctx.fillRect(this.x(enemy.egg.x) - 19, this.feet[lane] - 31, 38, 26);
+        }
+        if (special?.kind === 'tunnel' && enemy.lane === lane) marker(special.x, '#e6b777');
+        if (special?.kind === 'dive') {
+          if (enemy.lane === lane) marker(enemy.x, '#a6eefa');
+          if (special.toLane === lane) marker(special.x, '#f8eba6');
+        }
+      }
+      if (this.content.level.zone) for (const plant of game.plants) {
+        if (plant.lane !== lane || plant.hp <= 0) continue;
+        if (plant.card.id === 'lamp' && plant.revealed) {
+          const r = plant.card.revealTiles;
+          this.line([[this.x(Math.max(2, plant.x - r)), top + 10], [this.x(Math.min(8, plant.x + r)), top + 10]], '#fff2a4', 4);
+        }
+        if (plant.card.id === 'anchor' && plant.protected) {
+          const r = plant.card.protectTiles;
+          this.line([[this.x(Math.max(2, plant.x - r)), top + height - 19], [this.x(Math.min(7, plant.x + r)), top + height - 19]], '#b5f9db', 4);
+        }
+      }
       const valve = game.valveState(lane);
       const closed = valve.opensAt > game.now;
       if (closed || Number.isFinite(valve.closesAt)) {
@@ -395,15 +481,19 @@ export class Painter {
       const units = [
         ...game.plants.filter((unit) => unit.lane === lane).map((unit) => ({
           id: unit.card.id, x: unit.x, pose: plantPose(unit, game), ratio: unit.hp / unit.card.hp, hostile: false,
-          held: false, arming: unit.card.id === 'pod',
+          held: false, arming: unit.card.id === 'pod', hidden: false, buffed: false, phaseTwo: false,
         })),
         ...game.enemies.filter((unit) => unit.lane === lane).map((unit) => ({
           id: unit.spec.id,
           x: unit.x + (motion && unit.moving && unit.previousX !== undefined ? (unit.previousX - unit.x) * (1 - fraction) : 0)
-            + (unit.id % 3 - 1) * 0.075,
+            + (unit.id % 3 - 1) * 0.075
+            + (unit.special?.kind === 'tunnel' ? (unit.special.x - unit.x) * Math.min(1,
+              (game.now - unit.special.start) / (unit.special.end - unit.special.start)) : 0),
           pose: enemyPose(unit, game),
           ratio: unit.hp / unit.spec.hp, hostile: true, arming: false,
           held: unit.rootedUntil > game.now || unit.stunnedUntil > game.now,
+          hidden: !game.visible(unit) && unit.special?.kind !== 'tunnel' && unit.special?.kind !== 'dive',
+          buffed: (unit.buffUntil ?? 0) > game.now, phaseTwo: unit.spec.id === 'glass-koi' && unit.phaseAt !== undefined,
         })),
       ].sort((a, b) => a.x - b.x);
       for (const fallen of game.fallen) {
@@ -420,10 +510,24 @@ export class Painter {
       }
       for (const unit of units) {
         const pose = { ...unit.pose, age: unit.pose.age + fraction };
+        const tinted = unit.hidden || unit.phaseTwo;
+        if (tinted) ctx.save();
+        if (unit.hidden) {
+          ctx.globalAlpha = .20;
+        } else if (unit.phaseTwo) ctx.filter = 'saturate(1.6) hue-rotate(31deg)';
         this.sprite(unit.id, unit.x, lane, pose, reduced, unit.hostile);
+        if (tinted) ctx.restore();
         const x = this.x(unit.x), y = this.feet[lane];
+        if (unit.hidden) {
+          ctx.fillStyle = '#fff2c2';
+          ctx.font = 'bold 25px system-ui';
+          ctx.textAlign = 'center';
+          ctx.fillText('?', x, y - 114);
+          continue;
+        }
+        if (unit.buffed) marker(unit.x, '#f3ab62');
         if (unit.held) this.line([[x - 22, y], [x + 22, y]], '#efe9a2', 5);
-        if (unit.id !== 'keeper') this.health(unit.x, lane, unit.ratio, unit.hostile, unit.id === 'raincoat');
+        if (unit.id !== 'keeper' && unit.id !== 'glass-koi') this.health(unit.x, lane, unit.ratio, unit.hostile, unit.id === 'raincoat');
         if (unit.id === 'moss' && unit.ratio <= 0.65) {
           this.line([[x - 23, y - 35], [x - 9, y - 42], [x - 4, y - 28], [x + 10, y - 38]],
             unit.ratio <= 0.30 ? '#a43d2c' : '#785732', 5);
@@ -444,7 +548,7 @@ export class Painter {
         const t = Math.min(1, (elapsed - step * 1.6) / lifetime);
         const x = this.x(shot.from + (shot.target.x - shot.from) * t);
         const y = this.feet[shot.target.lane] - 66 - Math.sin(t * Math.PI) * 61;
-        ctx.fillStyle = step === 0 ? '#e9ffb8' : '#e7ff8c85';
+        ctx.fillStyle = step === 0 ? '#e9ffb8' : shot.rank === 3 ? '#ffc75d' : '#e7ff8c85';
         ctx.beginPath();
         ctx.ellipse(x, y, 12 - step * 2.2, 7 - step * 1.5, t - .5, 0, Math.PI * 2);
         ctx.fill();

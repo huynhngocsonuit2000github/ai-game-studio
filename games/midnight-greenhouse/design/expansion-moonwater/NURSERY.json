@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "saveKey": "midnight-greenhouse.nursery.v1",
+  "economy": {
+    "currency": "Hạt Ươm",
+    "stageClearRewardOriginal": 24,
+    "stageClearRewardExpansion": 36,
+    "additionalStarReward": 5,
+    "rankPrice": {
+      "2": 18,
+      "3": 24
+    },
+    "maxRank": 3
+  },
+  "plants": [
+    {
+      "id": "pitcher",
+      "name": "Bình Hứng Mưa",
+      "rank2": {
+        "payoutAdd": 2
+      },
+      "rank3": {
+        "payoutAdd": 4
+      },
+      "visualCue": "Lá hé sáng theo lượng hạt thêm."
+    },
+    {
+      "id": "fern",
+      "name": "Dương Xỉ Nảy",
+      "rank2": {
+        "damagePct": 108
+      },
+      "rank3": {
+        "damagePct": 115
+      },
+      "visualCue": "Tia ném bậc 3 có đuôi vàng ngắn."
+    },
+    {
+      "id": "bramble",
+      "name": "Gai Cuộn",
+      "rank2": {
+        "hpPct": 110
+      },
+      "rank3": {
+        "hpPct": 120,
+        "rootSecondsAdd": 0.25
+      },
+      "visualCue": "Vòng gai bậc 3 sáng khi giữ chân thành công."
+    },
+    {
+      "id": "orchid",
+      "name": "Lan Sét",
+      "rank2": {
+        "damagePct": 107
+      },
+      "rank3": {
+        "damagePct": 113
+      },
+      "visualCue": "Tia sét bậc 3 dày hơn, vẫn báo đúng mục tiêu."
+    },
+    {
+      "id": "moss",
+      "name": "Rêu Thành",
+      "rank2": {
+        "hpPct": 110
+      },
+      "rank3": {
+        "hpPct": 118,
+        "wetHealRatePct": 110
+      },
+      "visualCue": "Lá mọc sáng nhẹ khi thực sự hồi máu."
+    },
+    {
+      "id": "pod",
+      "name": "Lựu Cầu Chì",
+      "rank2": {
+        "damagePct": 108
+      },
+      "rank3": {
+        "damagePct": 114
+      },
+      "visualCue": "Một vòng phấn vàng khi thực sự phát nổ."
+    },
+    {
+      "id": "lamp",
+      "name": "Đèn Đom Đóm",
+      "rank2": {
+        "radiusTilesAdd": 0.25
+      },
+      "rank3": {
+        "radiusTilesAdd": 0.55
+      },
+      "visualCue": "Rìa vùng sáng bậc 3 hiện rõ khi xem trước ô."
+    },
+    {
+      "id": "anchor",
+      "name": "Bèo Neo",
+      "rank2": {
+        "hpPct": 110
+      },
+      "rank3": {
+        "hpPct": 118,
+        "radiusTilesAdd": 0.35
+      },
+      "visualCue": "Vòng nước dưới cây báo đúng mép bảo vệ."
+    },
+    {
+      "id": "conductor",
+      "name": "Cỏ Dẫn Sét",
+      "rank2": {
+        "damagePct": 112
+      },
+      "rank3": {
+        "damagePct": 120,
+        "targetReachTilesAdd": 0.2
+      },
+      "visualCue": "Tia chuyển luống bậc 3 có xung vàng ở đầu nối."
+    }
+  ]
+}

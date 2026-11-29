@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "arenas": {
+    "grove": {
+      "artSize": [
+        1536,
+        1024
+      ],
+      "boardAsset": "moonwater/boards/grove.webp",
+      "cardAsset": "moonwater/map/grove.webp",
+      "xPlantSpan": [
+        0.132,
+        0.862
+      ],
+      "visualRowEdges": [
+        0.318,
+        0.464,
+        0.612,
+        0.755,
+        0.9
+      ],
+      "feetY": [
+        0.4377,
+        0.5854,
+        0.7293,
+        0.8739
+      ],
+      "valveX": 0.079,
+      "entranceX": 0.9031
+    },
+    "canal": {
+      "artSize": [
+        1536,
+        1024
+      ],
+      "boardAsset": "moonwater/boards/canal.webp",
+      "cardAsset": "moonwater/map/canal.webp",
+      "xPlantSpan": [
+        0.122,
+        0.88
+      ],
+      "visualRowEdges": [
+        0.273,
+        0.439,
+        0.602,
+        0.763,
+        0.929
+      ],
+      "feetY": [
+        0.4091,
+        0.5727,
+        0.734,
+        0.8991
+      ],
+      "valveX": 0.069,
+      "entranceX": 0.9226
+    }
+  },
+  "sprites": {
+    "lamp": {
+      "asset": "moonwater/portraits/lamp.webp",
+      "size": [
+        120,
+        220
+      ],
+      "anchorPx": [
+        60,
+        217
+      ]
+    },
+    "anchor": {
+      "asset": "moonwater/portraits/anchor.webp",
+      "size": [
+        250,
+        192
+      ],
+      "anchorPx": [
+        125,
+        189
+      ]
+    },
+    "conductor": {
+      "asset": "moonwater/portraits/conductor.webp",
+      "size": [
+        156,
+        220
+      ],
+      "anchorPx": [
+        78,
+        217
+      ]
+    },
+    "digger": {
+      "asset": "moonwater/portraits/digger.webp",
+      "size": [
+        190,
+        220
+      ],
+      "anchorPx": [
+        95,
+        217
+      ]
+    },
+    "drummer": {
+      "asset": "moonwater/portraits/drummer.webp",
+      "size": [
+        171,
+        220
+      ],
+      "anchorPx": [
+        86,
+        217
+      ]
+    },
+    "parasol": {
+      "asset": "moonwater/portraits/parasol.webp",
+      "size": [
+        176,
+        220
+      ],
+      "anchorPx": [
+        88,
+        217
+      ]
+    },
+    "carrier": {
+      "asset": "moonwater/portraits/carrier.webp",
+      "size": [
+        231,
+        220
+      ],
+      "anchorPx": [
+        116,
+        217
+      ]
+    },
+    "skater": {
+      "asset": "moonwater/portraits/skater.webp",
+      "size": [
+        250,
+        135
+      ],
+      "anchorPx": [
+        125,
+        132
+      ]
+    },
+    "glass-koi": {
+      "asset": "moonwater/portraits/glass-koi.webp",
+      "size": [
+        250,
+        207
+      ],
+      "anchorPx": [
+        125,
+        204
+      ]
+    }
+  }
+}

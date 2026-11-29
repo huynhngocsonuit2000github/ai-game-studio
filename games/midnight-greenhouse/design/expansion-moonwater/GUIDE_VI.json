@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "locale": "vi",
+  "plants": [
+    {
+      "id": "lamp",
+      "name": "Đèn Đom Đóm",
+      "role": "Chiếu sáng",
+      "firstSeen": "Đèn Đầu Ngõ",
+      "strength": "Mở tầm nhìn cho cây bắn xa.",
+      "limitation": "Chiếm một ô mà không tự đánh.",
+      "howTo": "Cắm gần giữa luống có sương, giữ Dương Xỉ hoặc Lan Sét phía sau.",
+      "tip": "Dịch vị trí ở lần chơi sau nếu quái đào trồi ngay sát đèn.",
+      "related": [
+        "fern",
+        "digger",
+        "fog"
+      ],
+      "spoiler": false
+    },
+    {
+      "id": "anchor",
+      "name": "Bèo Neo",
+      "role": "Giữ nền",
+      "firstSeen": "Bờ Trăng Lên",
+      "strength": "Giữ nhịp ra đòn của cây lân cận khi nước dâng.",
+      "limitation": "Chịu đòn ít hơn Rêu Thành.",
+      "howTo": "Đặt Bèo cạnh cụm cây đánh chính, dùng cây chắn đỡ đòn nếu luống quá đông.",
+      "tip": "Một Bèo ở vị trí giữa có thể che cả cây đứng trước và sau.",
+      "related": [
+        "fern",
+        "moss",
+        "tide"
+      ],
+      "spoiler": false
+    },
+    {
+      "id": "conductor",
+      "name": "Cỏ Dẫn Sét",
+      "role": "Nối sét",
+      "firstSeen": "Qua Hai Dòng Nước",
+      "strength": "Nối một đòn sét sang luống kế bên.",
+      "limitation": "Cần Lan Sét đã được tưới cùng luống. Áo Mưa vẫn miễn nhiễm.",
+      "howTo": "Đặt Cỏ cách Lan Sét tối đa hai ô, ở gần hàng quái của luống kế bên.",
+      "tip": "Bèo Neo giữ nhịp cho combo khi nước dâng.",
+      "related": [
+        "anchor",
+        "orchid",
+        "raincoat",
+        "tide"
+      ],
+      "spoiler": false
+    }
+  ],
+  "enemies": [
+    {
+      "id": "digger",
+      "name": "Nấm Đào",
+      "role": "Đường tắt",
+      "firstSeen": "Đèn Đầu Ngõ",
+      "strength": "Lặn một lần để tránh phòng tuyến đầu.",
+      "limitation": "Điểm trồi được đánh dấu trước.",
+      "howTo": "Giữ một cây chắn phía sau dấu đất và cây bắn sâu hơn một chút.",
+      "tip": "Đừng đặt toàn bộ sát mép phải.",
+      "related": [
+        "bramble",
+        "fern",
+        "fog"
+      ],
+      "spoiler": false
+    },
+    {
+      "id": "drummer",
+      "name": "Nấm Trống",
+      "role": "Tăng tốc nhóm",
+      "firstSeen": "Luống Trong Sương",
+      "strength": "Ra hiệu cho đồng đội cùng luống tăng tốc.",
+      "limitation": "Phải lấy đà và đứng gần mục tiêu.",
+      "howTo": "Nhìn lúc nhấc dùi để quyết định giữ chân nhóm hay dồn sát thương.",
+      "tip": "Nhịp trống dừng khi quái bị tiêu diệt trước lúc đánh.",
+      "related": [
+        "bramble",
+        "pod"
+      ],
+      "spoiler": false
+    },
+    {
+      "id": "parasol",
+      "name": "Nấm Dù",
+      "role": "Chắn đạn cầu vồng",
+      "firstSeen": "Luống Trong Sương",
+      "strength": "Dù đang mở làm yếu đạn ném của Dương Xỉ.",
+      "limitation": "Gai và sét xuyên dù. Dù cụp tạm thời sau khi đỡ.",
+      "howTo": "Đặt Gai phía trước và Lan Sét sau, hoặc tận dụng lúc dù cụp.",
+      "tip": "Dấu nứt và tiếng bật dù báo lúc có thể đánh thường.",
+      "related": [
+        "orchid",
+        "bramble",
+        "fern"
+      ],
+      "spoiler": false
+    },
+    {
+      "id": "carrier",
+      "name": "Nấm Gánh",
+      "role": "Đặt ổ",
+      "firstSeen": "Hội Đèn Mây",
+      "strength": "Đặt một ổ nở ra Nấm Gác.",
+      "limitation": "Ổ chưa nở biến mất khi Nấm Gánh bị hạ.",
+      "howTo": "Ưu tiên sát thương vào luống đang có ổ, nhất là khi trống sắp tăng tốc cho nhóm.",
+      "tip": "Có tiếng vỏ nứt trước khi Nấm Gác xuất hiện.",
+      "related": [
+        "fern",
+        "pod",
+        "drummer"
+      ],
+      "spoiler": false
+    },
+    {
+      "id": "skater",
+      "name": "Rêu Lướt",
+      "role": "Lướt nước",
+      "firstSeen": "Bờ Trăng Lên",
+      "strength": "Lướt nhanh trên đoạn ngập.",
+      "limitation": "Chậm hơn trên bờ khô và bị Gai giữ chân.",
+      "howTo": "Gia cố hàng phòng thủ trước countdown nước dâng.",
+      "tip": "Dùng gợn nước để nhận biết lúc nó bắt đầu tăng tốc.",
+      "related": [
+        "bramble",
+        "anchor",
+        "tide"
+      ],
+      "spoiler": false
+    },
+    {
+      "id": "glass-koi",
+      "name": "Cá Kính",
+      "role": "Boss hai pha",
+      "firstSeen": "Cá Kính Trỗi Dậy",
+      "strength": "Lao cắn mạnh và lặn sang luống kế bên ở pha hai.",
+      "limitation": "Báo rõ luống trồi và phải nổi lên trước khi cắn.",
+      "howTo": "Chừa hạt để gia cố luống trồi. Giữ một dàn đánh dự phòng quanh tâm sân.",
+      "tip": "Đòn lặn dừng khi boss gục. Dọn hết quái phụ để kết thúc.",
+      "related": [
+        "anchor",
+        "fern",
+        "conductor",
+        "tide"
+      ],
+      "spoiler": true
+    }
+  ],
+  "skills": [
+    {
+      "id": "fog",
+      "name": "Nhìn xuyên sương",
+      "role": "Vườn Đom Đóm",
+      "howTo": "Dùng Đèn Đom Đóm ở luống sương để cho cây đánh xa nhìn thấy mục tiêu.",
+      "tip": "Gần mép trái vẫn nhìn được quái. Vệt đất Nấm Đào luôn có báo trước.",
+      "related": [
+        "lamp",
+        "digger"
+      ]
+    },
+    {
+      "id": "tide",
+      "name": "Giữ nhịp khi nước lên",
+      "role": "Mương Trăng",
+      "howTo": "Dùng Bèo Neo cạnh cây tấn công. Đếm ngược nước dâng nằm ở đầu luống.",
+      "tip": "Van nước của Lan Sét vẫn hoạt động riêng. Chọn luống cần nối sét dựa vào tình hình.",
+      "related": [
+        "anchor",
+        "skater",
+        "conductor"
+      ]
+    }
+  ]
+}
