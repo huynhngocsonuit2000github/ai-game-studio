@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "gameId": "midnight-greenhouse",
-  "baselineCommit": "9218e5e6aba447d684940b32faeb0dec2498005c",
+  "baselineCommit": "1bfd58a2773a8410d64ec2867c2e196cf5a17f90",
   "records": [
     {
       "id": "raincourt",
@@ -274,13 +274,97 @@
           "tests/pages.spec.ts"
         ]
       }
+    },
+    {
+      "id": "graph-straight",
+      "kind": "feature",
+      "intendedBehavior": "Guide one straight trajectory through three targets.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-01",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-arch",
+      "kind": "feature",
+      "intendedBehavior": "Curve one shot over the solid ceramic pot and through three targets.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-01",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-split",
+      "kind": "feature",
+      "intendedBehavior": "Use two lines with opposite slopes and keep cleared targets down.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-01",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-mirror",
+      "kind": "feature",
+      "intendedBehavior": "Break two upper weak points, then hit three lower points with a new shot.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-01",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
     }
   ],
   "knownGaps": [
     "Physical phone, Firefox, Safari, assistive technology, human audio mix and Producer playtest pending",
     "reports/RETRO_QA.md",
-    "GH-MOONWATER-01 v2 hosted checks, manual merge, candidate deployment and Producer acceptance pending.",
-    "The complete runtime is 16.90 MiB. The older total-runtime target is 15 MiB."
+    "GH-GRAPH-01 candidate awaits Producer playtest and manual merge. Verify the merged marker and live gameplay after merge.",
+    "The total-runtime target is 15 MiB. The Moonwater baseline already exceeded it."
   ],
   "save": {
     "schema": "midnight-greenhouse.retro.progress",
@@ -289,7 +373,10 @@
       "src/save.ts",
       "tests/simulation.test.mjs",
       "design/retro/FEATURE.md",
-      "design/expansion-moonwater/NURSERY.md"
+      "design/expansion-moonwater/NURSERY.md",
+      "src/graph-progress.ts",
+      "tests/graph-puzzles.test.mjs",
+      "design/graph-shots/FEATURE.md"
     ]
   },
   "publication": {
@@ -303,25 +390,27 @@
     ]
   },
   "deployment": {
-    "deployedCommit": "88c658dab38c26295b19afc95860e26cbb2a1cb9",
+    "deployedCommit": "1bfd58a2773a8410d64ec2867c2e196cf5a17f90",
     "url": "https://huynhngocsonuit2000github.github.io/ai-game-studio/games/midnight-greenhouse/index.html",
-    "observedAt": "2026-11-29T02:03:45.726Z",
+    "observedAt": "2026-11-29T05:35:37.107Z",
     "checks": {
       "revision": {
         "result": "PASS",
         "evidence": [
-          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46213259531/job/141193778444"
+          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46229136578/job/141242836121"
         ]
       },
       "http": {
         "result": "PASS",
         "evidence": [
-          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46213259531/job/141193778444"
+          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46229136578/job/141242836121"
         ]
       },
       "gameplay": {
-        "result": "NOT_RUN",
-        "evidence": []
+        "result": "BLOCKED",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-01"
+        ]
       }
     }
   }
