@@ -6,7 +6,7 @@ const origin = 'http://127.0.0.1:4189';
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: 'pages.spec.ts',
+  testMatch: ['pages.spec.ts', 'graph.pages.spec.ts'],
   outputDir: 'test-results/pages-browser',
   timeout: 35_000,
   use: { baseURL: origin, launchOptions: { executablePath: process.env.STUDIO_CHROMIUM_PATH, args: ['--autoplay-policy=user-gesture-required'] } },

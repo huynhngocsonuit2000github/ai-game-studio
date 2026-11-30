@@ -10,7 +10,7 @@ const groundGaits = new Set(['walk', 'limp', 'phaseWalk']);
 type EffectStrip = { image: HTMLImageElement; frameCount: number; durationTicks: number; anchorPx: [number, number] };
 type EffectArt = { cell: [number, number]; strips: Record<string, EffectStrip> };
 let moonEffects: Promise<EffectArt | undefined> | undefined;
-function loadEffects() {
+export function loadEffects() {
   return moonEffects ??= fetch('./art/moonwater/effects.json').then(async (response) => {
     if (!response.ok) throw new Error('Moonwater effects unavailable');
     const data = await response.json() as { cell: EffectArt['cell']; effects: Record<string, Omit<EffectStrip, 'image'> & { asset: string }> };
@@ -22,6 +22,16 @@ function loadEffects() {
     console.warn('Moonwater effects unavailable');
     return undefined;
   });
+}
+
+export function drawEffectStrip(ctx: CanvasRenderingContext2D, art: EffectArt | undefined,
+  name: string, x: number, y: number, age: number, motion: boolean, scale = 1) {
+  const strip = art?.strips[name];
+  if (!art || !strip || age >= strip.durationTicks) return;
+  const [width, height] = art.cell;
+  const frame = motion ? Math.floor(age * strip.frameCount / strip.durationTicks) : Math.floor(strip.frameCount / 2);
+  ctx.drawImage(strip.image, frame * width, 0, width, height,
+    x - strip.anchorPx[0] * scale, y - strip.anchorPx[1] * scale, width * scale, height * scale);
 }
 
 export async function loadArena(content: Content) {
@@ -254,15 +264,6 @@ export class Painter {
     ctx.restore();
   }
 
-  private effectStrip(name: string, x: number, y: number, age: number, motion: boolean) {
-    const art = this.art.effects;
-    const strip = art?.strips[name];
-    if (!art || !strip || age >= strip.durationTicks) return;
-    const [width, height] = art.cell;
-    const frame = motion ? Math.floor(age * strip.frameCount / strip.durationTicks) : Math.floor(strip.frameCount / 2);
-    this.ctx.drawImage(strip.image, frame * width, 0, width, height, x - strip.anchorPx[0], y - strip.anchorPx[1], width, height);
-  }
-
   private effect(effect: Effect, now: number, motion: boolean) {
     if (effect.lane < 0) return;
     const ctx = this.ctx;
@@ -271,7 +272,7 @@ export class Painter {
     const x = this.x(effect.x);
     const strip = { 'lantern-pulse': 'lantern-ring', 'tide-splash': 'tide-splash', 'drum-command': 'drum-wave',
       'arc-transfer': 'arc-spark' }[effect.kind as 'lantern-pulse' | 'tide-splash' | 'drum-command' | 'arc-transfer'];
-    if (strip) this.effectStrip(strip, x, y - 32, age * HZ, motion);
+    if (strip) drawEffectStrip(ctx, this.art.effects, strip, x, y - 32, age * HZ, motion);
     if (effect.kind === 'arc-transfer' && effect.targetLane !== undefined && age < 0.26) {
       const to = this.x(effect.targets![0]);
       const ty = this.feet[effect.targetLane] - 75;

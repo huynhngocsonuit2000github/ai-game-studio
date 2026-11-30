@@ -7,6 +7,9 @@ import { Save } from './save.js';
 import { moonCues, Sound } from './audio.js';
 import { FieldGuide } from './guide.js';
 import { drawPose, loadMotion } from './motion.js';
+import { GraphView, graphCards } from './graph-view.js';
+import { GraphProgress } from './graph-progress.js';
+import type { GraphId } from './graph-puzzles.js';
 
 const app = document.querySelector<HTMLElement>('#app')!;
 const dialog = document.querySelector<HTMLDialogElement>('#dialog')!;
@@ -18,6 +21,8 @@ const renderText = (node: HTMLElement, value: string) => { if (node.textContent 
 
 const save = new Save();
 const sound = new Sound(save.settings);
+const graphProgress = new GraphProgress();
+let graphView: GraphView | undefined;
 const stages = {
   raincourt: {
     beat: 'Giữ đèn lên', description: 'Trồng Dương Xỉ, nhặt Ánh Hạt rồi mở Lan Sét ở đợt 3.',
@@ -39,7 +44,7 @@ const stages = {
   'glass-koi': { beat: 'Cá Kính lặng xuống', description: 'Đón Cá Kính ở luống 3 và giữ các điểm nó có thể trồi lên.', tip: 'Trải cây chắn ở các luống kế bên. Cá Kính đổi luống theo dấu mặt nước.' },
 } satisfies Record<LevelId, { beat: string; description: string; tip: string }>;
 
-let view: 'title' | 'map' | 'prep' | 'puzzles' | 'play' | 'ending' = 'title';
+let view: 'title' | 'map' | 'prep' | 'puzzles' | 'graph' | 'play' | 'ending' = 'title';
 let nurseryData: Omit<GameData, 'campaign'>;
 let nurseryCard: CardId = 'fern';
 let nurseryBack: (() => void) | undefined;
@@ -103,6 +108,7 @@ function mountGuide() {
     closeDialog();
     pause();
   }
+  graphView?.suspend(true);
   if (guideOrigin) guideOrigin.hidden = true;
   guide = new FieldGuide(() => {
     history.pushState({}, '', location.pathname + location.search);
@@ -118,6 +124,7 @@ function dismissGuide() {
   guide.close();
   guide = undefined;
   if (guideOrigin) guideOrigin.hidden = false;
+  graphView?.suspend(false);
   document.title = 'Nhà Kính Sau Nửa Đêm';
   if (garden && !garden.result) {
     pauseMenu();
@@ -163,6 +170,8 @@ async function toggleFullscreen() {
 document.addEventListener('fullscreenchange', syncFullscreen);
 
 function leaveBoard() {
+  graphView?.dispose();
+  graphView = undefined;
   cancelAnimationFrame(animation);
   cancelAnimationFrame(endingFrame);
   garden = undefined;
@@ -310,11 +319,13 @@ function renderNursery(message = '', focus?: string) {
 function puzzleMap() {
   leaveBoard();
   view = 'puzzles';
+  if (save.puzzlesUnlocked) graphProgress.refresh();
   app.innerHTML = `<section class="map"><header class="map-header"><div><h1 tabindex="-1">Giải Đố</h1>
     <button id="puzzle-back" class="secondary">Bản đồ</button></div></header>
     <p>Bộ thẻ cố định ở Bậc 1. Hoàn thành mục tiêu trong số lượt trồng cho phép.</p>
     ${save.puzzlesUnlocked ? '' : '<p>Hoàn thành Sân Mưa để mở Giải Đố.</p>'}
-    <div class="stage-list">${puzzles.map((id) => {
+    ${graphCards(save.puzzlesUnlocked, graphProgress)}
+    <h2 class="chapter">Thử thách trồng cây</h2><div class="stage-list">${puzzles.map((id) => {
       const { level, arena } = campaign[id];
       return `<article class="stage"><img src="./art/${arena.cardAsset}" alt="" loading="lazy">
         <h2>${level.title}</h2><p>${level.puzzle!.objective}</p><p>Tối đa ${level.puzzle!.maxPlacements} lượt trồng.</p>
@@ -322,6 +333,9 @@ function puzzleMap() {
       </article>`;
     }).join('')}</div></section>`;
   byId('puzzle-back').onclick = map;
+  for (const button of app.querySelectorAll<HTMLButtonElement>('[data-graph]')) {
+    button.onclick = () => startGraph(button.dataset.graph as GraphId);
+  }
   for (const button of app.querySelectorAll<HTMLButtonElement>('[data-puzzle]')) {
     button.onclick = () => {
       if (!save.puzzlesUnlocked || busy) return;
@@ -330,6 +344,19 @@ function puzzleMap() {
     };
   }
   head();
+}
+
+function startGraph(id: GraphId) {
+  if (!save.puzzlesUnlocked || busy) return;
+  leaveBoard();
+  view = 'graph';
+  graphView = new GraphView(app, id, {
+    sound, reduced: () => save.settings.reduced, exit: puzzleMap, next: startGraph, progress: graphProgress,
+  });
+  sound.setZone('canal');
+  sound.setScene('watch');
+  byId('fullscreen').onclick = () => { void toggleFullscreen(); };
+  syncFullscreen();
 }
 
 function enterStage(id: LevelId) {
@@ -415,6 +442,7 @@ function getArena(stage: Content): ReturnType<typeof loadArena> {
 function openDialog(title: string, body: string, bind: () => void, lock = false) {
   if (!dialog.open) previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   if (garden && !garden.result) pause();
+  graphView?.suspend(true);
   dialog.innerHTML = `<h2 id="dialog-title" tabindex="-1">${title}</h2>${body}`;
   if (!dialog.open) dialog.showModal();
   dialog.dataset.lock = String(lock);
@@ -425,6 +453,7 @@ function openDialog(title: string, body: string, bind: () => void, lock = false)
 function closeDialog() {
   if (!dialog.open) return;
   dialog.close();
+  graphView?.suspend(false);
   previous?.focus();
   previous = null;
 }
@@ -441,7 +470,7 @@ function resume() {
   lastFrame = 0;
   accumulated = 0;
   if (view === 'play') byId('pause').textContent = 'Tạm dừng';
-  sound.setPaused(false);
+  if (!graphView) sound.setPaused(false);
 }
 
 function pauseMenu() {
@@ -978,6 +1007,11 @@ function frame(timestamp: number) {
 document.addEventListener('pointerdown', () => sound.unlock(), { once: true });
 document.addEventListener('keydown', () => sound.unlock(), { once: true });
 document.addEventListener('keydown', (event) => {
+  if (graphView && !dialog.open && !guide && !document.fullscreenElement && event.key === 'Escape') {
+    graphView.togglePause();
+    event.preventDefault();
+    return;
+  }
   if (dialog.open || !garden || garden.result || paused || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === 'Escape') {
     if (document.fullscreenElement) return;
@@ -994,12 +1028,12 @@ document.addEventListener('keydown', (event) => {
   if (card && garden.cards.has(card)) { select(card); event.preventDefault(); }
 });
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) return;
+  if (!document.hidden || graphView) return;
   if (garden && !garden.result && !guide) pauseMenu();
   else sound.setPaused(true);
 });
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && !paused) sound.setPaused(false);
+  if (!graphView && !document.hidden && !paused) sound.setPaused(false);
 });
 dialog.addEventListener('cancel', (event) => {
   event.preventDefault();
