@@ -33,7 +33,7 @@ const back = (page: Page) => page.locator('[data-action=return]');
 const remaining = (page: Page) => page.locator('#graph-remaining');
 
 async function expectFit(page: Page) {
-  expect(await page.evaluate(() => ({
+  await expect.poll(() => page.evaluate(() => ({
     horizontal: document.documentElement.scrollWidth - innerWidth,
     vertical: document.documentElement.scrollHeight - innerHeight,
   }))).toEqual({ horizontal: 0, vertical: 0 });

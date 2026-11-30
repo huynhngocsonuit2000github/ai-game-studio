@@ -396,15 +396,17 @@ dialog:has(.nursery) { width: min(47rem, calc(100% - 24px)); }
   .graph-hud img { height: 18px; width: 18px; }
   .graph-console { padding: 6px; gap: 3px; }
   #graph-controls, .graph-curve-rows { gap: 2px; }
+  .graph-slider input { width: min(125px, 16vw); }
+  .graph-feedback, .graph-hint { font-size: .78rem; }
+  .graph-console select, .graph-input, .graph-slider input { min-height: 40px; height: 40px; }
+}
+@media (max-width: 420px), (orientation: landscape) and (max-height: 500px) {
   .graph-shape, .graph-formula { display: flex; align-items: center; gap: 5px; }
   .graph-shape > span:first-child, .graph-formula > span:first-child { flex: 0 0 6.7em; }
-  .graph-slider input { width: min(125px, 16vw); }
   .graph-curve-rows { grid-template-columns: minmax(0, 1fr) auto; column-gap: 5px; }
   .graph-curve-rows .graph-slider { grid-column: 1 / -1; }
   .graph-curve-rows .graph-slider:first-child { grid-column: 1; }
-  .graph-curve-rows .graph-slider:first-child input { width: clamp(56px, 10vw, 103px); }
+  .graph-curve-rows .graph-slider:first-child input { width: clamp(60px, calc(100vw - 285px), 104px); }
   .graph-chips { grid-column: 2; grid-row: 1; }
   .graph-chips button { min-width: 44px; padding-inline: 5px; }
-  .graph-feedback, .graph-hint { font-size: .78rem; }
-  .graph-console select, .graph-input, .graph-slider input { min-height: 40px; height: 40px; }
 }
