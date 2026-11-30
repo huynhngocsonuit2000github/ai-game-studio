@@ -24,15 +24,15 @@ try {
 <html lang="vi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nhà Kính Sau Nửa Đêm · Chiến dịch</title>
+<title>Nhà Kính Sau Nửa Đêm · Phòng Thí Nghiệm Quỹ Đạo</title>
 <body style="color:#352a22;background:#fff1c9;font:1rem system-ui;padding:1.5rem">
 <h1>Nhà Kính Sau Nửa Đêm</h1>
-<p><a style="color:#963d2a" href="./games/midnight-greenhouse/index.html">Chơi chiến dịch</a></p>
+<p><a style="color:#963d2a" href="./games/midnight-greenhouse/index.html">Chơi Nhà Kính</a></p>
 <p>Ứng viên <code>${head}</code></p>
 </body>
 </html>
 `);
-  await writeFile(join(staging, 'PLAYTEST.txt'), `NHÀ KÍNH SAU NỬA ĐÊM · GH-MOONWATER-01 V2
+  await writeFile(join(staging, 'PLAYTEST.txt'), `NHÀ KÍNH SAU NỬA ĐÊM · GH-GRAPH-01
 PR head: ${head}
 Built from: ${revision}
 
@@ -40,7 +40,8 @@ Built from: ${revision}
 2. Open a terminal in the extracted folder and run:
    python3 -m http.server 8089 --bind 127.0.0.1
    On Windows with the Python launcher, use py -m http.server 8089 --bind 127.0.0.1
-3. Open http://127.0.0.1:8089 and select Chơi chiến dịch.
+3. Open http://127.0.0.1:8089 and select Chơi Nhà Kính.
+4. Finish Sân Mưa to open Giải Đố, then select a Phòng Thí Nghiệm Quỹ Đạo trial.
 `);
   await mkdir(dirname(output), { recursive: true });
   const archive = join(staging, 'midnight-greenhouse-campaign.zip');

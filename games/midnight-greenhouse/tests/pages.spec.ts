@@ -475,7 +475,7 @@ test('chapter prep retains six distinct slots and a loan stays rank one until un
 test('packages the exact tested Pages build as a playable review ZIP', async ({ request }, testInfo) => {
   const studio = fileURLToPath(new URL('../../..', import.meta.url));
   const assembled = resolve(studio, 'deployment/dist/games/midnight-greenhouse');
-  const bundle = testInfo.outputPath('midnight-greenhouse-moonwater.zip');
+  const bundle = testInfo.outputPath('midnight-greenhouse-graph-shots.zip');
   const event = process.env.GITHUB_EVENT_PATH;
   execFileSync(process.execPath, [
     fileURLToPath(new URL('playtest-artifact.mjs', import.meta.url)), assembled, bundle,
