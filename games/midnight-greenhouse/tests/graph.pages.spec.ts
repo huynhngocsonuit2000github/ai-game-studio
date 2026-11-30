@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { URL } from 'node:url';
+
+const advancedRoutes: { title: string; shots: string[]; hits: number[] }[] =
+  JSON.parse(readFileSync(new URL('./graph-advanced-routes.json', import.meta.url), 'utf8'));
 
 const game = '/ai-game-studio/games/midnight-greenhouse/index.html';
 const graphKey = 'midnight-greenhouse.graph-puzzles.v1';
@@ -33,10 +38,13 @@ const back = (page: Page) => page.locator('[data-action=return]');
 const remaining = (page: Page) => page.locator('#graph-remaining');
 
 async function expectFit(page: Page) {
-  await expect.poll(() => page.evaluate(() => ({
-    horizontal: document.documentElement.scrollWidth - innerWidth,
-    vertical: document.documentElement.scrollHeight - innerHeight,
-  }))).toEqual({ horizontal: 0, vertical: 0 });
+  await expect.poll(() => page.evaluate(() => {
+    const app = document.querySelector('#app')!;
+    return {
+      horizontal: Math.max(document.documentElement.scrollWidth - innerWidth, app.scrollWidth - app.clientWidth),
+      vertical: Math.max(document.documentElement.scrollHeight - innerHeight, app.scrollHeight - app.clientHeight),
+    };
+  })).toEqual({ horizontal: 0, vertical: 0 });
 }
 
 test('the first-campaign-win gate keeps legacy puzzles and exposes every graph trial together', async ({ page }) => {
@@ -48,7 +56,7 @@ test('the first-campaign-win gate keeps legacy puzzles and exposes every graph t
 
   await prepare(page);
   await menu(page);
-  await expect(page.locator('[data-graph]')).toHaveCount(4);
+  await expect(page.locator('[data-graph]')).toHaveCount(16);
   await expect(page.locator('[data-puzzle]')).toHaveCount(4);
   await trial(page, 'mirror').click();
   await expect(remaining(page)).toHaveText('Pha 1 · 2 mục tiêu');
@@ -64,6 +72,14 @@ test('desktop solves all graph trials with real controls and earns only trajecto
   await menu(page);
   await trial(page, 'straight').click();
   await expectFit(page);
+  await page.setViewportSize({ width: 1920, height: 945 });
+  await expectFit(page);
+  const board = (await page.locator('.graph-plot').boundingBox())!;
+  const notebook = (await page.locator('.graph-console').boundingBox())!;
+  expect(board.width).toBeGreaterThan(1450);
+  expect(board.height).toBeGreaterThan(740);
+  expect(notebook.x + notebook.width).toBeLessThan(board.x);
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page.keyboard.press('Enter');
   await expect(ammo(page)).toHaveText('1/1 lượt bắn');
   await input(page).fill('x / (1 + x)');
@@ -73,7 +89,7 @@ test('desktop solves all graph trials with real controls and earns only trajecto
   await expect(ammo(page)).toHaveText('1/1 lượt bắn');
   await page.getByRole('button', { name: 'Gợi ý' }).click();
   await expect(page.locator('#graph-hint')).toBeVisible();
-  await page.getByRole('button', { name: 'Trợ giúp' }).click();
+  await page.getByRole('button', { name: 'Tọa độ' }).click();
   await expect(page.locator('#graph-coordinates')).toContainText('1 (2; 0,5)');
   await input(page).fill('0,25*x');
   await expect(feedback(page)).toContainText('3/3');
@@ -133,7 +149,7 @@ test('desktop solves all graph trials with real controls and earns only trajecto
   await page.screenshot({ path: testInfo.outputPath('koi-phase-two.png') });
   await fire(page).click();
   await expect(result(page)).toContainText('Đã qua thử thách');
-  await expect(next(page)).toBeHidden();
+  await expect(next(page)).toBeVisible();
   await back(page).click();
   for (const id of ['straight', 'arch', 'split', 'mirror']) await expect(trial(page, id)).toContainText('Chơi lại');
 
@@ -155,6 +171,41 @@ test('desktop solves all graph trials with real controls and earns only trajecto
   expect(errors).toEqual([]);
 });
 
+test('advanced graph groups expose every route and clear through the three-phase final trial', async ({ page }, testInfo) => {
+  test.setTimeout(85_000);
+  const errors = clientErrors(page);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await prepare(page);
+  await menu(page);
+  await expect(page.locator('[data-graph-group]')).toHaveCount(4);
+  await page.locator('[data-graph-group=polynomial] summary').click();
+  await trial(page, 'parabola-eaves').click();
+  await input(page).fill('tan(x)');
+  await expect(feedback(page)).toContainText('gián đoạn');
+  await expect(fire(page)).toBeDisabled();
+  await expect(ammo(page)).toHaveText('1/1 lượt bắn');
+  for (const [index, { title, shots, hits }] of advancedRoutes.entries()) {
+    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+    for (const [shot, formula] of shots.entries()) {
+      await expect(input(page)).toHaveJSProperty('readOnly', false);
+      await input(page).fill(formula);
+      await expect(feedback(page)).toContainText(`trúng ${hits[shot]}/`);
+      if (title === 'Cá Kính Ba Pha Trăng') {
+        await expect(remaining(page)).toContainText(`Pha ${shot + 1} ·`);
+        if (shot === 2) await page.screenshot({ path: testInfo.outputPath('koi-third-phase.png') });
+      }
+      await fire(page).click();
+    }
+    await expect(result(page)).toContainText('Đã qua thử thách');
+    if (index + 1 < advancedRoutes.length) await next(page).click();
+  }
+  await expect(next(page)).toBeHidden();
+  await back(page).click();
+  await expect(page.locator('[data-graph-group=expert] summary')).toContainText('4/4 đã qua');
+  await expect(trial(page, 'koi-moon')).toContainText('Chơi lại');
+  expect(errors).toEqual([]);
+});
+
 test('touch controls fit in both orientations and handle typing, fullscreen, suspension and reduced motion', async ({ browser }, testInfo) => {
   const context = await browser.newContext({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2,
     reducedMotion: 'reduce' });
@@ -165,6 +216,9 @@ test('touch controls fit in both orientations and handle typing, fullscreen, sus
     await page.locator('#title-puzzles').tap();
     await trial(page, 'arch').tap();
     const shape = page.getByRole('combobox', { name: 'Dạng quỹ đạo' });
+    await shape.selectOption('tan');
+    await expect(input(page)).toHaveValue('tan(x/8)');
+    await expect(ammo(page)).toHaveText('1/1 lượt bắn');
     await shape.selectOption('curve');
     await expectFit(page);
     await page.getByRole('button', { name: '−1/16', exact: true }).tap();

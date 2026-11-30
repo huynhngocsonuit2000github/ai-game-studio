@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "gameId": "midnight-greenhouse",
-  "baselineCommit": "1bfd58a2773a8410d64ec2867c2e196cf5a17f90",
+  "baselineCommit": "abd774a7da958504197ccd5b895cb8d0eb7a0f2d",
   "records": [
     {
       "id": "raincourt",
@@ -280,7 +280,7 @@
       "kind": "feature",
       "intendedBehavior": "Guide one straight trajectory through three targets.",
       "implementation": "implemented",
-      "publicAvailability": "private",
+      "publicAvailability": "public",
       "acceptance": "pending",
       "evidence": [
         "design/graph-shots/FEATURE.md",
@@ -301,7 +301,7 @@
       "kind": "feature",
       "intendedBehavior": "Curve one shot over the solid ceramic pot and through three targets.",
       "implementation": "implemented",
-      "publicAvailability": "private",
+      "publicAvailability": "public",
       "acceptance": "pending",
       "evidence": [
         "design/graph-shots/FEATURE.md",
@@ -322,7 +322,7 @@
       "kind": "feature",
       "intendedBehavior": "Use two lines with opposite slopes and keep cleared targets down.",
       "implementation": "implemented",
-      "publicAvailability": "private",
+      "publicAvailability": "public",
       "acceptance": "pending",
       "evidence": [
         "design/graph-shots/FEATURE.md",
@@ -343,7 +343,7 @@
       "kind": "feature",
       "intendedBehavior": "Break two upper weak points, then hit three lower points with a new shot.",
       "implementation": "implemented",
-      "publicAvailability": "private",
+      "publicAvailability": "public",
       "acceptance": "pending",
       "evidence": [
         "design/graph-shots/FEATURE.md",
@@ -358,13 +358,277 @@
           "tests/graph.pages.spec.ts"
         ]
       }
+    },
+    {
+      "id": "graph-parabola-eaves",
+      "kind": "feature",
+      "intendedBehavior": "Clear Mái Vòm Bảy Điểm with 1 assigned shot across 7 target positions.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts",
+        "tests/graph-advanced-routes.json"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-02",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-parabola-canal",
+      "kind": "feature",
+      "intendedBehavior": "Clear Đáy Mương Uốn Lượn with 1 assigned shot across 7 target positions.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts",
+        "tests/graph-advanced-routes.json"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-02",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-cubic-gate",
+      "kind": "feature",
+      "intendedBehavior": "Clear Cổng Ba Nghiệm with 1 assigned shot across 8 target positions.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts",
+        "tests/graph-advanced-routes.json"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-02",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-cubic-return",
+      "kind": "feature",
+      "intendedBehavior": "Clear Nhánh Cong Trở Lại with 1 assigned shot across 8 target positions.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts",
+        "tests/graph-advanced-routes.json"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-02",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-sine-wave",
+      "kind": "feature",
+      "intendedBehavior": "Clear Sóng Sin Dưới Cầu with 1 assigned shot across 8 target positions.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts",
+        "tests/graph-advanced-routes.json"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-02",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-cosine-basin",
+      "kind": "feature",
+      "intendedBehavior": "Clear Lòng Chảo Cos with 1 assigned shot across 8 target positions.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts",
+        "tests/graph-advanced-routes.json"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-02",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-tangent-rise",
+      "kind": "feature",
+      "intendedBehavior": "Clear Dốc Tan Cuối Mương with 1 assigned shot across 8 target positions.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts",
+        "tests/graph-advanced-routes.json"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-02",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-crossed-waves",
+      "kind": "feature",
+      "intendedBehavior": "Clear Hai Nhịp Giao Sóng with 1 assigned shot across 8 target positions.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts",
+        "tests/graph-advanced-routes.json"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-02",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-climbing-wave",
+      "kind": "feature",
+      "intendedBehavior": "Clear Sóng Leo Bậc Mương with 1 assigned shot across 8 target positions.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts",
+        "tests/graph-advanced-routes.json"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-02",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-moon-shadow",
+      "kind": "feature",
+      "intendedBehavior": "Clear Bóng Trăng Qua Chậu with 1 assigned shot across 8 target positions.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts",
+        "tests/graph-advanced-routes.json"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-02",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-tangent-twins",
+      "kind": "feature",
+      "intendedBehavior": "Clear Hai Bờ Tan Đối Xứng with 2 assigned shots across 12 target positions.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts",
+        "tests/graph-advanced-routes.json"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-02",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "graph-koi-moon",
+      "kind": "feature",
+      "intendedBehavior": "Clear Cá Kính Ba Pha Trăng with 3 assigned shots across 19 target positions.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/graph-shots/FEATURE.md",
+        "src/graph-puzzles.ts",
+        "tests/graph-advanced-routes.json"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-graph-02",
+          "tests/graph.pages.spec.ts"
+        ]
+      }
     }
   ],
   "knownGaps": [
     "Physical phone, Firefox, Safari, assistive technology, human audio mix and Producer playtest pending",
     "reports/RETRO_QA.md",
-    "GH-GRAPH-01 candidate awaits Producer playtest and manual merge. Verify the merged marker and live gameplay after merge.",
-    "The total-runtime target is 15 MiB. The Moonwater baseline already exceeded it."
+    "The total-runtime target is 15 MiB. The Moonwater baseline already exceeded it.",
+    "GH-GRAPH-02 awaits Producer playtest and manual merge. Verify the merged marker and live advanced gameplay after merge."
   ],
   "save": {
     "schema": "midnight-greenhouse.retro.progress",
@@ -390,26 +654,26 @@
     ]
   },
   "deployment": {
-    "deployedCommit": "1bfd58a2773a8410d64ec2867c2e196cf5a17f90",
+    "deployedCommit": "abd774a7da958504197ccd5b895cb8d0eb7a0f2d",
     "url": "https://huynhngocsonuit2000github.github.io/ai-game-studio/games/midnight-greenhouse/index.html",
-    "observedAt": "2026-11-29T05:35:37.107Z",
+    "observedAt": "2026-11-30T07:19:45.010Z",
     "checks": {
       "revision": {
         "result": "PASS",
         "evidence": [
-          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46229136578/job/141242836121"
+          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46371687219/job/141693439457"
         ]
       },
       "http": {
         "result": "PASS",
         "evidence": [
-          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46229136578/job/141242836121"
+          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46371687219/job/141693439457"
         ]
       },
       "gameplay": {
         "result": "BLOCKED",
         "evidence": [
-          "reports/QA_REPORT.md#gh-graph-01"
+          "reports/QA_REPORT.md#gh-graph-02"
         ]
       }
     }

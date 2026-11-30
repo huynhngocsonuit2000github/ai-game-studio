@@ -9,7 +9,8 @@ import { FieldGuide } from './guide.js';
 import { drawPose, loadMotion } from './motion.js';
 import { GraphView, graphCards } from './graph-view.js';
 import { GraphProgress } from './graph-progress.js';
-import type { GraphId } from './graph-puzzles.js';
+import { graphTrials } from './graph-puzzles.js';
+import type { GraphGroup, GraphId } from './graph-puzzles.js';
 
 const app = document.querySelector<HTMLElement>('#app')!;
 const dialog = document.querySelector<HTMLDialogElement>('#dialog')!;
@@ -23,6 +24,7 @@ const save = new Save();
 const sound = new Sound(save.settings);
 const graphProgress = new GraphProgress();
 let graphView: GraphView | undefined;
+let graphGroup: GraphGroup = 'basics';
 const stages = {
   raincourt: {
     beat: 'Giữ đèn lên', description: 'Trồng Dương Xỉ, nhặt Ánh Hạt rồi mở Lan Sét ở đợt 3.',
@@ -322,10 +324,11 @@ function puzzleMap() {
   if (save.puzzlesUnlocked) graphProgress.refresh();
   app.innerHTML = `<section class="map"><header class="map-header"><div><h1 tabindex="-1">Giải Đố</h1>
     <button id="puzzle-back" class="secondary">Bản đồ</button></div></header>
-    <p>Bộ thẻ cố định ở Bậc 1. Hoàn thành mục tiêu trong số lượt trồng cho phép.</p>
     ${save.puzzlesUnlocked ? '' : '<p>Hoàn thành Sân Mưa để mở Giải Đố.</p>'}
-    ${graphCards(save.puzzlesUnlocked, graphProgress)}
-    <h2 class="chapter">Thử thách trồng cây</h2><div class="stage-list">${puzzles.map((id) => {
+    ${graphCards(save.puzzlesUnlocked, graphProgress, graphGroup)}
+    <h2 class="chapter">Thử thách trồng cây</h2>
+    <p class="puzzle-intro">Bộ thẻ cố định ở Bậc 1. Hoàn thành mục tiêu trong số lượt trồng cho phép.</p>
+    <div class="stage-list">${puzzles.map((id) => {
       const { level, arena } = campaign[id];
       return `<article class="stage"><img src="./art/${arena.cardAsset}" alt="" loading="lazy">
         <h2>${level.title}</h2><p>${level.puzzle!.objective}</p><p>Tối đa ${level.puzzle!.maxPlacements} lượt trồng.</p>
@@ -350,6 +353,8 @@ function startGraph(id: GraphId) {
   if (!save.puzzlesUnlocked || busy) return;
   leaveBoard();
   view = 'graph';
+  graphGroup = graphTrials.find((trial) => trial.id === id)!.group;
+  window.scrollTo(0, 0);
   graphView = new GraphView(app, id, {
     sound, reduced: () => save.settings.reduced, exit: puzzleMap, next: startGraph, progress: graphProgress,
   });

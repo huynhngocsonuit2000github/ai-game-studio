@@ -14,3 +14,13 @@ All changes are under `games/midnight-greenhouse/`. The four trials reuse the Fe
 | GRAPH.6 | Review uses the regular Pages assembly and actual gameplay footage. | Local checks, the browser-evidence package and producer review are tracked in the QA report. |
 
 [Exact checks and motion recording](../../reports/QA_REPORT.md#gh-graph-01) · [Original preview and release decisions](../../production/DECISIONS.md)
+
+## GH-GRAPH-02 · Giao diện và thử thách nâng cao
+
+The Producer reported a small central board and an interface that felt separate from the campaign, then requested more coordinates, harder trials, and quadratic, cubic and trigonometric formulas. The inspected baseline is `abd774a7da958504197ccd5b895cb8d0eb7a0f2d`, the deployed merge of PR #43. The new view reuses the campaign notebook, HUD badges, buttons and Moonwater board artwork. Its playfield follows the viewport on landscape and places the notebook below the board on portrait.
+
+Giải Đố groups the 16 trajectory trials into four sets. The four original IDs stay in Nhập môn. The other three sets add 12 trials and 109 authored target positions. The single-shot puzzles use seven or eight targets, with pots in selected routes. Hai Bờ Tan Đối Xứng takes two shots for 12 positions. Cá Kính Ba Pha Trăng takes three shots for 19 weak points and rolls out a separate target set after each completed phase.
+
+The same formula field accepts `pi`, `π`, `sin()`, `cos()`, and `tan()` in radians alongside the existing polynomial syntax. The presets populate editable formulas. The evaluator verifies the whole board domain, keeps division by constant expressions, rejects discontinuous tangent trajectories, and increases sample density for fast changes in angle. Selecting **Tọa độ** reveals the live target positions. Completion continues to use the existing save schema and the four original IDs.
+
+[QA and rendered screens](../../reports/QA_REPORT.md#gh-graph-02) · [Reference solutions](../../tests/graph-advanced-routes.json)

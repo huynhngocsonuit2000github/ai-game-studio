@@ -1,24 +1,40 @@
 import type { Sound } from './audio.js';
 import { GraphBoard } from './graph-board.js';
 import type { GraphFrame } from './graph-board.js';
-import { GraphRound, graphTrials, planShot } from './graph-puzzles.js';
-import type { GraphEvent, GraphId } from './graph-puzzles.js';
+import { GraphRound, graphGroups, graphTrials, planShot } from './graph-puzzles.js';
+import type { GraphEvent, GraphGroup, GraphId } from './graph-puzzles.js';
 import type { GraphProgress } from './graph-progress.js';
 
 export const graphHeading = 'Phòng Thí Nghiệm Quỹ Đạo';
 const vi = new Intl.NumberFormat('vi', { maximumFractionDigits: 4 });
 const number = (value: number) => vi.format(value).replace('-', '−');
 
-export function graphCards(unlocked: boolean, progress: GraphProgress) {
+const formulaSamples = {
+  cubic: { label: 'Bậc ba', value: 'x^3/256-x/8' },
+  sin: { label: 'Sin', value: 'sin(pi*x/4)' },
+  cos: { label: 'Cos', value: 'cos(pi*x/4)-1' },
+  tan: { label: 'Tan', value: 'tan(x/8)' },
+  mixed: { label: 'Hàm kết hợp', value: 'sin(pi*x/4)+x/16' },
+};
+
+export function graphCards(unlocked: boolean, progress: GraphProgress, openGroup: GraphGroup) {
   return `<section class="graph-menu" aria-labelledby="graph-heading">
-    <header><h2 id="graph-heading">${graphHeading}</h2><p>Ngắm theo công thức và dẫn tia nước qua các mục tiêu.</p></header>
-    <div class="graph-trials">${graphTrials.map((trial) => {
-      const cleared = progress.cleared(trial.id);
-      return `<article class="graph-card" data-trial="${trial.id}">
-        <p class="graph-card-meta">${trial.ammo} lượt bắn${cleared ? ' · Đã qua' : ''}</p>
-        <h3>${trial.title}</h3><p>${trial.description}</p>
-        ${unlocked ? `<button class="secondary" data-graph="${trial.id}">${cleared ? 'Chơi lại' : 'Chơi'}<span class="visually-hidden"> ${trial.title}</span></button>` : ''}
-      </article>`;
+    <header><h2 id="graph-heading" class="chapter">${graphHeading}</h2>
+      <p>Chọn thử thách và dẫn tia nước qua các tọa độ. Hàm lượng giác dùng radian.</p></header>
+    <div class="graph-groups">${graphGroups.map(({ id, title }) => {
+      const trials = graphTrials.filter((trial) => trial.group === id);
+      const completed = trials.filter((trial) => progress.cleared(trial.id)).length;
+      return `<details class="graph-level-group" data-graph-group="${id}" ${id === openGroup ? 'open' : ''}>
+        <summary><strong>${title}</strong><span>${unlocked ? `${completed}/${trials.length} đã qua` : `${trials.length} bài`}</span></summary>
+        <div class="graph-trials">${trials.map((trial) => {
+          const cleared = progress.cleared(trial.id);
+          const count = trial.phases.reduce((sum, phase) => sum + phase.length, 0);
+          return `<article class="stage graph-card" data-trial="${trial.id}">
+            <p class="kicker">${count} điểm · ${trial.ammo} lượt bắn${cleared ? ' · Đã qua' : ''}</p>
+            <h3>${trial.title}</h3><p>${trial.description}</p>
+            ${unlocked ? `<button class="primary" data-graph="${trial.id}">${cleared ? 'Chơi lại' : 'Chơi'}<span class="visually-hidden"> ${trial.title}</span></button>` : ''}
+          </article>`;
+        }).join('')}</div></details>`;
     }).join('')}</div><p class="graph-storage" role="status">${progress.message}</p></section>`;
 }
 
@@ -52,23 +68,28 @@ export class GraphView {
 
   constructor(mount: HTMLElement, id: GraphId, private options: Options) {
     this.trial = graphTrials.find((trial) => trial.id === id)!;
-    this.node.className = 'graph-game';
-    this.node.innerHTML = `<header class="graph-game-head">
-      <div><p class="graph-breadcrumb">${graphHeading}</p><h1 tabindex="-1">${this.trial.title}</h1></div>
+    this.node.className = 'game graph-game';
+    this.node.setAttribute('aria-labelledby', 'graph-title');
+    this.node.innerHTML = `<header class="game-header graph-game-head">
+      <div><p class="kicker">${graphHeading}</p><h1 id="graph-title" tabindex="-1">${this.trial.title}</h1></div>
       <div class="graph-nav">
         <button class="secondary" data-action="exit">Giải Đố</button>
         <button class="secondary" data-action="restart">Chơi lại</button>
         <button class="secondary" data-action="pause" aria-pressed="false">Tạm dừng</button>
         <button class="secondary" id="fullscreen" aria-pressed="false">Toàn màn hình</button>
-        <p id="fullscreen-status" role="status"></p>
-      </div></header>
-    <div class="graph-layout">
-      <div class="graph-field">
+      </div>
+      <p id="fullscreen-status" role="status"></p>
+    </header>
+    <div class="playfield graph-layout">
+      <div class="board-column graph-field">
         <div class="graph-hud">
-          <span><img src="./art/retro/icons/seed.webp" alt="">Mầm Quỹ Đạo</span>
-          <div><span id="graph-ammo" aria-label="Lượt bắn"></span><span id="graph-remaining"></span></div>
+          <span class="graph-launcher"><img src="./art/retro/plants/fern.webp" alt="" width="38" height="38">Mầm Quỹ Đạo</span>
+          <div class="badges">
+            <div class="badge"><img class="icon" src="./art/retro/icons/seed.webp" alt=""><strong id="graph-ammo"></strong></div>
+            <div class="badge"><img class="icon" src="./art/retro/icons/flag.webp" alt=""><strong id="graph-remaining"></strong></div>
+          </div>
         </div>
-        <div class="graph-plot">
+        <div class="board graph-plot">
           <canvas role="img" aria-label="Sân quỹ đạo. Trục x từ 0 đến 8, trục y từ −2 đến 2. Mầm ở gốc tọa độ."></canvas>
           <div class="graph-result" hidden>
             <h2 tabindex="-1"></h2><p></p><p class="graph-storage"></p>
@@ -79,12 +100,18 @@ export class GraphView {
             </div>
           </div>
         </div>
-        <p id="graph-coordinates" hidden></p>
+        <p class="readout" id="graph-coordinates" tabindex="0" hidden></p>
       </div>
-      <div class="graph-console">
+      <aside class="deck graph-console" aria-label="Điều khiển quỹ đạo">
         <fieldset id="graph-controls" aria-label="Ngắm quỹ đạo">
           <label class="graph-shape" for="graph-shape"><span>Dạng quỹ đạo</span>
-            <select id="graph-shape"><option value="line">Đường thẳng</option><option value="curve">Đường cong</option><option value="custom">Tự nhập</option></select>
+            <select id="graph-shape">
+              <option value="line">Đường thẳng</option><option value="curve">Đường cong bậc hai</option>
+              <optgroup label="Hàm mẫu (radian)">
+                ${Object.entries(formulaSamples).map(([key, { label }]) => `<option value="${key}">${label}</option>`).join('')}
+              </optgroup>
+              <option value="custom">Tự nhập</option>
+            </select>
           </label>
           <label class="graph-slider" id="graph-slope-row" for="graph-slope"><span>Hệ số a</span>
             <output for="graph-slope"></output><input id="graph-slope" type="range" min="-1" max="1" step="0.05" value="0">
@@ -108,11 +135,11 @@ export class GraphView {
         <div class="graph-tools">
           <button class="primary" id="graph-fire">Bắn</button>
           <button class="secondary" data-action="hint" aria-expanded="false" aria-controls="graph-hint">Gợi ý</button>
-          <button class="secondary" data-action="assist" aria-pressed="false" aria-controls="graph-coordinates">Trợ giúp</button>
+          <button class="secondary" data-action="assist" aria-pressed="false" aria-controls="graph-coordinates">Tọa độ</button>
         </div>
         <p class="graph-hint" id="graph-hint" hidden>${this.trial.hint}</p>
         <p class="graph-storage" id="graph-status" role="status">${options.progress.message}</p>
-      </div>
+      </aside>
     </div>`;
     mount.replaceChildren(this.node);
     this.controls = this.get('#graph-controls');
@@ -192,9 +219,9 @@ export class GraphView {
   }
 
   private syncShape() {
-    const custom = this.shape.value === 'custom';
-    // Keep the touch controls available while typing so the board and input stay in place.
-    if (custom) return;
+    this.controls.dataset.shape = this.shape.value;
+    // Keep the preset controls in place while typing without displaying their old readouts.
+    if (this.shape.value === 'custom') return;
     this.get('#graph-slope-row').hidden = this.shape.value !== 'line';
     this.get('.graph-curve-rows').hidden = this.shape.value !== 'curve';
   }
@@ -211,6 +238,8 @@ export class GraphView {
     if (this.shape.value === 'line') this.formula.value = `${number(this.slope.valueAsNumber)}*x`;
     if (this.shape.value === 'curve') this.formula.value = a === 0 ? '0*x'
       : `${a < 0 ? '−' : ''}${Math.abs(a) === 1 ? '' : Math.abs(a) + '*'}x*(${this.span.value}-x)/16`;
+    const sample = formulaSamples[this.shape.value as keyof typeof formulaSamples];
+    if (sample) this.formula.value = sample.value;
     this.preview();
   };
 

@@ -281,3 +281,16 @@ Local commands include `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm type
 The initial hosted Chromium 159 run found 28 px of overflow at 390×844. The compact control layout now places field labels inline and the fraction chips alongside the coefficient. The viewport assertion waits for the layout to settle after rotation. After the change, local Chromium 156 fit both requested viewports and fit 390×844 at root font sizes from 16 to 19 px. [Initial hosted browser run](https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46368875101/job/141680830112)
 
 The assembled runtime is 17,772,026 bytes (16.95 MiB). This feature reuses the original runtime media. The Moonwater baseline already exceeded the older 15 MiB total-runtime target. Physical devices, Safari, Firefox, assistive technology and Producer acceptance remain pending.
+
+## GH-GRAPH-02
+
+The baseline is `abd774a7da958504197ccd5b895cb8d0eb7a0f2d`. The deployment job verified that exact SHA and HTTP 200 for the game. The separately downloaded `github-pages` artifact matched SHA-256 `7ae2d2e0eec120b6a3e88bf1aa6cbfaad026058816019a604bb8887c0deb70e4` and cleared Vòng Qua Chậu Gốm through the real map. A direct Cloud request to the live host remained blocked. [Deployed baseline](https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46371687219/job/141693439457)
+
+| Area | Acceptance evidence |
+| --- | --- |
+| Campaign styling and monitor layout | The true playfield increased from 843×461 to 1528×769 at 1920×945. It uses the original Mương Trăng art, the existing paper notebook, terracotta buttons and familiar HUD badges. Verified fit at 1280×720 and 1920×945, with an extra 2560×1260 zoom-equivalent observation. [Desktop](screenshots/graph-interface-desktop.webp) |
+| Phone layouts | The game fits the viewport at 390×844 and 844×390 in Chromium touch emulation. The notebook goes below the field in portrait, and curve keys, formula entry and fullscreen remain reachable. [Portrait](screenshots/graph-interface-portrait.webp) · [Landscape](screenshots/graph-interface-landscape.webp) |
+| Challenge and entry | One Sân Mưa win exposes four groups and 16 trajectory trials alongside the four standard puzzles. The new groups add 109 authored locations, pot hazards, two symmetric tangent shots and a three-phase boss. Real browser routes exercise the 16 reference solves through the formula field, plus invalid tangent, target counts and next/return. [Grouped menu](screenshots/graph-interface-menu.webp) · [Advanced routes](../tests/graph-advanced-routes.json) |
+| Formula and save | Unit checks enforce radians, pi, origin, allowed operators, bounded samples and tangent continuity. Original completed IDs and the separate version-one progress key remain compatible. |
+
+Commands include `pnpm lint`, `pnpm typecheck`, `pnpm --filter @studio/midnight-greenhouse typecheck` and `test`, `pnpm test`, `pnpm build`, `pnpm assemble:pages`, `pnpm verify:pages` and `node scripts/game-state.mjs`. Browser checks run on the project subpath with `pnpm exec playwright test` and the greenhouse Playwright config. Hosted CI and producer playtest are tracked in the follow-up PR.
