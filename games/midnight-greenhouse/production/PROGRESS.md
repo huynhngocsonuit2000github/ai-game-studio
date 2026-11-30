@@ -97,3 +97,11 @@ The prompt authorizes four selectable trajectory encounters inside Giải Đố.
 The implementation and regression tests are at `4e82e5972d6e162dc431988726a1ee6bb95cceec`. A fresh browser profile earned three stars in Sân Mưa, opened Giải Đố and saw all eight encounters. The feature has a separate version-one save and issue messaging for unavailable storage. [Feature brief](../design/graph-shots/FEATURE.md) · [QA](../reports/QA_REPORT.md#gh-graph-01)
 
 Producer playtest and manual merge are pending. After merge, verify the live marker against the merged revision and independently enter Giải Đố and play a trajectory trial on Pages.
+
+## GH-GRAPH-02 · Giao diện và thử thách nâng cao
+
+Trusted main refreshed to `abd774a7da958504197ccd5b895cb8d0eb7a0f2d` after PR #43. The deployment run verified the marker and game route. The exact downloaded artifact opened the four original labs through Bản đồ → Giải Đố and cleared Vòng Qua Chậu Gốm in local Chromium. Direct Cloud requests to the live host returned HTTP 403. [Baseline Pages job](https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46371687219/job/141693439457)
+
+The Producer requested a more consistent interface and additional challenge. The trajectory lab now uses the campaign notebook and expands the illustrated board to fill the available landscape viewport. Four grouped sets cover the original four labs and twelve new quadratic, cubic, trigonometric and mixed trials. The candidate contains 109 new target positions, including a three-phase boss, with the existing progress key and unchanged campaign unlock. [Feature brief](../design/graph-shots/FEATURE.md#gh-graph-02--giao-diện-và-thử-thách-nâng-cao) · [QA](../reports/QA_REPORT.md#gh-graph-02)
+
+Producer playtest and manual merge are pending. After merge, verify the live marker and play an advanced trial on the deployed build.

@@ -1,0 +1,14 @@
+[
+  { "id": "graph-parabola-eaves", "title": "Mái Vòm Bảy Điểm", "shots": ["x*(8-x)/10"], "hits": [7] },
+  { "id": "graph-parabola-canal", "title": "Đáy Mương Uốn Lượn", "shots": ["x*(x-6)/7"], "hits": [7] },
+  { "id": "graph-cubic-gate", "title": "Cổng Ba Nghiệm", "shots": ["x*(x-3)*(x-7)/24"], "hits": [8] },
+  { "id": "graph-cubic-return", "title": "Nhánh Cong Trở Lại", "shots": ["−x*(x-3,5)*(x-8)/23"], "hits": [8] },
+  { "id": "graph-sine-wave", "title": "Sóng Sin Dưới Cầu", "shots": ["1,4*sin(pi*x/3)"], "hits": [8] },
+  { "id": "graph-cosine-basin", "title": "Lòng Chảo Cos", "shots": ["1,7*(cos(pi*x/4)-1)/2"], "hits": [8] },
+  { "id": "graph-tangent-rise", "title": "Dốc Tan Cuối Mương", "shots": ["1,2*tan(x/8)"], "hits": [8] },
+  { "id": "graph-crossed-waves", "title": "Hai Nhịp Giao Sóng", "shots": ["sin(pi*x/2)*cos(pi*x/8)"], "hits": [8] },
+  { "id": "graph-climbing-wave", "title": "Sóng Leo Bậc Mương", "shots": ["1,1*sin(pi*x/2)+x/12"], "hits": [8] },
+  { "id": "graph-moon-shadow", "title": "Bóng Trăng Qua Chậu", "shots": ["x*(8-x)/16*cos(pi*x/4)"], "hits": [8] },
+  { "id": "graph-tangent-twins", "title": "Hai Bờ Tan Đối Xứng", "shots": ["0,58*(tan((x-4)/4)+tan(1))", "−0,58*(tan((x-4)/4)+tan(1))"], "hits": [6, 6] },
+  { "id": "graph-koi-moon", "title": "Cá Kính Ba Pha Trăng", "shots": ["x*(x-4)*(x-8)/22", "1,45*(1-cos(pi*x/3))/2", "1,25*sin(pi*x/2)-x/19"], "hits": [6, 6, 7] }
+]

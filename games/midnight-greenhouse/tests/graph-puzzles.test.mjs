@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { parseTrajectory } from '../dist/graph-expression.js';
 import { GraphRound, graphTrials, hitRadius, phaseSeconds, planShot, shotSpeed } from '../dist/graph-puzzles.js';
 import { GraphProgress } from '../dist/graph-progress.js';
+import advancedRoutes from './graph-advanced-routes.json' with { type: 'json' };
 
 const [straight, arch, split, mirror] = graphTrials;
 const near = (actual, expected, epsilon = 1e-8) => assert.ok(Math.abs(actual - expected) < epsilon, `${actual} != ${expected}`);
@@ -42,6 +43,48 @@ test('full domain is bounded, including extrema between sample points and beyond
   near(planShot('1250*x', []).stop.x, .0016);
   assert.equal(planShot('625*x*(8-x)', []).stop.kind, 'edge');
   near(planShot('25000*x/100', []).stop.x, .008);
+});
+
+test('trigonometry uses radian angles, accepts pi, and verifies tangent continuity and sampling', () => {
+  near(parseTrajectory('sin(π*x/4)').value(2), 1);
+  near(parseTrajectory('cos(pi*x/4)-1').value(4), -2);
+  near(parseTrajectory('1,2*tan(x/8)').value(8), 1.2 * Math.tan(1));
+  near(parseTrajectory('sin(x)^2').value(Math.PI / 2), 1);
+  near(parseTrajectory('x/(2+cos(pi))').value(2), 2);
+  near(parseTrajectory('sin(cos(x)-1)').value(Math.PI), Math.sin(-2));
+  for (const problem of ['tan(x)', '0*tan(pi*x/8)', 'tan(x+pi/2)', 'tan(pi*x/16)', 'tan(x)/10000']) {
+    assert.throws(() => planShot(problem, []), /gián đoạn/, problem);
+  }
+  for (const problem of ['cos(x)', 'sin x', 'sinh(x)', 'cos()', 'sin(x, 1)', 'x/cos(x)', 'sin.constructor(x)']) {
+    assert.throws(() => planShot(problem, []), Error, problem);
+  }
+  assert.throws(() => planShot('sin(1000*x)', []), /dao động quá nhanh/);
+  assert.ok(planShot('sin(50*x)', []).samples.length > 1_000);
+});
+
+test('all twelve advanced routes clear with their assigned shots and preserve each unique target', () => {
+  assert.deepEqual(graphTrials.slice(4).map(({ id }) => id), advancedRoutes.map(({ id }) => id));
+  for (const { id, shots, hits } of advancedRoutes) {
+    const trial = graphTrials.find((entry) => entry.id === id);
+    const round = new GraphRound(trial);
+    const authored = trial.phases.flat();
+    assert.equal(new Set(authored.map((target) => target.id)).size, authored.length, id);
+    assert.equal(authored.length, hits.reduce((sum, count) => sum + count, 0), id);
+    assert.ok(trial.phases.every((phase) => phase.length >= 6), id);
+    assert.ok(plan(round, '0*x').hits.length < round.live.length, id);
+    for (const [index, formula] of shots.entries()) {
+      const trajectory = plan(round, formula);
+      assert.equal(trajectory.hits.length, hits[index], id + ' ' + formula);
+      assert.ok(round.fire(trajectory), id);
+      round.step(2);
+      if (round.transition) {
+        assert.equal(round.canFire, false, id);
+        round.step(phaseSeconds);
+      }
+    }
+    assert.equal(round.result, 'win', id);
+    assert.equal(round.ammo, 0, id);
+  }
 });
 
 test('sweep orders pierced targets by crossing and only hits once, including a tangency', () => {

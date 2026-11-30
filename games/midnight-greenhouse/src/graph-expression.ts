@@ -7,8 +7,9 @@ type Expression = {
 };
 
 const limit = 10_000;
-const syntax = 'Dùng x, số, dấu ngoặc và các phép + − * / ^.';
+const syntax = 'Dùng x, số, pi, sin(…), cos(…), tan(…) và các phép + − * / ^.';
 const bounds = 'Giá trị của quỹ đạo phải hữu hạn và nằm trong ±10.000.';
+const tangentBounds = 'Kiểm tra điểm gián đoạn của tan và giới hạn ±10.000 trên đoạn x từ 0 đến 8.';
 const zero: Interval = [0, 0];
 const add = ([a, b]: Interval, [c, d]: Interval): Interval => [a + c, b + d];
 const subtract = ([a, b]: Interval, [c, d]: Interval): Interval => [a - d, b - c];
@@ -73,10 +74,50 @@ function power(base: Expression, exponent: number): Expression {
   };
 }
 
+type Trig = 'sin' | 'cos' | 'tan';
+const isTrig = (name: string | undefined): name is Trig => name === 'sin' || name === 'cos' || name === 'tan';
+const containsPhase = (min: number, max: number, first: number, period: number) =>
+  Math.ceil((min - first) / period) <= Math.floor((max - first) / period);
+
+function trigRange(name: Trig, [min, max]: Interval): Interval {
+  if (!Number.isFinite(min) || !Number.isFinite(max)) return [NaN, NaN];
+  const period = Math.PI * 2;
+  const maximum = name === 'cos' ? 0 : Math.PI / 2;
+  if (name === 'tan') {
+    return containsPhase(min, max, Math.PI / 2, Math.PI)
+      ? [-Infinity, Infinity] : [Math.tan(min), Math.tan(max)];
+  }
+  const [low, high] = enclose([Math[name](min), Math[name](max)]);
+  return [
+    containsPhase(min, max, maximum + Math.PI, period) ? -1 : low,
+    containsPhase(min, max, maximum, period) ? 1 : high,
+  ];
+}
+
+function trigonometric(name: Trig, angle: Expression): Expression {
+  const evaluate = (value: number) => name === 'tan' && Math.abs(Math.cos(value)) < 1e-12 ? NaN : Math[name](value);
+  if (angle.constant !== undefined) {
+    const result = evaluate(angle.constant);
+    if (!Number.isFinite(result) && name === 'tan') throw new Error(tangentBounds);
+    return constant(result);
+  }
+  return {
+    value: (x) => evaluate(angle.value(x)),
+    range: (min, max) => trigRange(name, angle.range(min, max)),
+    slope: (min, max) => {
+      const phase = angle.range(min, max);
+      const derivative = name === 'sin' ? trigRange('cos', phase)
+        : name === 'cos' ? subtract(zero, trigRange('sin', phase))
+          : add([1, 1], raise(trigRange('tan', phase), 2));
+      return multiply(derivative, angle.slope(min, max));
+    },
+  };
+}
+
 function tokenize(input: string) {
   if (input.length > 80) throw new Error('Công thức tối đa 80 ký tự.');
   const tokens: string[] = [];
-  const pattern = /\s+|(?:\d+(?:[.,]\d*)?|[.,]\d+)|[x()+*/^\x2d\u2212]/y;
+  const pattern = /\s+|(?:\d+(?:[.,]\d*)?|[.,]\d+)|sin|cos|tan|pi|π|[x()+*/^\x2d\u2212]/y;
   let position = 0;
   while (position < input.length) {
     pattern.lastIndex = position;
@@ -93,6 +134,8 @@ const priorities: Record<string, number> = { '+': 1, '-': 1, '*': 2, '/': 2 };
 
 export function parseTrajectory(input: string) {
   const tokens = tokenize(input);
+  const angles: Expression[] = [];
+  const usesTangent = tokens.includes('tan');
   let position = 0;
   const take = () => tokens[position++];
 
@@ -103,10 +146,16 @@ export function parseTrajectory(input: string) {
     if (token === '-') return binary('*', constant(-1), factor(depth + 1));
 
     let result: Expression;
-    if (token === '(') {
+    if (token === '(' || isTrig(token)) {
+      if (token !== '(' && take() !== '(') throw new Error('Đặt đối số của sin, cos hoặc tan trong ngoặc.');
       result = expression(1, depth + 1);
       if (take() !== ')') throw new Error('Kiểm tra các dấu ngoặc trong công thức.');
-    } else if (token === 'x') result = { value: (x) => x, range: (min, max) => [min, max], slope: () => [1, 1] };
+      if (isTrig(token)) {
+        angles.push(result);
+        result = trigonometric(token, result);
+      }
+    } else if (token === 'pi' || token === 'π') result = constant(Math.PI);
+    else if (token === 'x') result = { value: (x) => x, range: (min, max) => [min, max], slope: () => [1, 1] };
     else if (token && /\d/.test(token)) result = constant(Number(token.replace(',', '.')));
     else throw new Error(syntax);
 
@@ -134,24 +183,28 @@ export function parseTrajectory(input: string) {
   const result = expression(1, 0);
   if (position !== tokens.length) throw new Error(syntax);
   const launch = result.value(0);
-  if (!Number.isFinite(launch)) throw new Error(bounds);
+  if (!Number.isFinite(launch)) throw new Error(usesTangent ? tangentBounds : bounds);
   if (Math.abs(launch) > .000001) throw new Error('Quỹ đạo phải đi qua Mầm Quỹ Đạo tại (0, 0).');
-  return result;
+  return {
+    ...result, usesTangent,
+    angularRate: (end: number) => Math.max(0, ...angles.flatMap((angle) => angle.slope(0, end).map(Math.abs))),
+  };
 }
 
 // Interval bounds prove that even portions between samples stay safe to evaluate.
-export function validateDomain(expression: Expression, end: number) {
+export function validateDomain(expression: ReturnType<typeof parseTrajectory>, end: number) {
   let remaining = 8192;
+  const error = expression.usesTangent ? tangentBounds : bounds;
   function visit(start: number, finish: number, depth: number) {
     const [low, high] = expression.range(start, finish);
     if (low >= -limit && high <= limit) return;
     const middle = (start + finish) / 2;
-    if ([start, middle, finish].some((x) => !(Math.abs(expression.value(x)) <= limit))) throw new Error(bounds);
+    if ([start, middle, finish].some((x) => !(Math.abs(expression.value(x)) <= limit))) throw new Error(error);
     if (Number.isFinite(low) && Number.isFinite(high)) {
       const [slow, fast] = expression.slope(start, finish);
       if (slow >= 0 || fast <= 0) return; // Endpoints bound a monotone segment.
     }
-    if (depth >= 36 || --remaining === 0) throw new Error(bounds);
+    if (depth >= 36 || --remaining === 0) throw new Error(error);
     visit(start, middle, depth + 1);
     visit(middle, finish, depth + 1);
   }
