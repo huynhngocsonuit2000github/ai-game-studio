@@ -16,3 +16,7 @@ The Producer requested the Moonwater expansion, higher scheduled enemy pressure 
 ## GH-D08 · GH-ADVENTURE-01 v2
 
 The Producer approved the exact `midnight-greenhouse-adventure-v2` archive and three additive paths under `design/greenhouse-expedition/` on 2 December 2026 ICT. The approved archive SHA-256 is `a45b303808580eaf6c448399cfb8ed03712afb083fdd1a0a09f20d0cad0712a4`. Technical G2 for E01–E02 is documented against runtime `1947b535731da491581fa00e8c476afada2c6bca`. Producer G2 playtest acceptance is pending before ADV-20. The pack retains pending publication status. [Candidate QA](../reports/QA_REPORT.md#gh-adventure-01-adv-10-candidate)
+
+## GH-D09 · E01–E02 public Pages preview
+
+The Producer reported that PR #45 deployed with Phiêu lưu still hidden. On 2 December 2026 ICT, the Producer approved the proposed fix to expose Sân Gạch Nứt (E01) and Luống Bị Khoan (E02) in the existing public Pages development preview. This includes the original procedural art for those rooms and prior cleared boards, atlases and audio. Producer G2 for ADV-20, final G4 release and manual merge remain separate decisions. [Packaging QA](../reports/QA_REPORT.md#gh-adventure-01-public-pages-preview)

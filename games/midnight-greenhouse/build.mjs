@@ -13,11 +13,7 @@ try {
   const compiler = fileURLToPath(import.meta.resolve('typescript/bin/tsc'));
   execFileSync(process.execPath, [compiler, '-p', 'tsconfig.json', '--outDir', temporary], { stdio: 'inherit' });
   await cp('public', temporary, { recursive: true });
-  const adventurePreview = process.env.GREENHOUSE_ADVENTURE_PREVIEW === '1';
-  const entry = await readFile('index.html', 'utf8');
-  await writeFile(join(temporary, 'index.html'), adventurePreview
-    ? entry.replace('</head>', '  <meta name="greenhouse-adventure-preview" content="1">\n</head>')
-    : entry);
+  await cp('index.html', join(temporary, 'index.html'));
   await cp('assets/runtime/art/retro/cover.webp', join(temporary, 'cover.webp'));
 
   const design = 'design/expansion-moonwater';
@@ -147,9 +143,9 @@ try {
     }];
   }));
   await writeFile(join(temporary, 'content.json'), JSON.stringify(campaign));
-  const adventure = adventurePreview ? await buildAdventure(campaign, tuning, layout.sprites) : undefined;
-  if (adventure) await writeFile(join(temporary, 'adventure.json'), JSON.stringify(adventure));
-  const supplemental = adventure ? adventureGuide(adventure) : { enemies: [], skills: [] };
+  const adventure = await buildAdventure(campaign, tuning, layout.sprites);
+  await writeFile(join(temporary, 'adventure.json'), JSON.stringify(adventure));
+  const supplemental = adventureGuide(adventure);
   await writeFile(join(temporary, 'guide.json'), JSON.stringify({
     ...guide, skills: [...guide.skills, ...supplemental.skills], plants: entriesWithStats(guide.plants, tuning.plants), enemies: [...entriesWithStats(guide.enemies, tuning.enemies), ...supplemental.enemies],
     drops: tuning.drops, bell: tuning.bell, rerouteCooldownSeconds: tuning.rerouteCooldownSeconds,
