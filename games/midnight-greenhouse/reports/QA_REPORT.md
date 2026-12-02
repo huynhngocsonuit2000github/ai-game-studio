@@ -294,3 +294,17 @@ The baseline is `abd774a7da958504197ccd5b895cb8d0eb7a0f2d`. The deployment job v
 | Formula and save | Unit checks enforce radians, pi, origin, allowed operators, bounded samples and tangent continuity. Original completed IDs and the separate version-one progress key remain compatible. |
 
 Commands include `pnpm lint`, `pnpm typecheck`, `pnpm --filter @studio/midnight-greenhouse typecheck` and `test`, `pnpm test`, `pnpm build`, `pnpm assemble:pages`, `pnpm verify:pages` and `node scripts/game-state.mjs`. Browser checks run on the project subpath with `pnpm exec playwright test` and the greenhouse Playwright config. Hosted CI and producer playtest are tracked in the follow-up PR.
+
+## GH-ADVENTURE-01
+
+| Requirement | Result | Evidence |
+| --- | --- | --- |
+| Current main and attachment integrity | PASS | Main and the ZIP pin match at `e9d6a1f4163eb1c0e74bd6eebc9fdc3d51b127d6`. Verified both uploads, all three uncompressed sizes and SHA-256 values, ZIP paths and member types, and clean scoped checkout with zero replacements or collisions. |
+| Trusted ZIP import | BLOCKED | The original v1 manifest fails the pending publication evidence check and declares destinations outside the allowed roots. A byte-preserving proposal under `design/greenhouse-expedition/` passed diagnostic staging. Producer approval for the new pack and destinations is pending. [Checkpoint and exact digests](../production/PROGRESS.md#gh-adventure-01--adv-10-import-checkpoint) |
+| ADV-10 and technical G2 | BLOCKED | Approved import is a prerequisite for the E01–E02 candidate, its reward and save tests and its combat footage. |
+| ADV-20 | BLOCKED | Requires a passed ADV-10 technical G2 and a Producer decision for the exact slice. |
+| ADV-30 | BLOCKED | Depends on ADV-20. End-to-end adventure regression, performance and final release verification are pending. |
+| Baseline build, lint and deterministic checks | PASS | On `e9d6a1f4163eb1c0e74bd6eebc9fdc3d51b127d6` with Node 24.22.3 and pnpm 11.25.0, Studio lint, both typechecks, 50 Studio tests, 12 Python pack tests, 45 game tests, canonical Pages assembly, Pages verification and game-state validation passed. The baseline greenhouse packaged 109 files totaling 17,787,699 bytes. SHA-256 of served `content.json` was `2f65aa932fcf574fe465eaf62296853344323d1f23db85c996fd3e03c2dc1853`. |
+| Baseline deployment | PASS | The main deploy workflow reported successful marker and HTTP verification for the pinned revision on 30 November 2026 at 17:36 ICT (10:36 UTC). A direct marker request from this Cloud shell returned HTTP 403. [Production deployment job](https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46400187309/job/141789296746) |
+| Live gameplay and G4 | BLOCKED | Cloud could not access the live marker. Existing build validation was local. The adventure's G4 and post-merge live gameplay checks are pending. |
+| Baseline Pages browser smoke | PASS | Chromium 156 passed 20 game checks and 10 portal checks under `/ai-game-studio/`, including campaign entry and planting, existing saves, Nursery purchase persistence, six-slot Moonwater prep, standard puzzles and all 16 Graph trials. The baseline standalone review ZIP passed its archive and served-content checks, with SHA-256 `95c3521a7b5ae443e44f7807a3305abfab972472392214502b96eb228d339ba3`. |
