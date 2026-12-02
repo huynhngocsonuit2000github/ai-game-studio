@@ -626,20 +626,22 @@
     {
       "id": "greenhouse-expedition",
       "kind": "feature",
-      "intendedBehavior": "Enter an optional Keeper-led adventure after Sân Mưa and earn first-clear rewards for adventure progression.",
-      "implementation": "planned",
+      "intendedBehavior": "Enter two Keeper-led adventure rooms after Sân Mưa, choose a six-card deck and earn first-clear and mastery rewards.",
+      "implementation": "implemented",
       "publicAvailability": "private",
       "acceptance": "pending",
       "evidence": [
-        "production/PROGRESS.md",
-        "reports/QA_REPORT.md#gh-adventure-01"
+        "design/greenhouse-expedition/FEATURE.md",
+        "src/adventure-save.ts",
+        "tests/adventure.test.mjs",
+        "reports/QA_REPORT.md#gh-adventure-01-adv-10-candidate"
       ],
       "acceptanceEvidence": [],
       "artifactCheck": {
-        "target": null,
-        "result": "NOT_RUN",
+        "target": "private-fixture",
+        "result": "PASS",
         "evidence": [
-          "reports/QA_REPORT.md#gh-adventure-01"
+          "reports/QA_REPORT.md#gh-adventure-01-adv-10-candidate"
         ]
       }
     }
@@ -649,7 +651,7 @@
     "reports/RETRO_QA.md",
     "The total-runtime target is 15 MiB. The Moonwater baseline already exceeded it.",
     "GH-GRAPH-02 awaits Producer playtest and live advanced gameplay verification after merge.",
-    "GH-ADVENTURE-01 awaits approval of a revised V5.1 import before ADV-10."
+    "GH-ADVENTURE-01 technical G2 passed for the private E01–E02 slice. Producer G2 and publication decisions remain pending."
   ],
   "save": {
     "schema": "midnight-greenhouse.retro.progress",
@@ -661,7 +663,9 @@
       "design/expansion-moonwater/NURSERY.md",
       "src/graph-progress.ts",
       "tests/graph-puzzles.test.mjs",
-      "design/graph-shots/FEATURE.md"
+      "design/graph-shots/FEATURE.md",
+      "src/adventure-save.ts",
+      "tests/adventure.test.mjs"
     ]
   },
   "publication": {

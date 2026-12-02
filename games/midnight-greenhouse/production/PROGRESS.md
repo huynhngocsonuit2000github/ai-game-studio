@@ -115,3 +115,13 @@ The supplied `midnight-greenhouse-adventure-v1` ZIP is 11,767 bytes with SHA-256
 A proposed `midnight-greenhouse-adventure-v2` stages successfully with a local diagnostic fixture. Its SHA-256 is `a45b303808580eaf6c448399cfb8ed03712afb083fdd1a0a09f20d0cad0712a4`. The proposal keeps all three payload bodies byte-identical, moves their destinations to `design/greenhouse-expedition/{ASSET_MANIFEST.csv,CONTENT.json,FEATURE.md}`, updates the handoff references and uses null evidence for pending publication. Producer approval for that exact archive and destinations is pending. The uploaded ZIP, proposed ZIP and diagnostic fixtures remain outside Git.
 
 Resume on `midnight-greenhouse/greenhouse-expedition` after approval of the revised import. Reconcile main with the recorded base, stage at the pinned base in a clean checkout using the actual authorization, inspect the staged files and use the same draft PR for the E01–E02 implementation. Technical G2 and Producer playtest approval for the exact slice are pending before ADV-20. G4, manual merge and live gameplay verification remain separate decisions.
+
+## GH-ADVENTURE-01 · ADV-10 candidate
+
+The Producer approved pack `midnight-greenhouse-adventure-v2` on 2 December 2026 ICT. The unmodified v2 bytes (SHA-256 `a45b303808580eaf6c448399cfb8ed03712afb083fdd1a0a09f20d0cad0712a4`) passed the trusted import at main `e9d6a1f4163eb1c0e74bd6eebc9fdc3d51b127d6`. The three installed files are additive under `design/greenhouse-expedition/` and match their manifest digests. [GH-D08](DECISIONS.md#gh-d08--gh-adventure-01-v2)
+
+ADV-10 ships the E01–E02 slice in the private build. After Sân Mưa, the player opens Phiêu lưu, configures six cards, and uses Gác Mầm’s Nhịp Ươm. Fresh progression awards 30 Mảnh Mầm and 26 XP, two recipes and an additional 4 Mảnh Mầm for finishing E02 with all Hạt Tim. The E01 recipe lends a rank-three Dương Xỉ in adventure battles. Adventure uses its own save key and the Ấn Tiến Hóa tab. Crafting, purchasable evolutions and the remaining Keepers belong to ADV-20.
+
+The technical G2 candidate is `1947b535731da491581fa00e8c476afada2c6bca`. The privately assembled game tree and the independent rebuild of that commit match byte for byte. The production build omits the adventure entry and room data. [Technical G2 evidence](../reports/QA_REPORT.md#gh-adventure-01-adv-10-candidate) · [Draft PR #45](https://github.com/huynhngocsonuit2000github/ai-game-studio/pull/45)
+
+Technical G2 passed for this slice. Producer G2 playtest and acceptance of that exact runtime are pending. Continue ADV-20 on `midnight-greenhouse/greenhouse-expedition` and PR #45 after the recorded decision. ADV-30, G4, manual merge and post-merge live smoke keep their original prerequisites.

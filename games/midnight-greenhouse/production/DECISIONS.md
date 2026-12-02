@@ -12,3 +12,7 @@
 ## GH-D07 · GH-MOONWATER-01 v2
 
 The Producer requested the Moonwater expansion, higher scheduled enemy pressure and permanent out-of-combat plant ranks. The external handoff clears the supplied artwork and audio for the repository and the existing public development preview following manual merge. The authorized batch includes six new campaign stages and four puzzles, with internal fog and tide slice checks in the same PR. Producer playtest acceptance and final release are pending.
+
+## GH-D08 · GH-ADVENTURE-01 v2
+
+The Producer approved the exact `midnight-greenhouse-adventure-v2` archive and three additive paths under `design/greenhouse-expedition/` on 2 December 2026 ICT. The approved archive SHA-256 is `a45b303808580eaf6c448399cfb8ed03712afb083fdd1a0a09f20d0cad0712a4`. Technical G2 for E01–E02 is documented against runtime `1947b535731da491581fa00e8c476afada2c6bca`. Producer G2 playtest acceptance is pending before ADV-20. The pack retains pending publication status. [Candidate QA](../reports/QA_REPORT.md#gh-adventure-01-adv-10-candidate)
