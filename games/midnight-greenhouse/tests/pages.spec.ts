@@ -231,8 +231,12 @@ test('Vietnamese guide browses, filters, preserves spoilers and returns to a fro
   await page.getByRole('button', { name: 'Dừng' }).click();
   expect(requests.filter((url) => url.endsWith('-motion.webp')).length).toBe(1);
   await page.getByRole('button', { name: 'Kỹ năng', exact: true }).click();
-  await expect(page.locator('.guide-entry')).toHaveCount(7);
+  await expect(page.locator('.guide-entry')).toHaveCount(9);
   await expect(page.locator('#guide-detail')).toContainText('Trồng và tháo cây');
+  await page.locator('[data-guide-id=sprout-rhythm]').click();
+  await expect(page.locator('#guide-detail')).toContainText('42 giây');
+  await page.locator('[data-guide-id=ceramic-column]').click();
+  await expect(page.locator('#guide-detail')).toContainText('Chặn bốn viên đạn');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.locator('#guide-back').click();
   await expect(page.locator('#title-guide')).toBeFocused();
@@ -392,7 +396,7 @@ test('live Fern and Walker use sharp frames and keep essential motion', async ({
         await expect.poll(() => count('fern/fire'), { timeout: 17_000 }).toBeGreaterThan(5);
         await expect.poll(() => count('walker/walk')).toBeGreaterThan(6);
         await expect.poll(() => count('walker/hurt')).toBeGreaterThan(3);
-        expect(await count('fern/windup')).toBeGreaterThan(5);
+        await expect.poll(() => count('fern/windup')).toBeGreaterThan(5);
       } else {
         await expect.poll(() => count('fern/fire'), { timeout: 17_000 }).toBe(3);
         await expect.poll(() => count('walker/walk')).toBe(4);
