@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import process from 'node:process';
 import { integrateMoonwater, scaleHostile, scenarioEconomy } from './moonwater.mjs';
+import { adventureGuide, buildAdventure } from './adventure.mjs';
 import { fileURLToPath } from 'node:url';
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
@@ -12,7 +13,11 @@ try {
   const compiler = fileURLToPath(import.meta.resolve('typescript/bin/tsc'));
   execFileSync(process.execPath, [compiler, '-p', 'tsconfig.json', '--outDir', temporary], { stdio: 'inherit' });
   await cp('public', temporary, { recursive: true });
-  await cp('index.html', join(temporary, 'index.html'));
+  const adventurePreview = process.env.GREENHOUSE_ADVENTURE_PREVIEW === '1';
+  const entry = await readFile('index.html', 'utf8');
+  await writeFile(join(temporary, 'index.html'), adventurePreview
+    ? entry.replace('</head>', '  <meta name="greenhouse-adventure-preview" content="1">\n</head>')
+    : entry);
   await cp('assets/runtime/art/retro/cover.webp', join(temporary, 'cover.webp'));
 
   const design = 'design/expansion-moonwater';
@@ -123,10 +128,6 @@ try {
   const entriesWithStats = (entries, stats) => entries.map((entry) => ({
     ...entry, stats: stats.find(({ id }) => id === entry.id), portrait: layout.sprites[entry.id].asset,
   }));
-  await writeFile(join(temporary, 'guide.json'), JSON.stringify({
-    ...guide, plants: entriesWithStats(guide.plants, tuning.plants), enemies: entriesWithStats(guide.enemies, tuning.enemies),
-    drops: tuning.drops, bell: tuning.bell, rerouteCooldownSeconds: tuning.rerouteCooldownSeconds,
-  }));
   const campaign = Object.fromEntries(tuning.levels.map((level) => {
     const cards = tuning.plants.filter(({ id }) => level.cardIds.includes(id));
     const hostileIds = new Set(level.waves.flatMap(({ groups }) => groups.map(({ enemy }) => enemy)));
@@ -146,6 +147,13 @@ try {
     }];
   }));
   await writeFile(join(temporary, 'content.json'), JSON.stringify(campaign));
+  const adventure = adventurePreview ? await buildAdventure(campaign, tuning, layout.sprites) : undefined;
+  if (adventure) await writeFile(join(temporary, 'adventure.json'), JSON.stringify(adventure));
+  const supplemental = adventure ? adventureGuide(adventure) : { enemies: [], skills: [] };
+  await writeFile(join(temporary, 'guide.json'), JSON.stringify({
+    ...guide, skills: [...guide.skills, ...supplemental.skills], plants: entriesWithStats(guide.plants, tuning.plants), enemies: [...entriesWithStats(guide.enemies, tuning.enemies), ...supplemental.enemies],
+    drops: tuning.drops, bell: tuning.bell, rerouteCooldownSeconds: tuning.rerouteCooldownSeconds,
+  }));
   await writeFile(join(temporary, 'nursery.json'), JSON.stringify({ nursery, plants: tuning.plants,
     portraits: Object.fromEntries(tuning.plants.map(({ id }) => [id, layout.sprites[id]])) }));
   for (const name of media) {

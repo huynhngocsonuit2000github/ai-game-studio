@@ -7,7 +7,11 @@ export const originals = ['raincourt', 'pump-gallery', 'lightning-dome'] as cons
 export const levels = [...originals, 'firefly-lane', 'veil-garden', 'lantern-festival', 'moon-canal', 'tidal-crossing', 'glass-koi'] as const;
 export const puzzles = ['unveil', 'drum-stop', 'dry-foot', 'cross-arc'] as const;
 export type PuzzleId = typeof puzzles[number];
-export type ScenarioId = LevelId | PuzzleId;
+export const adventureIds = ['exp-courtyard', 'exp-burrow'] as const;
+export type AdventureId = typeof adventureIds[number];
+export type ScenarioId = LevelId | PuzzleId | AdventureId;
+export type AdventureEnemy = 'ceramic' | 'borer';
+export const isAdventureEnemy = (id: string): id is AdventureEnemy => id === 'ceramic' || id === 'borer';
 export const originalCards = ['fern', 'pitcher', 'bramble', 'orchid', 'moss', 'pod'] as const;
 export const moonwaterCards = ['lamp', 'anchor', 'conductor'] as const;
 export const cardIds = [...originalCards, ...moonwaterCards] as const;
@@ -17,7 +21,7 @@ export const bosses = new Set<string>(['keeper', 'glass-koi']);
 export type Rank = 1 | 2 | 3;
 export type LevelId = typeof levels[number];
 export type CardId = typeof cardIds[number];
-export type EnemyId = 'walker' | 'courier' | 'porter' | 'raincoat' | 'mender' | 'keeper' | typeof moonwaterEnemies[number];
+export type EnemyId = 'walker' | 'courier' | 'porter' | 'raincoat' | 'mender' | 'keeper' | typeof moonwaterEnemies[number] | AdventureEnemy;
 export type Card = { id: CardId; label: string; cost: number; hp: number; placementCooldownSeconds: number; rank?: Rank } & (
   | { id: 'pitcher'; payout: number; payoutSeconds: number }
   | { id: 'fern'; damage: number; cooldownSeconds: number; rangeTiles: number; flightSeconds: number }
@@ -40,7 +44,7 @@ type Ability = {
 };
 export type Hostile = {
   id: EnemyId; label: string; hp: number; speedTilesPerSecond: number;
-  biteDamage: number; biteSeconds: number; coreDamage: number;
+  armor?: number; biteDamage: number; biteSeconds: number; coreDamage: number;
 } & ({ id: Exclude<EnemyId, keyof Ability>; ability?: never } |
   { [Id in keyof Ability]: { id: Id; ability: Ability[Id] } }[keyof Ability]);
 export type SpawnGroup = { offsetSeconds: number; lane: number; enemy: EnemyId; count: number; gapSeconds: number };
@@ -49,6 +53,7 @@ export type Sprite = { asset: string; size: [number, number]; anchorPx: [number,
 export type Window = { lane: number; startSeconds: number; endSeconds: number; warningSeconds?: number };
 export type Puzzle = { maxPlacements: number; objective: string; hint: string };
 export type Content = {
+  adventure?: { columns: readonly { lane: number; col: number; hp: number }[]; keeper: 'sprout' };
   level: { id: ScenarioId; zone?: 'grove' | 'canal'; loanCardId?: CardId | null; suggestedDeck?: CardId[];
     fog?: Window[]; tide?: Window[]; puzzle?: Puzzle; title: string; startingStock: number; coreHealth: number;
     waterEnabled: boolean; cardUnlocks: Partial<Record<CardId, { wave: number; trigger: 'announcement' }>>; waves: Wave[]; faults: { atSeconds: number; lane: number; warningSeconds: number; closedSeconds: number }[] };
@@ -58,7 +63,7 @@ export type Content = {
     artSize: [number, number]; boardAsset: string; xPlantSpan: [number, number];
     cardAsset?: string; visualRowEdges: number[]; feetY: number[]; valveX: number; entranceX: number;
   };
-  sprites: Record<CardId | EnemyId, Sprite>;
+  sprites: Record<CardId | Exclude<EnemyId, AdventureEnemy>, Sprite>;
   preparationSeconds: number;
   drops: {
     ambientFirstSeconds: number; ambientEverySeconds: number; ambientValue: number;
@@ -69,7 +74,7 @@ export type Content = {
   rerouteCooldownSeconds: number;
 };
 
-export type Campaign = Record<ScenarioId, Content>;
+export type Campaign = Record<LevelId | PuzzleId, Content>;
 export type NurseryData = {
   schemaVersion: 1; saveKey: string;
   economy: { stageClearRewardOriginal: number; stageClearRewardExpansion: number; additionalStarReward: number; rankPrice: Record<2 | 3, number> };
@@ -126,7 +131,9 @@ export const roles: Record<CardId, string> = {
 export function cardDescription(card: Card, content: Content) {
   switch (card.id) {
     case 'pitcher': return `Thả ${card.payout} Ánh Hạt mỗi ${card.payoutSeconds} giây. Tối đa ${content.drops.maxPitchers} bình.`;
-    case 'fern': return `Đạn vòng qua giáp. Tầm ${card.rangeTiles} ô.`;
+    case 'fern': return content.adventure
+      ? `Phá vỏ Kén Sành. Cột Gốm chặn đạn. Tầm ${card.rangeTiles} ô.`
+      : `Đạn vòng qua giáp. Tầm ${card.rangeTiles} ô.`;
     case 'bramble': return `Giữ chân địch ${card.rootSeconds} giây. Chỉ làm chậm Thợ Vườn Gốm.`;
     case 'orchid': return content.level.waterEnabled
       ? `Nối tối đa ${1 + card.dryAdditionalTargets} địch, hoặc ${1 + card.wetAdditionalTargets} khi tưới. Áo Mưa miễn nhiễm.`

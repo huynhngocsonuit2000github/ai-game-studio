@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "gameId": "midnight-greenhouse",
-  "baselineCommit": "abd774a7da958504197ccd5b895cb8d0eb7a0f2d",
+  "baselineCommit": "e9d6a1f4163eb1c0e74bd6eebc9fdc3d51b127d6",
   "records": [
     {
       "id": "raincourt",
@@ -622,13 +622,36 @@
           "tests/graph.pages.spec.ts"
         ]
       }
+    },
+    {
+      "id": "greenhouse-expedition",
+      "kind": "feature",
+      "intendedBehavior": "Enter two Keeper-led adventure rooms after Sân Mưa, choose a six-card deck and earn first-clear and mastery rewards.",
+      "implementation": "implemented",
+      "publicAvailability": "private",
+      "acceptance": "pending",
+      "evidence": [
+        "design/greenhouse-expedition/FEATURE.md",
+        "src/adventure-save.ts",
+        "tests/adventure.test.mjs",
+        "reports/QA_REPORT.md#gh-adventure-01-adv-10-candidate"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "private-fixture",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-adventure-01-adv-10-candidate"
+        ]
+      }
     }
   ],
   "knownGaps": [
     "Physical phone, Firefox, Safari, assistive technology, human audio mix and Producer playtest pending",
     "reports/RETRO_QA.md",
     "The total-runtime target is 15 MiB. The Moonwater baseline already exceeded it.",
-    "GH-GRAPH-02 awaits Producer playtest and manual merge. Verify the merged marker and live advanced gameplay after merge."
+    "GH-GRAPH-02 awaits Producer playtest and live advanced gameplay verification after merge.",
+    "GH-ADVENTURE-01 technical G2 passed for the private E01–E02 slice. Producer G2 and publication decisions remain pending."
   ],
   "save": {
     "schema": "midnight-greenhouse.retro.progress",
@@ -640,7 +663,9 @@
       "design/expansion-moonwater/NURSERY.md",
       "src/graph-progress.ts",
       "tests/graph-puzzles.test.mjs",
-      "design/graph-shots/FEATURE.md"
+      "design/graph-shots/FEATURE.md",
+      "src/adventure-save.ts",
+      "tests/adventure.test.mjs"
     ]
   },
   "publication": {
@@ -654,26 +679,26 @@
     ]
   },
   "deployment": {
-    "deployedCommit": "abd774a7da958504197ccd5b895cb8d0eb7a0f2d",
+    "deployedCommit": "e9d6a1f4163eb1c0e74bd6eebc9fdc3d51b127d6",
     "url": "https://huynhngocsonuit2000github.github.io/ai-game-studio/games/midnight-greenhouse/index.html",
-    "observedAt": "2026-11-30T07:19:45.010Z",
+    "observedAt": "2026-11-30T10:36:58.000Z",
     "checks": {
       "revision": {
         "result": "PASS",
         "evidence": [
-          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46371687219/job/141693439457"
+          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46400187309/job/141789296746"
         ]
       },
       "http": {
         "result": "PASS",
         "evidence": [
-          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46371687219/job/141693439457"
+          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46400187309/job/141789296746"
         ]
       },
       "gameplay": {
         "result": "BLOCKED",
         "evidence": [
-          "reports/QA_REPORT.md#gh-graph-02"
+          "reports/QA_REPORT.md#gh-adventure-01"
         ]
       }
     }

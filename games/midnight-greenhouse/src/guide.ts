@@ -148,7 +148,8 @@ export class FieldGuide {
         case 'fern': return [...base, `${stats.damage} sát thương`, `Tầm ${number(stats.rangeTiles)} ô`];
       }
     }
-    if (stats && 'speedTilesPerSecond' in stats) return [`${stats.hp} HP`, `${number(stats.speedTilesPerSecond)} ô/giây`];
+    if (stats && 'speedTilesPerSecond' in stats) return [`${stats.hp} HP`,
+      ...(stats.armor ? [`${stats.armor} giáp`] : []), `${number(stats.speedTilesPerSecond)} ô/giây`];
     if (entry.id === 'collect') return [`Tự thu sau ${guide.drops.autoCreditSeconds} giây`];
     if (entry.id === 'water') return [`Đổi van sau ${guide.rerouteCooldownSeconds} giây`];
     if (entry.id === 'bell') return [`${guide.bell.charges} lần mỗi trận`, `Choáng ${number(guide.bell.ordinaryLaneStunSeconds)} giây`];

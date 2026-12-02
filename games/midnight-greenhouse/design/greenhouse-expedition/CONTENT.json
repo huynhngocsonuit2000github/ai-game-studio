@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "featureId": "GH-ADVENTURE-01",
+  "rosterNotation": "enemy-id:count; each string is an ordered wave, with groups separated by commas",
+  "rooms": [
+    {"id":"exp-courtyard","titleVi":"Sân Gạch Nứt","unlock":"raincourt","board":"raincourt","mechanics":["column"],"shards":14,"xp":12,"unlockItems":["fern-recipe"],"waves":["walker:8","walker:8,ceramic:3","ceramic:7,walker:8","ceramic:10,walker:10"]},
+    {"id":"exp-burrow","titleVi":"Luống Bị Khoan","unlock":"exp-courtyard","board":"pump-gallery","mechanics":["tunnel-markers"],"shards":16,"xp":14,"unlockItems":["mirrorbud-recipe"],"waves":["walker:9,ceramic:4","borer:5,walker:8","ceramic:8,borer:6","borer:8,ceramic:12,walker:4"]},
+    {"id":"exp-draft","titleVi":"Hầm Gió Ngược","unlock":"exp-burrow","board":"tidal-crossing","mechanics":["draft"],"shards":18,"xp":15,"unlockItems":["moss-recipe","water-book"],"waves":["walker:8,ceramic:8","glass-slug:5,walker:9","borer:7,glass-slug:7","ceramic:9,glass-slug:7,borer:6","ceramic:12,glass-slug:10,borer:7"]},
+    {"id":"exp-kiln","titleVi":"Lò Kén Sành","unlock":"exp-draft","board":"lightning-dome","mechanics":["charge"],"shards":20,"xp":18,"unlockItems":["orchid-recipe"],"waves":["ceramic:12,walker:8","borer:8,glass-slug:8","ceramic:10,bell-ant:5","ceramic:14,bell-ant:6,borer:8","kiln-keeper:1,ceramic:10,glass-slug:7"]},
+    {"id":"exp-mirror","titleVi":"Hành Lang Kính Mờ","unlock":"exp-kiln","board":"veil-garden","mechanics":["frosted-glass"],"shards":24,"xp":20,"unlockItems":["echo-book"],"waves":["walker:8,ash-moth:10","glass-slug:10,ash-moth:9","borer:10,bell-ant:5","ceramic:12,ash-moth:10,bell-ant:6","glass-slug:10,ash-moth:14,bell-ant:6"]},
+    {"id":"exp-palace","titleVi":"Điện Gương Nứt","unlock":"exp-mirror","board":"glass-koi","mechanics":["mirror-boss","column"],"shards":32,"xp":22,"unlockItems":["kiln-seal"],"waves":["glass-slug:9,ceramic:10","borer:10,ash-moth:10","glass-slug:14,bell-ant:6","ceramic:14,ash-moth:14,borer:8","mirror-queen:1,ash-moth:10,bell-ant:5"]},
+    {"id":"exp-deep-kiln","titleVi":"Hầm Tàn Lửa","unlock":"kiln-seal","board":"lightning-dome","mechanics":["draft","charge"],"shards":15,"xp":18,"unlockItems":["mirror-seal"],"waves":["ceramic:14,borer:8","glass-slug:12,ceramic:10","bell-ant:8,ash-moth:13","borer:14,ceramic:12,glass-slug:8","bell-ant:8,ceramic:16,ash-moth:13","kiln-keeper:1,glass-slug:14,borer:10"]},
+    {"id":"exp-twin-vault","titleVi":"Hầm Đôi Trăng Vỡ","unlock":"mirror-seal","board":"glass-koi","mechanics":["charge","mirror-boss","dual-boss-offset"],"shards":18,"xp":20,"unlockItems":["twin-vault-badge"],"waves":["ash-moth:14,ceramic:12","glass-slug:14,borer:12","ceramic:18,bell-ant:8","glass-slug:15,ash-moth:14,borer:10","kiln-keeper:1,ceramic:14,glass-slug:9","mirror-queen:1,ash-moth:12,bell-ant:8"]}
+  ]
+}

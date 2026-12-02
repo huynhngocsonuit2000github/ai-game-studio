@@ -294,3 +294,46 @@ The baseline is `abd774a7da958504197ccd5b895cb8d0eb7a0f2d`. The deployment job v
 | Formula and save | Unit checks enforce radians, pi, origin, allowed operators, bounded samples and tangent continuity. Original completed IDs and the separate version-one progress key remain compatible. |
 
 Commands include `pnpm lint`, `pnpm typecheck`, `pnpm --filter @studio/midnight-greenhouse typecheck` and `test`, `pnpm test`, `pnpm build`, `pnpm assemble:pages`, `pnpm verify:pages` and `node scripts/game-state.mjs`. Browser checks run on the project subpath with `pnpm exec playwright test` and the greenhouse Playwright config. Hosted CI and producer playtest are tracked in the follow-up PR.
+
+## GH-ADVENTURE-01
+
+| Requirement | Result | Evidence |
+| --- | --- | --- |
+| Current main and attachment integrity | PASS | Main and the ZIP pin match at `e9d6a1f4163eb1c0e74bd6eebc9fdc3d51b127d6`. Verified both uploads, all three uncompressed sizes and SHA-256 values, ZIP paths and member types, and clean scoped checkout with zero replacements or collisions. |
+| Trusted ZIP import | BLOCKED | The original v1 manifest fails the pending publication evidence check and declares destinations outside the allowed roots. A byte-preserving proposal under `design/greenhouse-expedition/` passed diagnostic staging. Producer approval for the new pack and destinations is pending. [Checkpoint and exact digests](../production/PROGRESS.md#gh-adventure-01--adv-10-import-checkpoint) |
+| ADV-10 and technical G2 | BLOCKED | Approved import is a prerequisite for the E01–E02 candidate, its reward and save tests and its combat footage. |
+| ADV-20 | BLOCKED | Requires a passed ADV-10 technical G2 and a Producer decision for the exact slice. |
+| ADV-30 | BLOCKED | Depends on ADV-20. End-to-end adventure regression, performance and final release verification are pending. |
+| Baseline build, lint and deterministic checks | PASS | On `e9d6a1f4163eb1c0e74bd6eebc9fdc3d51b127d6` with Node 24.22.3 and pnpm 11.25.0, Studio lint, both typechecks, 50 Studio tests, 12 Python pack tests, 45 game tests, canonical Pages assembly, Pages verification and game-state validation passed. The baseline greenhouse packaged 109 files totaling 17,787,699 bytes. SHA-256 of served `content.json` was `2f65aa932fcf574fe465eaf62296853344323d1f23db85c996fd3e03c2dc1853`. |
+| Baseline deployment | PASS | The main deploy workflow reported successful marker and HTTP verification for the pinned revision on 30 November 2026 at 17:36 ICT (10:36 UTC). A direct marker request from this Cloud shell returned HTTP 403. [Production deployment job](https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46400187309/job/141789296746) |
+| Live gameplay and G4 | BLOCKED | Cloud could not access the live marker. Existing build validation was local. The adventure's G4 and post-merge live gameplay checks are pending. |
+| Baseline Pages browser smoke | PASS | Chromium 156 passed 20 game checks and 10 portal checks under `/ai-game-studio/`, including campaign entry and planting, existing saves, Nursery purchase persistence, six-slot Moonwater prep, standard puzzles and all 16 Graph trials. The baseline standalone review ZIP passed its archive and served-content checks, with SHA-256 `95c3521a7b5ae443e44f7807a3305abfab972472392214502b96eb228d339ba3`. |
+
+### GH-ADVENTURE-01 ADV-10 candidate
+
+The assembly was tested under `/ai-game-studio/` using Chromium 156 on Linux, Node 24.22.3 and pnpm 11.25.0. Source base is `e9d6a1f4163eb1c0e74bd6eebc9fdc3d51b127d6` and the runtime candidate is `1947b535731da491581fa00e8c476afada2c6bca`. An independent game build from that commit matched the served private game tree byte for byte.
+
+| Requirement | Result | Evidence |
+| --- | --- | --- |
+| Revised ZIP and trusted scope | PASS | Producer-approved v2 passed the trusted base validator with three additive destinations and zero replacements. All installed hashes match. The trusted Git scope checker classified the branch as `midnight-greenhouse`. |
+| Entry, deck and Keeper | PASS | Fresh browser shows the Sân Mưa unlock hint. An existing Sân Mưa win exposes E01 with E02 locked. Removing a card prevents launch, the suggested deck restores six slots and a loaned Lựu Cầu Chì stays at rank one. Gác Mầm accepts K only after prep and only while a card is cooling. Checked invalid use and exact 3 s reduction, 42 s cooldown and terrain reset in unit tests. [Map](screenshots/adv10-adventure-map.webp) |
+| E01 Sân Gạch Nứt | PASS | Four authored waves with 54 required enemies. All rank-one cards, 3/3 Hạt Tim and full normal-speed browser victory in 5444 combat ticks (3:01.47). The run broke Cột Gốm and chipped, stripped and killed Kén Sành. First-clear receipt showed 14 Mảnh Mầm, 12 XP and the Dương Xỉ recipe. [Cột Gốm](screenshots/adv10-exp-courtyard-columns.webp) · [Receipt](screenshots/adv10-exp-courtyard-reward.webp) |
+| E02 Luống Bị Khoan | PASS | Four authored waves with 64 required enemies. Normal-speed browser victory in 5852 combat ticks (3:15.07) with 3/3 Hạt Tim earned 16 Mảnh Mầm, 14 XP, the Nụ Gương recipe and the 4-shard mastery. [E02 receipt](screenshots/adv10-exp-burrow-reward.webp). The loaned Dương Xỉ started the match at rank three. Bọ Mũi Khoan displayed separate origin and landing circles. Tests resolved both a valid jump and a Bramble interrupt during the 1.2 s tell. [Drill cue](screenshots/adv10-exp-burrow-drill.webp) · [Gameplay clip](motion/adventure-adv10-combat.mp4) |
+| Receipt, Nursery and save isolation | PASS | Browser opened Ấn Tiến Hóa from the E01 victory, saw the 14-shard balance, then verified the legacy Xưởng Ươm still gave Dương Xỉ rank one. Next opens E02 with the recipe loan. Reload retained both records, 34 Mảnh Mầm, 26 XP and byte-identical legacy progress. Four additional shards came from E02 mastery. Separate two-tab Chromium checks gave one receipt and one mastery award through Web Locks. Unit checks cover denied writes, corrupt versions, invalid unlock order, later mastery and repeat wins. Browsers without Web Locks show a read-only ledger status. |
+| Presentation, controls and pause | PASS | Gameplay captured over 20.95 s at 960×540 from the live fixed-step battle. It shows articulated gait, contact attacks, drill markers, emergence, shell impacts and shot timing. Checked Vietnamese Sổ tay enemy and Keeper entries. Chromium tests covered 390×844 navigation, 844×390 touch and 1920×1080 with keyboard and reduced motion. Pause froze the clock and the controls fit each landscape viewport. [Touch](screenshots/adv10-adventure-touch.webp) |
+| Production Pages and original modes | PASS | Assembly and manifest/game-state checks passed with canonical registry and production flags. Baseline entry HTML, campaign, Nursery and Sổ tay data, art and audio match by bytes. Nine campaign stages, four standard puzzles and 16 Graph Shots trials passed the existing checks. All 30 browser checks passed on the canonical assembly. Lint, Studio and game typechecks, 50 Studio tests, 12 pack tests and 51 game unit/simulation tests passed. |
+| Private artifact | PASS | Game tree hash `027109c6e76b76206768ab0bab788ec108168fdd2ee8c399cb99f99cdbe73fa0` from sorted per-file SHA-256 output. Standalone ZIP SHA-256 `f82f769ff8332f66653466fa818609974b9ee536691cfd85db8f7820bdd0d3ea`. ZIP integrity, entry, touch, keyboard, pause and reduced-motion checks passed from the extracted copy. The private game build is 17,840,465 bytes over 112 files. The incremental uncompressed size over the pinned baseline is 52,766 bytes with identical art and audio assets. |
+| Technical G2 | PASS | The two playable rooms, ordinary controls, state-driven animation and immediate repeat-safe reward flow passed the checks above. |
+| Producer G2 and ADV-20 | BLOCKED | Human playtest and exact-slice decision are pending. The remaining rooms, two dungeons, Keeper kits, purchases and boss encounters start at ADV-20. |
+| ADV-30, G4 and live rollout | NOT_RUN | Finale balance, boss performance, physical devices, human audio review and post-merge live gameplay await later gates. |
+
+For a private playtest, check out `1947b535731da491581fa00e8c476afada2c6bca` with the locked workspace dependencies and build the archive from the assembled game.
+
+```sh
+pnpm build
+GREENHOUSE_ADVENTURE_PREVIEW=1 pnpm assemble:pages
+node games/midnight-greenhouse/tests/playtest-artifact.mjs \
+  deployment/dist/games/midnight-greenhouse /tmp/Midnight_Greenhouse_ADV10.zip
+```
+
+The extracted ZIP includes HTTP launch instructions. The [normal-speed runner](../tests/adventure-playtest.mjs) drives the private Pages artifact and takes about seven minutes. It begins from a valid imported-style Sân Mưa record and wins both adventure rooms through ordinary controls. Its `--smoke` switch checks touch, pause, keyboard and reduced motion. The preview flag is for the Producer build. Canonical Pages uses the default build flags.

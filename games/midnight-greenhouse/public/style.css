@@ -450,3 +450,25 @@ dialog:has(.nursery) { width: min(47rem, calc(100% - 24px)); }
   .graph-tools .primary { grid-column: auto; }
   .graph-tools button { padding-inline: 4px; }
 }
+
+.adventure-lock { color: #704d3d; }
+.adventure-map .stage-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.adventure-ledger, .nursery-tabs { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 12px; }
+.adventure-ledger { color: var(--jade); padding: 9px 12px; border: 1px solid var(--line); border-radius: 7px; background: #fff5d6; }
+.adventure-map [role="status"]:not(:empty) { margin-block: 8px; }
+.adventure-recipes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-block: 12px; }
+.adventure-recipes .nursery-detail p { margin-block: 7px 0; }
+.nursery-tabs [aria-pressed="true"] { border-color: var(--jade); background: #d9ebc2; }
+.keeper-select { display: block; margin-block: 7px; font-weight: 700; }
+.keeper-select select { min-height: 44px; color: var(--jade); border: 1px solid var(--line); border-radius: 5px; background: #fff8de; }
+#keeper-skill { color: #285338; border-color: #517457; background: #e4edc5; white-space: nowrap; }
+#keeper-skill[aria-disabled="true"] { color: #4e5244; background: #efe5ca; }
+#keeper-skill-state { font-variant-numeric: tabular-nums; }
+#exp-remaining { font-variant-numeric: tabular-nums; }
+.exp-reward { border-left: 3px solid var(--jade); padding: 7px 10px; background: #e8edc0; color: #28442d; }
+@media (max-width: 950px) and (orientation: landscape) {
+  #keeper-skill { font-size: .68rem; padding-inline: 5px; }
+}
+@media (max-width: 560px) {
+  .adventure-map .stage-list, .adventure-recipes { grid-template-columns: 1fr; }
+}

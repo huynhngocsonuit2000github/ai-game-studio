@@ -4,11 +4,12 @@ import type { Card, CardId, Content, EnemyId, Hostile, Rank, Window } from './co
 export type Command = { kind: 'plant'; card: CardId; lane: number; col: number }
   | { kind: 'remove'; lane: number; col: number }
   | { kind: 'water'; lane: number }
-  | { kind: 'collect'; id?: number };
+  | { kind: 'collect'; id?: number }
+  | { kind: 'keeper-skill' };
 export type Cue = 'plant' | 'fern' | 'root' | 'shock' | 'water' | 'warning' | 'breach' | 'victory' | 'defeat' | 'pod' | 'valve-lock' | 'collect' | 'shield-chip' | 'bell' | 'unlock' | 'lantern-pulse' | 'tide-warning' | 'drum-command' | 'arc-transfer'
-  | 'burrow-up' | 'parasol-block' | 'basket-hatch' | 'koi-surge';
+  | 'burrow-up' | 'parasol-block' | 'basket-hatch' | 'koi-surge' | 'keeper-skill';
 export type Effect = {
-  kind: Cue | 'income' | 'impact' | 'bite' | 'heal' | 'phase' | 'keeper-down' | 'insulated' | 'tide-splash' | 'basket-puff' | 'rank-action';
+  kind: Cue | 'income' | 'impact' | 'bite' | 'heal' | 'phase' | 'keeper-down' | 'insulated' | 'tide-splash' | 'basket-puff' | 'rank-action' | 'shell-break' | 'column-hit' | 'skill-flare';
   at: number;
   lane: number;
   x: number;
@@ -24,11 +25,12 @@ export type Plant = {
 };
 export type Enemy = {
   id: number; spec: Hostile; lane: number; x: number; hp: number;
+  armor?: number;
   previousX?: number; spawnedAt?: number; lastDamage?: number;
   rootedUntil: number; biteAt: number; acted: number; hurt: number;
   healAt?: number; healed: number; slowedUntil?: number; stunnedUntil: number;
   gait: number; moving: boolean; braced: number; insulated: number;
-  special?: { kind: 'tunnel' | 'drum' | 'place' | 'dive'; start: number; end: number; x: number; toLane?: number };
+  special?: { kind: 'tunnel' | 'drum' | 'place' | 'dive' | 'drill'; start: number; end: number; x: number; toLane?: number };
   usedSpecial?: boolean; specialReady?: number; surfaced?: number; buffUntil?: number; buffSpeed?: number; foldedUntil?: number;
   egg?: { at: number; x: number }; bites?: number; phaseAt?: number; gliding?: boolean;
   biteWindup?: { at: number; fires: number; target: Plant };
@@ -39,7 +41,8 @@ export type Drop = { id: number; lane: number; x: number; value: number; created
 export type Fallen = { id: CardId | EnemyId; lane: number; x: number; at: number; clip: 'fall' | 'burst' };
 const ambientCells = [[1, 1.5], [2, 3.5], [0, 2.5], [3, 4.5], [1, 5.5], [0, 4.5], [2, 1.5], [3, 2.5]];
 const windupTicks = { fern: 12, bramble: 8, orchid: 15 };
-type Shot = { at: number; from: number; fired: number; target: Enemy; damage: number; rank?: Rank };
+type Column = { lane: number; col: number; hp: number };
+type Shot = { at: number; from: number; fired: number; target: Enemy; damage: number; rank?: Rank; cover?: Column };
 
 type ValveSource = 'pump' | 'keeper';
 type ValveEvent = { source: ValveSource; lane: number; at: number; closeAt: number; opensAt: number };
@@ -51,6 +54,8 @@ export class Garden {
   readonly shots: Shot[] = [];
   readonly threats: Threat[] = [];
   readonly cards: Map<CardId, Card>;
+  readonly columns: Column[];
+  skillReady = 0;
   readonly prep: number;
   readonly drops: Drop[] = [];
   readonly fallen: Fallen[] = [];
@@ -98,6 +103,7 @@ export class Garden {
 
   constructor(readonly content: Content) {
     this.prep = ticks(content.preparationSeconds);
+    this.columns = content.adventure?.columns.map((column) => ({ ...column })) ?? [];
     this.faults = content.level.faults.map<ValveEvent>((fault) => {
       const closeAt = this.prep + ticks(fault.atSeconds);
       return { source: 'pump', lane: fault.lane - 1, at: closeAt - ticks(fault.warningSeconds),
@@ -131,6 +137,19 @@ export class Garden {
 
   get nextThreat() {
     return this.threats.find(({ at }) => at > this.now);
+  }
+
+  get remainingEnemies() { return this.spawns.length - this.spawned + this.enemies.length; }
+
+  columnAt(lane: number, col: number) {
+    return this.columns.find((column) => column.hp > 0 && column.lane === lane && column.col === col);
+  }
+
+  skillStatus() {
+    if (!this.content.adventure || this.result || this.now < this.prep) return 'Sẵn sàng khi vào trận.';
+    if (this.skillReady > this.now) return `Hồi sau ${Math.ceil((this.skillReady - this.now) / HZ)} giây.`;
+    if (![...this.placementReady.values()].some((ready) => ready > this.now)) return 'Chưa có thẻ đang hồi.';
+    return '';
   }
 
   get keeper() {
@@ -285,6 +304,7 @@ export class Garden {
   check(command: Command) {
     if (this.result) return 'Không thể thao tác lúc này.';
     if (command.kind === 'collect') return '';
+    if (command.kind === 'keeper-skill') return this.skillStatus();
     if (!Number.isInteger(command.lane) || command.lane < 0 || command.lane >= LANES) return 'Không thể thao tác lúc này.';
     if (command.kind === 'water') {
       if (!this.content.level.waterEnabled) return 'Sân Mưa chưa dùng van.';
@@ -297,6 +317,7 @@ export class Garden {
     const existing = this.plants.find((plant) => plant.lane === command.lane && plant.col === command.col);
     if (command.kind === 'remove') return existing ? '' : 'Ô này chưa có cây.';
     if (existing) return 'Ô này đã có cây.';
+    if (this.columnAt(command.lane, command.col)) return 'Cột Gốm đang chắn ô này.';
     if (this.content.level.puzzle && this.placements >= this.content.level.puzzle.maxPlacements) return 'Đã dùng hết lượt trồng.';
     if (this.enemies.some((enemy) => this.targetable(enemy) && enemy.lane === command.lane && Math.abs(enemy.x - (command.col + 0.5)) <= 0.5)) return 'Địch đang chiếm ô.';
     return this.cardStatus(command.card);
@@ -311,6 +332,16 @@ export class Garden {
     if (this.feedback) return;
     if (command.kind === 'collect') {
       this.collect(command.id);
+      return;
+    }
+    if (command.kind === 'keeper-skill') {
+      for (const [id, ready] of this.placementReady) {
+        if (ready > this.now) this.placementReady.set(id, Math.max(this.now, ready - ticks(3)));
+      }
+      this.skillReady = this.now + ticks(42);
+      for (let lane = 0; lane < LANES; lane++) this.effect('skill-flare', lane, 0.8 + lane * 1.7);
+      this.effect('keeper-skill', -1, 0);
+      this.feedback = 'Nhịp Ươm đã giảm 3 giây hồi thẻ.';
       return;
     }
     if (command.kind === 'water') {
@@ -395,7 +426,7 @@ export class Garden {
   }
 
   private spawn(spec: Hostile, lane: number, x: number) {
-    this.enemies.push({ id: this.nextEnemyId++, spec, lane, x, hp: spec.hp,
+    this.enemies.push({ id: this.nextEnemyId++, spec, lane, x, hp: spec.hp, armor: spec.armor,
       spawnedAt: this.now, rootedUntil: 0, biteAt: 0, acted: -HZ, hurt: -HZ, healed: -HZ, braced: -HZ,
       insulated: -HZ, stunnedUntil: 0, gait: 0, moving: false });
   }
@@ -411,7 +442,33 @@ export class Garden {
       .sort((a, b) => Math.abs(a.x - enemy.x) - Math.abs(b.x - enemy.x) || a.id - b.id).slice(0, max);
   }
 
+  private drill(enemy: Enemy) {
+    const { now } = this;
+    const interrupted = enemy.stunnedUntil > now || enemy.rootedUntil > now;
+    const active = enemy.special;
+    if (active?.kind === 'drill') {
+      const revealed = Boolean(this.lampAt(enemy.lane, enemy.x) || this.lampAt(enemy.lane, active.x));
+      if (!interrupted && !revealed && now < active.end) return true;
+      if (!interrupted && !revealed) {
+        enemy.x = this.columnAt(enemy.lane, Math.floor(active.x)) ? enemy.x : this.landing(enemy.lane, active.x);
+      }
+      enemy.previousX = enemy.x;
+      enemy.special = undefined;
+      enemy.surfaced = now;
+      this.effect('burrow-up', enemy.lane, enemy.x);
+      return true;
+    }
+    if (enemy.usedSpecial || interrupted || enemy.biteWindup) return false;
+    const front = this.plants.filter((plant) => plant.lane === enemy.lane && plant.hp > 0 && plant.x <= enemy.x)
+      .sort((a, b) => b.x - a.x)[0];
+    if (!front || front.col === 0 || enemy.x - front.x > 1.35) return false;
+    enemy.usedSpecial = true;
+    enemy.special = { kind: 'drill', start: now, end: now + ticks(1.2), x: front.x - 1 };
+    return true;
+  }
+
   private enemyAbility(enemy: Enemy) {
+    if (enemy.spec.id === 'borer' && enemy.hp > 0) return this.drill(enemy);
     const spec = enemy.spec;
     if (!spec.ability || enemy.hp <= 0) return false;
     const { now } = this;
@@ -538,7 +595,9 @@ export class Garden {
     enemy.x = Math.min(enemy.x, blocker.x + 0.42);
     if (enemy.biteAt > this.now) return;
     if (enemy.biteWindup?.target !== blocker) {
-      enemy.biteWindup = { at: this.now, fires: this.now + (enemy.spec.id === 'glass-koi' ? ticks(enemy.spec.ability.biteTellSeconds) : 6), target: blocker };
+      const tell = enemy.spec.id === 'glass-koi' ? ticks(enemy.spec.ability.biteTellSeconds)
+        : enemy.spec.id === 'ceramic' ? 14 : enemy.spec.id === 'borer' ? 11 : 6;
+      enemy.biteWindup = { at: this.now, fires: this.now + tell, target: blocker };
       return;
     }
     if (enemy.biteWindup.fires > this.now) return;
@@ -572,6 +631,14 @@ export class Garden {
       target.braced = this.now;
       target.foldedUntil = this.now + ticks(target.spec.ability.foldedSeconds);
       this.effect('parasol-block', target.lane, target.x);
+    }
+    if (target.armor) {
+      const blocked = Math.min(target.armor, amount);
+      target.armor -= blocked;
+      target.braced = this.now;
+      this.effect(target.armor === 0 ? 'shell-break' : 'shield-chip', target.lane, target.x);
+      amount -= blocked;
+      if (amount === 0) return;
     }
     if (amount >= target.hp) {
       if ((kind === 'lob' || kind === 'shock') && target.x > 2 && this.activeFog[target.lane] && this.lampAt(target.lane, target.x)) this.fogKill = true;
@@ -627,7 +694,8 @@ export class Garden {
       && (card.id !== 'orchid' || enemy.spec.id !== 'raincoat'))
       .sort((a, b) => a.x - b.x || a.id - b.id);
     const target = card.id === 'fern' ? targets.find((unit) =>
-      unit.hp > this.shots.reduce((reserved, shot) => reserved + (shot.target === unit ? shot.damage : 0), 0))
+      unit.hp + (unit.armor ?? 0) > this.shots.reduce((reserved, shot) =>
+        reserved + (shot.target === unit && !(shot.cover && shot.cover.hp > 0) ? shot.damage : 0), 0))
       : targets[0];
     if (!target || target.x - x > card.rangeTiles) {
       plant.windup = undefined;
@@ -650,7 +718,9 @@ export class Garden {
     plant.windup = undefined;
     plant.acted = this.now;
     if (card.id === 'fern') {
-      this.shots.push({ at: this.now + ticks(card.flightSeconds), from: x, fired: this.now, target, damage: card.damage, rank: card.rank });
+      const cover = this.columns.filter((column) => column.hp > 0 && column.lane === lane && column.col + .5 > x
+        && column.col + .5 < target.x).sort((a, b) => a.col - b.col)[0];
+      this.shots.push({ at: this.now + ticks(card.flightSeconds), from: x, fired: this.now, target, damage: card.damage, rank: card.rank, cover });
       this.effect('fern', lane, x);
     } else if (card.id === 'bramble') {
       this.damage(target, card.damage * (target.spec.id === 'porter' ? 0.45 : 1), 'frontal');
@@ -702,7 +772,11 @@ export class Garden {
     for (const plant of this.plants) this.act(plant);
     while (this.shots[0]?.at <= this.now) {
       const shot = this.shots.shift();
-      if (shot && this.enemies.includes(shot.target)) this.damage(shot.target, shot.damage, 'lob');
+      if (shot?.cover && shot.cover.hp > 0) {
+        shot.cover.hp--;
+        this.effect('column-hit', shot.cover.lane, shot.cover.col + .5, undefined, shot.cover.hp);
+        this.effect('shield-chip', -1, 0);
+      } else if (shot && this.enemies.includes(shot.target)) this.damage(shot.target, shot.damage, 'lob');
     }
     for (let i = 0; i < this.plants.length;) {
       if (this.plants[i].hp <= 0) {

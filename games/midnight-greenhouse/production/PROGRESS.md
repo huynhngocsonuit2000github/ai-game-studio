@@ -105,3 +105,23 @@ Trusted main refreshed to `abd774a7da958504197ccd5b895cb8d0eb7a0f2d` after PR #4
 The Producer requested a more consistent interface and additional challenge. The trajectory lab now uses the campaign notebook and expands the illustrated board to fill the available landscape viewport. Four grouped sets cover the original four labs and twelve new quadratic, cubic, trigonometric and mixed trials. The candidate contains 109 new target positions, including a three-phase boss, with the existing progress key and unchanged campaign unlock. [Feature brief](../design/graph-shots/FEATURE.md#gh-graph-02--giao-diện-và-thử-thách-nâng-cao) · [QA](../reports/QA_REPORT.md#gh-graph-02)
 
 Producer playtest and manual merge are pending. After merge, verify the live marker and play an advanced trial on the deployed build.
+
+## GH-ADVENTURE-01 · ADV-10 import checkpoint
+
+GitHub main and the pack's pinned base both resolve to `e9d6a1f4163eb1c0e74bd6eebc9fdc3d51b127d6` (PR #44). Scope is limited to `games/midnight-greenhouse/`. The registry describes the existing game as a public development preview. Its nine campaign levels, Puzzle, Graph Shots and Nursery ranks 1–3 remain in scope for regression.
+
+The supplied `midnight-greenhouse-adventure-v1` ZIP is 11,767 bytes with SHA-256 `ca5c472970c83b751dbceb5bd5ed41c3b4e984960bd831396303d0d0835ddde7`. The separate prompt matched the ZIP note byte for byte. The three payload file sizes and digests matched. ZIP member types, paths and checkout collision checks passed for zero replacements. The V5.1 import validator rejects non-null `publicationApproval.evidence` with status `pending`; its destination check also rejects the `features/` root. Import and ADV-10 implementation are blocked. [QA evidence](../reports/QA_REPORT.md#gh-adventure-01)
+
+A proposed `midnight-greenhouse-adventure-v2` stages successfully with a local diagnostic fixture. Its SHA-256 is `a45b303808580eaf6c448399cfb8ed03712afb083fdd1a0a09f20d0cad0712a4`. The proposal keeps all three payload bodies byte-identical, moves their destinations to `design/greenhouse-expedition/{ASSET_MANIFEST.csv,CONTENT.json,FEATURE.md}`, updates the handoff references and uses null evidence for pending publication. Producer approval for that exact archive and destinations is pending. The uploaded ZIP, proposed ZIP and diagnostic fixtures remain outside Git.
+
+Resume on `midnight-greenhouse/greenhouse-expedition` after approval of the revised import. Reconcile main with the recorded base, stage at the pinned base in a clean checkout using the actual authorization, inspect the staged files and use the same draft PR for the E01–E02 implementation. Technical G2 and Producer playtest approval for the exact slice are pending before ADV-20. G4, manual merge and live gameplay verification remain separate decisions.
+
+## GH-ADVENTURE-01 · ADV-10 candidate
+
+The Producer approved pack `midnight-greenhouse-adventure-v2` on 2 December 2026 ICT. The unmodified v2 bytes (SHA-256 `a45b303808580eaf6c448399cfb8ed03712afb083fdd1a0a09f20d0cad0712a4`) passed the trusted import at main `e9d6a1f4163eb1c0e74bd6eebc9fdc3d51b127d6`. The three installed files are additive under `design/greenhouse-expedition/` and match their manifest digests. [GH-D08](DECISIONS.md#gh-d08--gh-adventure-01-v2)
+
+ADV-10 ships the E01–E02 slice in the private build. After Sân Mưa, the player opens Phiêu lưu, configures six cards, and uses Gác Mầm’s Nhịp Ươm. Fresh progression awards 30 Mảnh Mầm and 26 XP, two recipes and an additional 4 Mảnh Mầm for finishing E02 with all Hạt Tim. The E01 recipe lends a rank-three Dương Xỉ in adventure battles. Adventure uses its own save key and the Ấn Tiến Hóa tab. Crafting, purchasable evolutions and the remaining Keepers belong to ADV-20.
+
+The technical G2 candidate is `1947b535731da491581fa00e8c476afada2c6bca`. The privately assembled game tree and the independent rebuild of that commit match byte for byte. The production build omits the adventure entry and room data. [Technical G2 evidence](../reports/QA_REPORT.md#gh-adventure-01-adv-10-candidate) · [Draft PR #45](https://github.com/huynhngocsonuit2000github/ai-game-studio/pull/45)
+
+Technical G2 passed for this slice. Producer G2 playtest and acceptance of that exact runtime are pending. Continue ADV-20 on `midnight-greenhouse/greenhouse-expedition` and PR #45 after the recorded decision. ADV-30, G4, manual merge and post-merge live smoke keep their original prerequisites.
