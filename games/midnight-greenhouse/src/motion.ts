@@ -196,6 +196,10 @@ export function enemyPose(enemy: Enemy, game: Garden): Pose {
   const id = enemy.spec.id;
   const acted = now - enemy.acted;
   const hurt = now - enemy.hurt;
+  if (enemy.special?.kind === 'drill') return animation('drill', now - enemy.special.start);
+  if (id === 'borer' && enemy.surfaced !== undefined && now - enemy.surfaced < 14) {
+    return animation('surface', now - enemy.surfaced);
+  }
   if (moonwaterUnits.has(id)) {
     const special = enemy.special;
     if (special) {

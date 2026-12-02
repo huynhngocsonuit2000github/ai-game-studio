@@ -1,5 +1,5 @@
-import { cardDescription, cardStats, COLUMNS, HZ, LANES, levels, originalCards, originals, puzzles, rankedCard, roles } from './content.js';
-import type { Campaign, CardId, Content, GameData, LevelId, PuzzleId, Rank, ScenarioId } from './content.js';
+import { adventureIds, cardDescription, cardStats, COLUMNS, HZ, LANES, levels, originalCards, originals, puzzles, rankedCard, roles } from './content.js';
+import type { AdventureId, Campaign, CardId, Content, GameData, LevelId, PuzzleId, Rank, ScenarioId } from './content.js';
 import { Garden } from './simulation.js';
 import type { Command, Cue } from './simulation.js';
 import { loadArena, Painter } from './renderer.js';
@@ -11,6 +11,8 @@ import { GraphView, graphCards } from './graph-view.js';
 import { GraphProgress } from './graph-progress.js';
 import { graphTrials } from './graph-puzzles.js';
 import type { GraphGroup, GraphId } from './graph-puzzles.js';
+import { AdventureSave } from './adventure-save.js';
+import type { AdventureRooms, Receipt } from './adventure-save.js';
 
 const app = document.querySelector<HTMLElement>('#app')!;
 const dialog = document.querySelector<HTMLDialogElement>('#dialog')!;
@@ -23,6 +25,13 @@ const renderText = (node: HTMLElement, value: string) => { if (node.textContent 
 const save = new Save();
 const sound = new Sound(save.settings);
 const graphProgress = new GraphProgress();
+const adventurePreview = Boolean(document.querySelector('meta[name="greenhouse-adventure-preview"]'));
+let adventure: AdventureSave | undefined;
+const adventureTips: Record<AdventureId, string> = {
+  'exp-courtyard': 'Cột Gốm chặn đạn Dương Xỉ. Đặt cây ở phía ngoài cột hoặc dùng Lan Sét vì tia điện không bị cột chặn.',
+  'exp-burrow': 'Bọ đánh dấu ô trồi sau hàng cây đầu tiên. Gai Cuộn hoặc Đèn Đom Đóm có thể buộc nó trồi tại chỗ.',
+};
+const recipeNames = { 'fern-recipe': 'Công thức Dương Xỉ Nảy', 'mirrorbud-recipe': 'Công thức Nụ Gương' };
 let graphView: GraphView | undefined;
 let graphGroup: GraphGroup = 'basics';
 const stages = {
@@ -46,17 +55,19 @@ const stages = {
   'glass-koi': { beat: 'Cá Kính lặng xuống', description: 'Đón Cá Kính ở luống 3 và giữ các điểm nó có thể trồi lên.', tip: 'Trải cây chắn ở các luống kế bên. Cá Kính đổi luống theo dấu mặt nước.' },
 } satisfies Record<LevelId, { beat: string; description: string; tip: string }>;
 
-let view: 'title' | 'map' | 'prep' | 'puzzles' | 'graph' | 'play' | 'ending' = 'title';
+let view: 'title' | 'map' | 'adventure' | 'prep' | 'puzzles' | 'graph' | 'play' | 'ending' = 'title';
 let nurseryData: Omit<GameData, 'campaign'>;
 let nurseryCard: CardId = 'fern';
 let nurseryBack: (() => void) | undefined;
 let nurseryPending = false;
+let nurseryTab: 'ranks' | 'seals' = 'ranks';
 let lastNurseryPointer = -Infinity;
 let chosenDeck: CardId[] = [];
-const savedDecks = new Map<LevelId, CardId[]>();
-let prepId: LevelId;
-const deckOrder = () => content.level.zone ? content.cards.map(({ id }) => id) : originalCards;
+const savedDecks = new Map<LevelId | AdventureId, CardId[]>();
+let prepId: LevelId | AdventureId;
+const deckOrder = () => content.level.zone || content.adventure ? content.cards.map(({ id }) => id) : originalCards;
 const format = new Intl.NumberFormat('vi', { maximumFractionDigits: 2 });
+const isAdventure = (id: ScenarioId): id is AdventureId => (adventureIds as readonly string[]).includes(id);
 const isCampaign = (id: ScenarioId): id is LevelId => (levels as readonly string[]).includes(id);
 let campaign: Campaign;
 let content: Content;
@@ -186,6 +197,67 @@ function leaveBoard() {
   sound.setPaused(false);
 }
 
+function adventureLink(id: string) {
+  return adventure ? `<button id="${id}" class="secondary" ${save.puzzlesUnlocked ? '' : 'aria-disabled="true" aria-describedby="' + id + '-lock"'}>Phiêu lưu</button>
+    ${save.puzzlesUnlocked ? '' : `<small id="${id}-lock" class="adventure-lock">Hoàn thành Sân Mưa để mở.</small>`}` : '';
+}
+
+function bindAdventureLink(id: string) {
+  const button = byId(id);
+  if (button) button.onclick = adventureMap;
+}
+
+function adventureMap() {
+  if (!adventure || !save.puzzlesUnlocked) return;
+  closeDialog();
+  leaveBoard();
+  view = 'adventure';
+  adventure.refresh();
+  const store = adventure;
+  app.innerHTML = `<section class="map adventure-map">
+    <header class="map-header"><div><h1 tabindex="-1">Biên Niên Nhà Kính</h1>
+      <div class="actions"><button id="exp-back" class="secondary">Bản đồ</button>
+        <button id="exp-nursery" class="secondary">Xưởng Ươm</button></div></div></header>
+    <div class="adventure-ledger"><strong>${store.shards} Mảnh Mầm</strong>
+      <span>Gác Mầm · Bậc ${store.xp >= 25 ? 2 : 1} · ${store.xp} XP</span></div>
+    <p role="status">${store.issue}</p>
+    <div class="stage-list">${adventureIds.map((id, index) => {
+      const { level, arena, reward } = store.rooms[id];
+      const unlocked = store.unlocked(id);
+      const record = store.record(id);
+      return `<article class="stage ${unlocked ? 'playable' : 'locked'}">
+        <img src="./art/${arena.cardAsset ?? arena.boardAsset}" alt="">
+        <h2>${level.title}</h2><p>${adventureTips[id]}</p>
+        <p>${record ? `Kỷ lục ${clock(Math.round(record.ticks / HZ))} · ${record.core}/3 Hạt Tim`
+          : `Thưởng lần đầu · ${reward.shards} Mảnh Mầm · ${reward.xp} XP`}</p>
+        ${unlocked ? `<button data-exp-room="${id}" class="primary">${record ? 'Chơi lại' : 'Chọn bộ thẻ'}<span class="visually-hidden"> ${level.title}</span></button>`
+          : `<p>Hoàn thành ${store.rooms[adventureIds[index - 1]].level.title} để mở.</p>`}
+      </article>`;
+    }).join('')}</div>
+  </section>`;
+  byId('exp-back').onclick = map;
+  byId('exp-nursery').onclick = () => openNursery(() => { closeDialog(); adventureMap(); byId('exp-nursery').focus(); }, 'seals');
+  for (const button of app.querySelectorAll<HTMLButtonElement>('[data-exp-room]')) {
+    button.onclick = () => enterAdventure(button.dataset.expRoom as AdventureId);
+  }
+  head();
+}
+
+function enterAdventure(id: AdventureId) {
+  if (busy || !adventure || !save.puzzlesUnlocked) return;
+  adventure.refresh();
+  if (!adventure.unlocked(id)) return;
+  closeDialog();
+  prepId = id;
+  chosenDeck = savedDecks.get(id) ?? [...adventure.rooms[id].level.suggestedDeck!];
+  prep();
+}
+
+function battleMap() {
+  if (content.adventure) adventureMap();
+  else map();
+}
+
 function title() {
   leaveBoard();
   view = 'title';
@@ -198,7 +270,7 @@ function title() {
       <div class="actions"><button id="choose-stage" class="secondary">Chọn màn</button>
         <button id="title-puzzles" class="secondary">Giải Đố</button>
         <button id="title-nursery" class="secondary">Xưởng Ươm</button>
-        <button id="title-guide" class="secondary">Sổ tay</button></div>
+        <button id="title-guide" class="secondary">Sổ tay</button>${adventureLink('title-exp')}</div>
     </div></section>`;
   byId('enter').onclick = () => {
     const next = levels.find((id) => save.unlocked(id) && !save.record(id) && !save.legacy(id));
@@ -209,6 +281,7 @@ function title() {
   byId('title-puzzles').onclick = puzzleMap;
   byId('title-nursery').onclick = () => openNursery(() => closeDialog());
   byId('title-guide').onclick = () => showGuide();
+  bindAdventureLink('title-exp');
   head();
 }
 
@@ -217,7 +290,7 @@ function map() {
   view = 'map';
   app.innerHTML = `<section class="map"><header class="map-header">
     <div><h1 tabindex="-1">Bản đồ nhà kính</h1><div class="actions"><button id="map-guide" class="secondary">Sổ tay</button>
-    <button id="map-puzzles" class="secondary">Giải Đố</button><button id="map-nursery" class="secondary">Xưởng Ươm</button></div></div>
+    <button id="map-puzzles" class="secondary">Giải Đố</button><button id="map-nursery" class="secondary">Xưởng Ươm</button>${adventureLink('map-exp')}</div></div>
   </header>${['Nhà Kính', 'Vườn Đom Đóm', 'Mương Trăng'].map((zone, chapter) => `<h2 class="chapter">${zone}</h2>
     <div class="stage-list">${levels.slice(chapter * 3, chapter * 3 + 3).map((id, offset) => {
       const index = chapter * 3 + offset;
@@ -246,6 +319,7 @@ function map() {
   byId('map-nursery').onclick = () => openNursery(() => closeDialog());
   byId('map-puzzles').onclick = puzzleMap;
   byId('map-guide').onclick = () => showGuide();
+  bindAdventureLink('map-exp');
   head();
 }
 
@@ -254,10 +328,11 @@ function effectiveCard(id: CardId, rank: Rank = save.rank(id)) {
   return rankedCard(base, rank, nurseryData.nursery);
 }
 
-function openNursery(back: () => void) {
+function openNursery(back: () => void, tab: typeof nurseryTab = 'ranks') {
   if (nurseryPending || (garden && !garden.result)) return;
   save.refreshNursery();
   nurseryBack = back;
+  nurseryTab = tab;
   renderNursery();
 }
 
@@ -268,7 +343,47 @@ function closeNursery() {
   back();
 }
 
+function nurseryTabs() {
+  return adventure ? `<nav class="actions nursery-tabs" aria-label="Mục Xưởng Ươm">
+    <button id="nursery-ranks" class="secondary" aria-pressed="${nurseryTab === 'ranks'}">Bậc 1–3</button>
+    <button id="nursery-seals" class="secondary" aria-pressed="${nurseryTab === 'seals'}">Ấn Tiến Hóa</button></nav>` : '';
+}
+
+function bindNurseryTabs() {
+  if (!adventure) return;
+  for (const tab of ['ranks', 'seals'] as const) byId('nursery-' + tab).onclick = () => {
+    if (nurseryPending || tab === nurseryTab) return;
+    nurseryTab = tab;
+    renderNursery('', '#nursery-' + tab);
+  };
+}
+
+function renderSeals(focus?: string) {
+  if (!adventure) return;
+  adventure.refresh();
+  const first = adventure.record('exp-courtyard'), second = adventure.record('exp-burrow');
+  const before = effectiveCard('fern');
+  const loan = effectiveCard('fern', 3);
+  openDialog('Xưởng Ươm', `<div class="nursery">${nurseryTabs()}<strong class="balance">${adventure.shards} Mảnh Mầm</strong>
+    <div class="adventure-recipes">
+      <section class="nursery-detail"><h3>Dương Xỉ Nảy</h3>
+        <p>${first ? 'Đã nhận công thức · Mượn Bậc 3 trong Phiêu lưu.' : 'Nhận công thức khi thắng Sân Gạch Nứt.'}</p>
+        <p>${cardStats(before)['Sát thương']} → ${cardStats(loan)['Sát thương']} sát thương ở Bậc 3. Khoản mượn chỉ áp dụng trong Phiêu lưu.</p>
+        <p>Hai nhánh tiến hóa · 20 Mảnh Mầm · Mở trong chương tiếp theo.</p></section>
+      <section class="nursery-detail"><h3>Nụ Gương</h3>
+        <p>${second ? 'Đã nhận công thức.' : 'Nhận công thức khi thắng Luống Bị Khoan.'}</p>
+        <p>18 Mảnh Mầm · Chế tạo trong chương tiếp theo.</p></section>
+    </div>
+    <p id="nursery-seals-status" role="status">${adventure.issue}</p>
+    <button id="nursery-back" class="secondary">Quay lại</button></div>`, () => {
+    bindNurseryTabs();
+    byId('nursery-back').onclick = closeNursery;
+    if (focus) dialog.querySelector<HTMLElement>(focus)?.focus();
+  }, true);
+}
+
 function renderNursery(message = '', focus?: string) {
+  if (nurseryTab === 'seals' && adventure) { renderSeals(focus); return; }
   const card = effectiveCard(nurseryCard);
   const rank = card.rank ?? 1;
   const next = rank < 3 ? (rank + 1) as 2 | 3 : undefined;
@@ -279,7 +394,7 @@ function renderNursery(message = '', focus?: string) {
   const after = next ? cardStats(effectiveCard(card.id, next)) : current;
   const reason = save.ledgerIssue || (!unlocked ? 'Chưa mở cây.' : !next ? 'Đã tối đa.'
     : save.balance < cost ? 'Chưa đủ Hạt Ươm.' : '');
-  openDialog('Xưởng Ươm', `<div class="nursery"><strong class="balance">${save.balance} Hạt Ươm</strong>
+  openDialog('Xưởng Ươm', `<div class="nursery">${nurseryTabs()}<strong class="balance">${save.balance} Hạt Ươm</strong>
     <div class="nursery-layout"><div class="nursery-grid" aria-label="Cây trong xưởng">${nurseryData.plants.map(({ id, label }) =>
       `<button class="seed-option" data-nursery-card="${id}" aria-pressed="${id === card.id}">
         <img src="./art/${nurseryData.portraits[id].asset}" alt="" loading="lazy">
@@ -292,6 +407,7 @@ function renderNursery(message = '', focus?: string) {
       <p id="nursery-status" role="status" class="${message.startsWith('Đã nâng') ? 'rank-success' : ''}">${message || reason || storageMessage()}</p>
     </section></div><button id="nursery-back" class="secondary">Quay lại</button></div>`, () => {
     byId('nursery-back').onclick = closeNursery;
+    bindNurseryTabs();
     for (const button of dialog.querySelectorAll<HTMLButtonElement>('[data-nursery-card]')) {
       button.onclick = () => {
         nurseryCard = button.dataset.nurseryCard as CardId;
@@ -380,22 +496,30 @@ function enterStage(id: LevelId) {
 function prep() {
   leaveBoard();
   view = 'prep';
-  const { level, arena, cards, hostiles } = campaign[prepId];
-  const available = cards.filter(({ id }) => save.cardUnlocked(id) || id === level.loanCardId);
+  const expedition = isAdventure(prepId) ? adventure!.rooms[prepId] : undefined;
+  const stage = expedition ?? campaign[prepId as LevelId];
+  const { level, arena, cards, hostiles } = stage;
+  const available = cards.filter(({ id }) => save.cardUnlocked(id) || id === level.loanCardId
+    || (expedition && originalCards.some((card) => card === id)));
+  const tip = expedition ? adventureTips[prepId as AdventureId] : stages[prepId as LevelId].tip;
   const threats = hostiles.filter(({ id }) => level.waves.some(({ groups }) => groups.some((group) => group.enemy === id)));
   app.innerHTML = `<section class="map prep"><header class="map-header"><div><h1 tabindex="-1">${level.title}</h1>
-    <div class="actions"><button id="prep-back" class="secondary">Bản đồ</button><button id="prep-nursery" class="secondary">Xưởng Ươm</button></div></div></header>
-    <img class="prep-board" src="./art/${arena.cardAsset}" alt="">
-    <p>${stages[prepId].tip}</p>
-    <p>★ Thắng · ★ Còn hai Hạt Tim · ★ ${level.zone === 'grove' ? 'Dùng Đèn để hỗ trợ hạ địch trong sương' : 'Bảo vệ một cây khi ngập 6 giây hoặc nối sét qua luống'}</p>
-    <details><summary>Địch sắp gặp</summary><ul>${threats.map((enemy) => `<li>${enemy.label} · ${enemy.hp} HP · ${enemy.biteDamage} sát thương</li>`).join('')}</ul></details>
+    <div class="actions"><button id="prep-back" class="secondary">${expedition ? 'Phiêu lưu' : 'Bản đồ'}</button><button id="prep-nursery" class="secondary">Xưởng Ươm</button></div></div></header>
+    <img class="prep-board" src="./art/${arena.cardAsset ?? arena.boardAsset}" alt="">
+    <p>${tip}</p>
+    ${expedition ? `<p>Giữ ít nhất một Hạt Tim và dọn hết quân địch qua ${level.waves.length} đợt.</p>
+      <label class="keeper-select">Người Gác <select id="exp-keeper"><option value="sprout">Gác Mầm</option></select></label>
+      <p>Nhịp Ươm giảm 3 giây cho các thẻ đang hồi. Hồi kỹ năng 42 giây.</p>
+      ${level.id === 'exp-burrow' ? '<p>Thử thách · Thắng với 3 Hạt Tim để nhận thêm 4 Mảnh Mầm.</p>' : ''}` : `<p>★ Thắng · ★ Còn hai Hạt Tim · ★ ${level.zone === 'grove' ? 'Dùng Đèn để hỗ trợ hạ địch trong sương' : 'Bảo vệ một cây khi ngập 6 giây hoặc nối sét qua luống'}</p>`}
+    <details><summary>Địch sắp gặp</summary><ul>${threats.map((enemy) => `<li>${enemy.label} · ${enemy.hp} HP${enemy.armor ? ' + ' + enemy.armor + ' giáp' : ''}${expedition ? ' · ' + level.waves.flatMap((wave) => wave.groups).filter((group) => group.enemy === enemy.id).reduce((count, group) => count + group.count, 0) + ' con' : ''} · ${enemy.biteDamage} sát thương</li>`).join('')}</ul></details>
     <h2>Bộ thẻ <span id="deck-count"></span></h2>
     <div class="nursery-grid">${available.map(({ id }) => {
       const loan = !save.cardUnlocked(id);
-      const card = effectiveCard(id, loan ? 1 : save.rank(id));
-      return `<button class="seed-option" data-prep-card="${id}" aria-pressed="false" title="${cardDescription(card, campaign[prepId])}">
+      const recipeLoan = Boolean(expedition && id === 'fern' && adventure?.record('exp-courtyard') && save.rank(id) < 3);
+      const card = effectiveCard(id, recipeLoan ? 3 : loan ? 1 : save.rank(id));
+      return `<button class="seed-option" data-prep-card="${id}" aria-pressed="false" title="${cardDescription(card, stage)}">
         <img src="./art/${nurseryData.portraits[id].asset}" alt="" loading="lazy">
-        <strong>${card.label}</strong><small>${loan ? 'Mượn · ' : ''}Bậc ${card.rank} · ${card.cost} Ánh Hạt</small>
+        <strong>${card.label}</strong><small>${loan || recipeLoan ? 'Mượn · ' : ''}Bậc ${card.rank} · ${card.cost} Ánh Hạt</small>
         <small>${Object.entries(cardStats(card)).map(([label, n]) => label + ' ' + format.format(n)).join(' · ')}</small></button>`;
     }).join('')}</div>
     <p id="deck-status" role="status"></p>
@@ -408,12 +532,17 @@ function prep() {
     byId<HTMLButtonElement>('start-deck').disabled = chosenDeck.length !== 6;
     for (const button of buttons) button.setAttribute('aria-pressed', String(chosenDeck.includes(button.dataset.prepCard as CardId)));
   };
-  byId('prep-back').onclick = map;
-  byId('prep-nursery').onclick = () => openNursery(() => { closeDialog(); prep(); byId('prep-nursery').focus(); });
+  byId('prep-back').onclick = expedition ? adventureMap : map;
+  byId('prep-nursery').onclick = () => openNursery(() => { closeDialog(); prep(); byId('prep-nursery').focus(); }, expedition ? 'seals' : 'ranks');
   byId('suggested-deck').onclick = () => { chosenDeck = [...level.suggestedDeck!]; sync(); };
   byId('start-deck').onclick = () => {
     if (chosenDeck.length !== 6) return;
-    content = { ...campaign[prepId], cards: chosenDeck.map((id) => cards.find((card) => card.id === id)!) };
+    content = { ...stage, cards: chosenDeck.map((id) => cards.find((card) => card.id === id)!) };
+    if (expedition) {
+      const keeper = byId<HTMLSelectElement>('exp-keeper').value;
+      if (keeper !== 'sprout') return;
+      content = { ...content, adventure: { ...expedition.adventure!, keeper } };
+    }
     void start();
   };
   for (const button of buttons) button.onclick = () => {
@@ -490,10 +619,10 @@ function pauseMenu() {
 }
 
 function confirmExit() {
-  if (!garden || garden.result) { closeDialog(); map(); return; }
+  if (!garden || garden.result) { closeDialog(); battleMap(); return; }
   openDialog('Rời ca trực?', '<p>Lần chơi hiện tại sẽ kết thúc.</p><div class="actions"><button id="stay" class="primary">Tiếp tục ca trực</button><button id="leave" class="secondary">Về bản đồ</button></div>', () => {
     byId('stay').onclick = resume;
-    byId('leave').onclick = () => { closeDialog(); map(); };
+    byId('leave').onclick = () => { closeDialog(); battleMap(); };
   });
 }
 
@@ -610,10 +739,12 @@ async function start() {
     selectedTile = null;
     lastFeedback = '';
     save.refreshNursery();
+    adventure?.refresh();
     garden = new Garden({ ...content, cards: content.cards.map((card) => rankedCard(card,
-      content.level.puzzle || !save.cardUnlocked(card.id) ? 1 : save.rank(card.id), nurseryData.nursery)) });
+      content.adventure && card.id === 'fern' && adventure?.record('exp-courtyard') ? 3
+        : content.level.puzzle || !save.cardUnlocked(card.id) ? 1 : save.rank(card.id), nurseryData.nursery)) });
     const { id, title, puzzle } = content.level;
-    activeTip = isCampaign(id) && !save.record(id) && !introduced.has(id) ? stages[id].tip : '';
+    activeTip = isAdventure(id) && !introduced.has(id) ? adventureTips[id] : isCampaign(id) && !save.record(id) && !introduced.has(id) ? stages[id].tip : '';
     tutorialStep = id === 'raincourt' && activeTip ? 'plant' : 'done';
     introduced.add(id);
     collectedAt = -Infinity;
@@ -622,7 +753,7 @@ async function start() {
     lastResultFrame = 0;
     app.innerHTML = `<section class="game" data-arena="${id}" aria-label="${title}">
       <header class="game-header"><h1 tabindex="-1">${title}</h1>
-      <div class="badges"><button id="compact-help" class="plain">Sổ tay</button><div id="core" class="badge">${icon('heart')} Hạt Tim <strong></strong></div>
+      <div class="badges">${content.adventure ? '<button id="keeper-skill" class="secondary" aria-keyshortcuts="K" aria-describedby="keeper-skill-state">Nhịp Ươm <small id="keeper-skill-state"></small></button>' : ''}<button id="compact-help" class="plain">Sổ tay</button><div id="core" class="badge">${icon('heart')} Hạt Tim <strong></strong></div>
       <div id="time" class="badge"></div>
       <button id="fullscreen" class="secondary" type="button" aria-pressed="false">Toàn màn hình</button></div>
       <p id="fullscreen-status" role="status"></p></header>
@@ -646,7 +777,7 @@ async function start() {
       </aside><div class="board-column">
         <div id="board" class="board">${boardMarkup()}</div>
         <div id="threat" class="threat">${icon('flag')}
-          <div><strong id="wave"></strong><span id="next-threat"></span></div><progress id="wave-progress" aria-label="Tiến độ đợt"></progress>
+          <div><strong id="wave"></strong><span id="next-threat"></span>${content.adventure ? '<span id="exp-remaining"></span>' : ''}</div><progress id="wave-progress" aria-label="Tiến độ đợt"></progress>
         </div>
         ${puzzle ? '<p id="puzzle-rule" class="terrain-status"></p>' : ''}
         ${content.level.zone ? '<p id="terrain-status" class="terrain-status"></p>' : ''}
@@ -696,6 +827,7 @@ async function start() {
     byId('remove').onclick = () => select('remove');
     byId('pause').onclick = pauseMenu;
     byId('collect').onclick = () => garden?.queue({ kind: 'collect' });
+    if (content.adventure) byId('keeper-skill').onclick = () => garden?.queue({ kind: 'keeper-skill' });
     const cardGuide = () => showGuide(selection && selection !== 'remove' ? selection : undefined);
     byId('help').onclick = cardGuide;
     byId('compact-help').onclick = cardGuide;
@@ -773,6 +905,15 @@ function updateHud(game: Garden) {
     : next ? `Luống ${next.lane + 1} · ${next.count} ${next.spec.label} sau ${seconds(next.at - game.now)} giây` : 'Dọn địch còn lại';
   renderText(byId('next-threat'), ' · ' + forecast);
   const puzzle = content.level.puzzle;
+  if (game.content.adventure) {
+    const skill = byId('keeper-skill');
+    const status = game.skillStatus();
+    const ready = seconds(game.skillReady - game.now);
+    skill.setAttribute('aria-disabled', String(Boolean(status)));
+    skill.title = status || 'Giảm 3 giây hồi thẻ';
+    renderText(byId('keeper-skill-state'), preparing ? '· Chờ' : ready ? `· ${ready}s` : status ? '· Chờ thẻ' : '· Sẵn');
+    renderText(byId('exp-remaining'), ` · Còn ${game.remainingEnemies}`);
+  }
   if (puzzle) renderText(byId('puzzle-rule'), `${game.placements}/${puzzle.maxPlacements} lượt trồng · ${puzzle.objective}`);
   if (content.level.zone) renderText(byId('terrain-status'), Array.from({ length: LANES }, (_, lane) => {
     const { fog, tide, warning } = game.terrain(lane);
@@ -842,7 +983,8 @@ function updateHud(game: Garden) {
     const lane = Math.floor(index / COLUMNS), col = index % COLUMNS;
     const plant = game.plants.find((unit) => unit.lane === lane && unit.col === col);
     const enemy = game.enemies.find((unit) => game.visible(unit) && game.targetable(unit) && unit.lane === lane && Math.abs(unit.x - col - 0.5) <= 0.5);
-    const label = `Luống ${lane + 1}, ô ${col + 1}` + (plant ? ', ' + plant.card.label : enemy ? ', ' + enemy.spec.label : ', trống');
+    const column = game.columnAt(lane, col);
+    const label = `Luống ${lane + 1}, ô ${col + 1}` + (plant ? ', ' + plant.card.label : enemy ? ', ' + enemy.spec.label : column ? `, Cột Gốm, còn ${column.hp} lần chịu đạn` : ', trống');
     if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
   });
   if (selectedTile !== null) paintPreview();
@@ -863,6 +1005,7 @@ function updateHud(game: Garden) {
 function results(game: Garden) {
   sound.setScene('off');
   const win = game.result === 'victory';
+  if (adventure && isAdventure(game.content.level.id)) { void adventureResults(game, game.content.level.id); return; }
   const duration = (game.now - game.prep) / HZ;
   const { id, title, coreHealth, puzzle, zone } = content.level;
   const stars = 1 + Number(game.core >= 2) + Number(zone ? game.zoneAction : game.bestChain >= (content.level.waterEnabled ? 3 : 2));
@@ -879,17 +1022,52 @@ function results(game: Garden) {
   const show = () => openDialog(win ? (campaignId ? stages[campaignId].beat + '!' : 'Đã giải đố!')
     : game.puzzleFailure ? 'Chưa hoàn thành' : 'Hạt Tim đã tắt', `${summary}<p>${storageMessage()}</p>
     <div class="actions">${win && campaignId ? `<button id="advance" class="primary">${next ? 'Tiếp tục · ' + campaign[next].level.title : 'Xem kết thúc'}</button>` : ''}
+    ${win && id === 'raincourt' ? adventureLink('result-exp') : ''}
     ${win && endingAvailable && next ? '<button id="original-ending" class="secondary">Xem kết thúc chương</button>' : ''}
     <button id="retry" class="${win ? 'secondary' : 'primary'}">${win ? 'Chơi lại' : 'Thử lại'}</button>
     <button id="result-nursery" class="secondary">Xưởng Ươm</button>
     <button id="result-map" class="secondary">${puzzle ? 'Giải Đố' : 'Bản đồ'}</button></div>`, () => {
     if (win && campaignId) byId('advance').onclick = () => { if (next) enterStage(next); else ending(true); };
     if (win && endingAvailable && next) byId('original-ending').onclick = () => ending(false);
+    bindAdventureLink('result-exp');
     byId('retry').onclick = () => { void start(); };
     byId('result-nursery').onclick = () => openNursery(() => { show(); byId('result-nursery').focus(); });
     byId('result-map').onclick = () => { closeDialog(); if (puzzle) puzzleMap(); else map(); };
   }, true);
   show();
+}
+
+async function adventureResults(game: Garden, id: AdventureId) {
+  const store = adventure!;
+  const win = game.result === 'victory';
+  const ticks = game.now - game.prep;
+  const { reward } = store.rooms[id];
+  const next = adventureIds[adventureIds.indexOf(id) + 1];
+  const show = (receipt: Receipt = { first: false, mission: false }) => {
+    if (garden !== game) return;
+    const rewards = receipt.first ? `<p class="exp-reward">+${reward.shards} Mảnh Mầm · +${reward.xp} XP<br>${recipeNames[reward.item]}</p>` : '';
+    openDialog(win ? (id === 'exp-burrow' ? 'Luống đã yên!' : 'Sân đã an toàn!') : 'Hạt Tim đã tắt',
+      `<p>Hạt Tim ${game.core}/${content.level.coreHealth} · ${clock(Math.round(ticks / HZ))}</p>
+        ${rewards}${receipt.mission ? '<p class="exp-reward">Giữ đủ 3 Hạt Tim · +4 Mảnh Mầm</p>' : ''}
+        ${win && !receipt.first && !receipt.error ? '<p>Đã nhận phần thưởng lần đầu.</p>' : ''}
+        ${receipt.error ? `<p role="status">${receipt.error}</p>` : ''}
+        <div class="actions">${win && next && store.unlocked(next) ? `<button id="exp-next" class="primary">Tiếp tục · ${store.rooms[next].level.title}</button>` : ''}
+          ${win && !next ? '<button id="exp-done" class="primary">Về Phiêu lưu</button>' : ''}
+          ${receipt.error ? '<button id="exp-save-retry" class="primary">Ghi lại biên nhận</button>' : ''}
+          <button id="exp-retry" class="${win ? 'secondary' : 'primary'}">${win ? 'Chơi lại' : 'Thử lại'}</button>
+          <button id="exp-result-nursery" class="secondary">Xưởng Ươm</button>
+          ${win && !next ? '' : '<button id="exp-result-map" class="secondary">Về Phiêu lưu</button>'}
+        </div>`, () => {
+        const advance = byId('exp-next');
+        if (advance && next) advance.onclick = () => enterAdventure(next);
+        const retry = byId<HTMLButtonElement>('exp-save-retry');
+        if (retry) retry.onclick = async () => { retry.disabled = true; show(await store.win(id, { ticks, core: game.core })); };
+        byId('exp-retry').onclick = () => { void start(); };
+        byId('exp-result-nursery').onclick = () => openNursery(() => { show(receipt); byId('exp-result-nursery').focus(); }, 'seals');
+        (byId('exp-done') ?? byId('exp-result-map')).onclick = adventureMap;
+      }, true);
+  };
+  show(win ? await store.win(id, { ticks, core: game.core }) : undefined);
 }
 
 function ending(expansion: boolean) {
@@ -951,7 +1129,7 @@ function ending(expansion: boolean) {
   head();
 }
 
-const cues = new Set<string>(['plant', 'fern', 'root', 'shock', 'water', 'warning', 'breach', 'victory', 'defeat', 'pod', 'valve-lock', 'bell', 'collect', 'shield-chip', 'unlock', ...moonCues]);
+const cues = new Set<string>(['plant', 'fern', 'root', 'shock', 'water', 'warning', 'breach', 'victory', 'defeat', 'pod', 'valve-lock', 'bell', 'collect', 'shield-chip', 'unlock', 'keeper-skill', ...moonCues]);
 
 function frame(timestamp: number) {
   const game = garden;
@@ -983,6 +1161,7 @@ function frame(timestamp: number) {
       for (const effect of currentEffects) {
         if (cues.has(effect.kind)) void sound.cue(effect.kind as Cue);
         if (effect.kind === 'plant' && tutorialStep === 'plant') tutorialStep = 'drop';
+        if (effect.kind === 'keeper-skill') announce.textContent = 'Nhịp Ươm đã giảm thời gian hồi thẻ.';
         if (effect.kind === 'unlock') announce.textContent = 'Lan Sét đã mở.';
         if (effect.kind === 'bell') announce.textContent = `Chuông Gốm đã dùng ở luống ${effect.lane + 1}.`;
         if (effect.kind === 'koi-surge' && game.koi?.special?.kind === 'dive') announce.textContent = 'Cá Kính sắp đổi luống.';
@@ -1028,6 +1207,11 @@ document.addEventListener('keydown', (event) => {
   const target = event.target;
   if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable]')) return;
   if (event.key.toLowerCase() === 's') { garden.queue({ kind: 'collect' }); event.preventDefault(); return; }
+  if (garden.content.adventure && event.key.toLowerCase() === 'k') {
+    if (!event.repeat) garden.queue({ kind: 'keeper-skill' });
+    event.preventDefault();
+    return;
+  }
   if (!/^[1-6]$/.test(event.key)) return;
   const card = deckOrder()[Number(event.key) - 1];
   if (card && garden.cards.has(card)) { select(card); event.preventDefault(); }
@@ -1050,6 +1234,12 @@ byId('settings').onclick = settings;
 window.addEventListener('storage', (event) => {
   if (event.key && !event.key.startsWith('midnight-greenhouse.')) return;
   save.refreshNursery();
+  adventure?.refresh();
+  if (view === 'adventure' && !guide && !dialog.open) {
+    const id = document.activeElement instanceof HTMLElement && document.activeElement.dataset.expRoom;
+    adventureMap();
+    if (id) app.querySelector<HTMLElement>(`[data-exp-room="${id}"]`)?.focus();
+  }
   if (nurseryBack && !nurseryPending) {
     const id = document.activeElement instanceof HTMLElement ? document.activeElement.id : '';
     renderNursery('', id ? '#' + id : `[data-nursery-card="${nurseryCard}"]`);
@@ -1065,11 +1255,17 @@ document.querySelector<HTMLAnchorElement>('.top-actions a')!.onclick = (event) =
 
 async function init() {
   try {
-    const [response, nurseryResponse] = await Promise.all([fetch('./content.json'), fetch('./nursery.json')]);
+    const [response, nurseryResponse, adventureResponse] = await Promise.all([
+      fetch('./content.json'), fetch('./nursery.json'), adventurePreview ? fetch('./adventure.json') : undefined,
+    ]);
     if (!response.ok || !nurseryResponse.ok) throw new Error('Content fetch: ' + response.status + '/' + nurseryResponse.status);
     campaign = await response.json() as Campaign;
     nurseryData = await nurseryResponse.json() as typeof nurseryData;
     save.configureNursery(nurseryData.nursery);
+    if (adventureResponse) {
+      if (!adventureResponse.ok) throw new Error('Adventure fetch: ' + adventureResponse.status);
+      adventure = new AdventureSave(await adventureResponse.json() as AdventureRooms);
+    }
     title();
     if (inGuide()) mountGuide();
   } catch (error) {

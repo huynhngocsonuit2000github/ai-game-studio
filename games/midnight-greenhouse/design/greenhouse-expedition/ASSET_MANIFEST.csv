@@ -1,0 +1,4 @@
+id,kind,source,scope,availability,rights_note,validation
+existing-boards,backgrounds,existing main game boards,adventure room layout reuse,existing,Confirm existing approval and preserve paths,Check route-relative assets and layouts in Pages artifact
+existing-combat,atlases and audio,existing main game motion and audio assets,approved reusable layers and sound cues,existing,Confirm existing approval and preserve attribution,Inspect original feet/anchors and audio path
+adventure-layer-art,renderer layers and procedural VFX,original implementation to be authored in Codex Cloud,8 encounter art and effects,generatable,No bundled third-party material,Inspect every unit at normal zoom and record real attack clips

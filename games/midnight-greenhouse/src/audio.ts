@@ -146,9 +146,9 @@ export class Sound {
     if (now - (this.last.get(cue) ?? -Infinity) < 90) return;
     this.last.set(cue, now);
     const generation = this.voiceGeneration;
-    const retro = cue === 'collect' || cue === 'bell' || cue === 'unlock' || cue === 'shield-chip';
+    const retro = cue === 'collect' || cue === 'bell' || cue === 'unlock' || cue === 'shield-chip' || cue === 'keeper-skill';
     const moonwater = moonCues.some((id) => id === cue);
-    const buffer = await this.load((retro ? 'retro/' : moonwater ? 'moonwater/' : '') + cue, context);
+    const buffer = await this.load((retro ? 'retro/' : moonwater ? 'moonwater/' : '') + (cue === 'keeper-skill' ? 'unlock' : cue), context);
     if (!buffer || generation !== this.voiceGeneration || this.paused || this.settings.mute) return;
     if (this.voices.size >= 8) {
       const interrupted = [...this.voices].find((voice) => (priority[voice.cue] ?? 0) < (priority[cue] ?? 0));

@@ -1,9 +1,10 @@
-import { COLUMNS, HZ, LANES, moonwaterUnits, ticks } from './content.js';
+import { isAdventureEnemy, COLUMNS, HZ, LANES, moonwaterUnits, ticks } from './content.js';
 import type { CardId, Content, EnemyId } from './content.js';
 import type { Garden, Effect } from './simulation.js';
 
 import { bodyMotion, drawPose, enemyPose, loadImage, loadMotion, plantPose } from './motion.js';
 import type { Motion, Pose } from './motion.js';
+import { drawAdventureEnemy } from './adventure-art.js';
 
 const groundGaits = new Set(['walk', 'limp', 'phaseWalk']);
 
@@ -45,6 +46,7 @@ export async function loadArena(content: Content) {
     firstUse.set(card.id, unlock ? readyAt(unlock.atSeconds - unlock.announceLeadSeconds) : 0);
   }
   for (const { atSeconds, groups } of content.level.waves) for (const group of groups) {
+    if (isAdventureEnemy(group.enemy)) continue;
     const deadline = readyAt(atSeconds + group.offsetSeconds);
     firstUse.set(group.enemy, Math.min(firstUse.get(group.enemy) ?? Infinity, deadline));
   }
@@ -52,6 +54,7 @@ export async function loadArena(content: Content) {
   let next = 0;
   let missingMotion = false;
   const loadStill = async (id: CardId | EnemyId) => {
+    if (isAdventureEnemy(id)) return;
     const still = await loadImage('./art/' + content.sprites[id].asset).catch(() => undefined);
     if (still) images.set(id, still);
   };
@@ -148,8 +151,16 @@ export class Painter {
 
   private x(tile: number) { return this.left + tile * this.tile; }
 
-  private sprite(id: CardId | EnemyId, x: number, lane: number, pose: Pose, reduced: boolean, hostile: boolean) {
+  private sprite(id: CardId | EnemyId, x: number, lane: number, pose: Pose, reduced: boolean, hostile: boolean, shell = false) {
     const context = this.ctx;
+    if (isAdventureEnemy(id)) {
+      context.save();
+      context.translate(this.x(x), this.feet[lane]);
+      const size = Math.min(this.edges[lane + 1] - this.edges[lane], this.tile * 1.4);
+      drawAdventureEnemy(context, id, pose, size, reduced, shell);
+      context.restore();
+      return;
+    }
     const sprite = this.content.sprites[id];
     const image = this.art.images.get(id);
     const frames = this.art.motion.get(id);
@@ -285,6 +296,33 @@ export class Painter {
     }
     if (['burrow-up', 'basket-hatch', 'basket-puff', 'koi-surge', 'rank-action', 'parasol-block'].includes(effect.kind) && age < .42) {
       this.sparks(x, y - 26, motion ? age / .42 : .30, 55, effect.kind === 'koi-surge' ? '#8cf2ff' : '#ffe7a0');
+    }
+    if (effect.kind === 'shell-break' || effect.kind === 'column-hit' || effect.kind === 'skill-flare') {
+      const duration = motion ? .42 : .19;
+      if (age < duration) {
+        const skill = effect.kind === 'skill-flare';
+        this.sparks(x, y - (skill ? 30 : 65), age / duration, skill ? 84 : 52, skill ? '#d3ffac' : '#ffbb7c');
+        if (motion && (effect.kind === 'shell-break' || effect.value === 0)) {
+          const progress = age / duration;
+          ctx.save();
+          ctx.globalAlpha = 1 - progress;
+          for (let i = 0; i < 7; i++) {
+            ctx.save();
+            ctx.translate(x + (i - 3) * (9 + 18 * progress),
+              y - 65 - (i % 3 + 1) * 16 * progress + 72 * progress ** 2);
+            ctx.rotate(i + progress * 4 * (i % 2 ? -1 : 1));
+            ctx.fillStyle = i % 2 ? '#edbd82' : '#a85546';
+            ctx.beginPath();
+            ctx.moveTo(-7, 5);
+            ctx.lineTo(-3, -7);
+            ctx.lineTo(8, 2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.restore();
+        }
+      }
     }
     if (effect.kind === 'warning') return;
     if (effect.kind === 'bell' && age < 1.05) {
@@ -430,6 +468,26 @@ export class Painter {
         ctx.ellipse(this.x(tile), feet - 2, 37, 11, 0, 0, Math.PI * 2);
         ctx.stroke();
       };
+      for (const column of game.columns) {
+        if (column.lane !== lane || column.hp <= 0) continue;
+        const x = this.x(column.col + .5);
+        const y = this.feet[lane];
+        ctx.fillStyle = '#363049';
+        ctx.fillRect(x - 19, y - 82, 38, 87);
+        ctx.fillStyle = '#916389';
+        ctx.fillRect(x - 13, y - 78, 26, 78);
+        ctx.fillStyle = '#e8af9d';
+        ctx.fillRect(x - 25, y - 88, 50, 12);
+        ctx.fillStyle = '#fae5af';
+        for (let i = 0; i < column.hp; i++) ctx.fillRect(x - 11 + i * 6, y - 18, 4, 6);
+        this.line([[x - 12, y - 66], [x - 1, y - 50], [x - 8, y - 33]], '#5d466c', 3);
+      }
+      if (this.content.adventure) for (const enemy of game.enemies) {
+        if (enemy.lane !== lane || enemy.special?.kind !== 'drill') continue;
+        marker(enemy.x, '#ffe3a0');
+        marker(enemy.special.x, '#b6f9e9');
+        this.line([[this.x(enemy.special.x), this.feet[lane] + 9], [this.x(enemy.x), this.feet[lane] + 9]], '#c0f8db', 3);
+      }
       if (this.content.level.zone) for (const enemy of game.enemies) {
         const special = enemy.special;
         if (enemy.lane === lane && enemy.egg) {
@@ -482,7 +540,7 @@ export class Painter {
       const units = [
         ...game.plants.filter((unit) => unit.lane === lane).map((unit) => ({
           id: unit.card.id, x: unit.x, pose: plantPose(unit, game), ratio: unit.hp / unit.card.hp, hostile: false,
-          held: false, arming: unit.card.id === 'pod', hidden: false, buffed: false, phaseTwo: false,
+          shell: false, held: false, arming: unit.card.id === 'pod', hidden: false, buffed: false, phaseTwo: false,
         })),
         ...game.enemies.filter((unit) => unit.lane === lane).map((unit) => ({
           id: unit.spec.id,
@@ -491,7 +549,7 @@ export class Painter {
             + (unit.special?.kind === 'tunnel' ? (unit.special.x - unit.x) * Math.min(1,
               (game.now - unit.special.start) / (unit.special.end - unit.special.start)) : 0),
           pose: enemyPose(unit, game),
-          ratio: unit.hp / unit.spec.hp, hostile: true, arming: false,
+          shell: (unit.armor ?? 0) > 0, ratio: (unit.hp + (unit.armor ?? 0)) / (unit.spec.hp + (unit.spec.armor ?? 0)), hostile: true, arming: false,
           held: unit.rootedUntil > game.now || unit.stunnedUntil > game.now,
           hidden: !game.visible(unit) && unit.special?.kind !== 'tunnel' && unit.special?.kind !== 'dive',
           buffed: (unit.buffUntil ?? 0) > game.now, phaseTwo: unit.spec.id === 'glass-koi' && unit.phaseAt !== undefined,
@@ -516,7 +574,7 @@ export class Painter {
         if (unit.hidden) {
           ctx.globalAlpha = .20;
         } else if (unit.phaseTwo) ctx.filter = 'saturate(1.6) hue-rotate(31deg)';
-        this.sprite(unit.id, unit.x, lane, pose, reduced, unit.hostile);
+        this.sprite(unit.id, unit.x, lane, pose, reduced, unit.hostile, unit.shell);
         if (tinted) ctx.restore();
         const x = this.x(unit.x), y = this.feet[lane];
         if (unit.hidden) {
@@ -547,7 +605,8 @@ export class Painter {
       const trail = motion ? Math.min(3, Math.floor(elapsed / 1.6)) : 0;
       for (let step = trail; step >= 0; step--) {
         const t = Math.min(1, (elapsed - step * 1.6) / lifetime);
-        const x = this.x(shot.from + (shot.target.x - shot.from) * t);
+        const destination = shot.cover && shot.cover.hp > 0 ? shot.cover.col + .5 : shot.target.x;
+        const x = this.x(shot.from + (destination - shot.from) * t);
         const y = this.feet[shot.target.lane] - 66 - Math.sin(t * Math.PI) * 61;
         ctx.fillStyle = step === 0 ? '#e9ffb8' : shot.rank === 3 ? '#ffc75d' : '#e7ff8c85';
         ctx.beginPath();
