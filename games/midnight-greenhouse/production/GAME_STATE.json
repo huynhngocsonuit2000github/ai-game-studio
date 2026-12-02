@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "gameId": "midnight-greenhouse",
-  "baselineCommit": "e9d6a1f4163eb1c0e74bd6eebc9fdc3d51b127d6",
+  "baselineCommit": "602ded5af434a36a9f36fa49f2e56d1552ed1a5a",
   "records": [
     {
       "id": "raincourt",
@@ -628,20 +628,65 @@
       "kind": "feature",
       "intendedBehavior": "Enter two Keeper-led adventure rooms after Sân Mưa, choose a six-card deck and earn first-clear and mastery rewards.",
       "implementation": "implemented",
-      "publicAvailability": "private",
+      "publicAvailability": "public",
       "acceptance": "pending",
       "evidence": [
         "design/greenhouse-expedition/FEATURE.md",
         "src/adventure-save.ts",
         "tests/adventure.test.mjs",
-        "reports/QA_REPORT.md#gh-adventure-01-adv-10-candidate"
+        "reports/QA_REPORT.md#gh-adventure-01-adv-10-candidate",
+        "production/DECISIONS.md#gh-d09--e01e02-public-pages-preview",
+        "reports/QA_REPORT.md#gh-adventure-01-public-pages-preview"
       ],
       "acceptanceEvidence": [],
       "artifactCheck": {
-        "target": "private-fixture",
+        "target": "assembled-pages",
         "result": "PASS",
         "evidence": [
-          "reports/QA_REPORT.md#gh-adventure-01-adv-10-candidate"
+          "reports/QA_REPORT.md#gh-adventure-01-public-pages-preview",
+          "tests/pages.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "exp-courtyard",
+      "kind": "level",
+      "intendedBehavior": "Clear Sân Gạch Nứt, break Cột Gốm and earn the Dương Xỉ recipe.",
+      "implementation": "implemented",
+      "publicAvailability": "public",
+      "acceptance": "pending",
+      "evidence": [
+        "production/DECISIONS.md#gh-d09--e01e02-public-pages-preview",
+        "design/greenhouse-expedition/CONTENT.json",
+        "tests/adventure-playtest.mjs"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-adventure-01-public-pages-preview"
+        ]
+      }
+    },
+    {
+      "id": "exp-burrow",
+      "kind": "level",
+      "intendedBehavior": "Clear Luống Bị Khoan, counter Bọ Mũi Khoan, and earn the Nụ Gương recipe.",
+      "implementation": "implemented",
+      "publicAvailability": "public",
+      "acceptance": "pending",
+      "evidence": [
+        "production/DECISIONS.md#gh-d09--e01e02-public-pages-preview",
+        "design/greenhouse-expedition/CONTENT.json",
+        "tests/adventure-playtest.mjs"
+      ],
+      "acceptanceEvidence": [],
+      "artifactCheck": {
+        "target": "assembled-pages",
+        "result": "PASS",
+        "evidence": [
+          "reports/QA_REPORT.md#gh-adventure-01-public-pages-preview"
         ]
       }
     }
@@ -651,7 +696,7 @@
     "reports/RETRO_QA.md",
     "The total-runtime target is 15 MiB. The Moonwater baseline already exceeded it.",
     "GH-GRAPH-02 awaits Producer playtest and live advanced gameplay verification after merge.",
-    "GH-ADVENTURE-01 technical G2 passed for the private E01–E02 slice. Producer G2 and publication decisions remain pending."
+    "E01–E02 public preview packaging passed. Live gameplay after merge, Producer G2 for ADV-20 and final G4 are pending."
   ],
   "save": {
     "schema": "midnight-greenhouse.retro.progress",
@@ -675,30 +720,31 @@
     "evidence": [
       "production/DECISIONS.md",
       "production/ASSET_MANIFEST.csv",
-      "design/expansion-moonwater/ASSET_MANIFEST.csv"
+      "design/expansion-moonwater/ASSET_MANIFEST.csv",
+      "production/DECISIONS.md#gh-d09--e01e02-public-pages-preview"
     ]
   },
   "deployment": {
-    "deployedCommit": "e9d6a1f4163eb1c0e74bd6eebc9fdc3d51b127d6",
+    "deployedCommit": "602ded5af434a36a9f36fa49f2e56d1552ed1a5a",
     "url": "https://huynhngocsonuit2000github.github.io/ai-game-studio/games/midnight-greenhouse/index.html",
-    "observedAt": "2026-11-30T10:36:58.000Z",
+    "observedAt": "2026-12-02T13:49:28.000Z",
     "checks": {
       "revision": {
         "result": "PASS",
         "evidence": [
-          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46400187309/job/141789296746"
+          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46893860322/job/143510964349"
         ]
       },
       "http": {
         "result": "PASS",
         "evidence": [
-          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46400187309/job/141789296746"
+          "https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46893860322/job/143510964349"
         ]
       },
       "gameplay": {
         "result": "BLOCKED",
         "evidence": [
-          "reports/QA_REPORT.md#gh-adventure-01"
+          "reports/QA_REPORT.md#gh-adventure-01-public-pages-preview"
         ]
       }
     }

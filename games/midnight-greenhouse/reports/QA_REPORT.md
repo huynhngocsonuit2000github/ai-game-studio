@@ -337,3 +337,16 @@ node games/midnight-greenhouse/tests/playtest-artifact.mjs \
 ```
 
 The extracted ZIP includes HTTP launch instructions. The [normal-speed runner](../tests/adventure-playtest.mjs) drives the private Pages artifact and takes about seven minutes. It begins from a valid imported-style Sân Mưa record and wins both adventure rooms through ordinary controls. Its `--smoke` switch checks touch, pause, keyboard and reduced motion. The preview flag is for the Producer build. Canonical Pages uses the default build flags.
+
+### GH-ADVENTURE-01 public Pages preview
+
+Trusted main is `602ded5af434a36a9f36fa49f2e56d1552ed1a5a`, the merge of PR #45. The GitHub deploy job verified its Pages marker and HTTP routes. The deployed configuration builds without the old opt-in flag. Rebuilding that revision confirmed why Phiêu lưu was absent. The entry lacked the feature marker and the build omitted `adventure.json`. [GH-D09](../production/DECISIONS.md#gh-d09--e01e02-public-pages-preview) authorizes E01–E02 in the public development preview.
+
+| Requirement | Result | Evidence |
+| --- | --- | --- |
+| Canonical packaging | PASS | Built and verified the assembled Pages artifact under production defaults from the scoped publication change. The game entry loads exactly `exp-courtyard` and `exp-burrow`. The packaged review ZIP contains the same campaign and adventure data served over HTTP. |
+| E01 and E02 gameplay | PASS | The entire assembled game tree matches the normal-speed ADV-10 test artifact at `1947b535731da491581fa00e8c476afada2c6bca` by bytes, including both room configurations, renderer, assets and save logic. Its sorted per-file SHA-256 listing hashes to `027109c6e76b76206768ab0bab788ec108168fdd2ee8c399cb99f99cdbe73fa0`. [Full ADV-10 route and receipts](#gh-adventure-01-adv-10-candidate) |
+| Pages entry and compatibility | PASS | The Chromium packaging test loaded the two-room artifact under `/ai-game-studio/` with zero HTTP or browser errors. A fresh profile shows the Sân Mưa lock hint. A valid legacy win opens Phiêu lưu from Bản đồ, retains nine original campaign entries, keeps E02 locked until E01 and launches E01 with six cards and 54 enemies. [Pages regression test](../tests/pages.spec.ts) |
+| Live Phiêu lưu verification | NOT_RUN | The publication candidate awaits manual merge. GitHub Actions verified the preceding main revision at 20:49 ICT on 2 December 2026. Direct live access from Cloud returned a proxy error. [Previous deployment](https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46893860322/job/143510964349) |
+
+Rollback is a scoped revert of this PR followed by the normal Pages verification. The existing game route and save format remain compatible. The adventure key is separate and retains its progress across a rollback.

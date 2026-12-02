@@ -472,10 +472,38 @@ test('chapter prep retains six distinct slots and a loan stays rank one until un
 });
 
 
+test('the public Pages build opens the two approved adventure rooms after Sân Mưa', async ({ page }) => {
+  const errors = clientErrors(page);
+  const loaded = page.waitForResponse((response) => response.url().endsWith('/midnight-greenhouse/adventure.json'));
+  await page.goto(game);
+  const adventure = await loaded;
+  expect(adventure.ok()).toBe(true);
+  expect(Object.keys(await adventure.json())).toEqual(['exp-courtyard', 'exp-burrow']);
+  await expect(page.locator('#title-exp')).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.locator('#title-exp-lock')).toHaveText('Hoàn thành Sân Mưa để mở.');
+
+  await page.evaluate(() => localStorage.setItem('midnight-greenhouse.progress.v1', JSON.stringify({
+    version: 1, raincourt: { stars: 2, fastest: 280 },
+  })));
+  await page.reload();
+  await page.locator('#choose-stage').click();
+  await expect(page.locator('.stage-list .stage')).toHaveCount(9);
+  await page.locator('#map-exp').click();
+  await expect(page.getByRole('heading', { name: 'Biên Niên Nhà Kính' })).toBeVisible();
+  await expect(page.locator('.stage')).toHaveCount(2);
+  await expect(page.locator('[data-exp-room=exp-burrow]')).toHaveCount(0);
+  await page.locator('[data-exp-room=exp-courtyard]').click();
+  await expect(page.locator('#deck-count')).toHaveText('6/6');
+  await page.locator('#start-deck').click();
+  await expect(page.locator('[data-arena=exp-courtyard]')).toBeVisible();
+  await expect(page.locator('#exp-remaining')).toContainText('54');
+  expect(errors).toEqual([]);
+});
+
 test('packages the exact tested Pages build as a playable review ZIP', async ({ request }, testInfo) => {
   const studio = fileURLToPath(new URL('../../..', import.meta.url));
   const assembled = resolve(studio, 'deployment/dist/games/midnight-greenhouse');
-  const bundle = testInfo.outputPath('midnight-greenhouse-graph-shots.zip');
+  const bundle = testInfo.outputPath('midnight-greenhouse-pages.zip');
   const event = process.env.GITHUB_EVENT_PATH;
   execFileSync(process.execPath, [
     fileURLToPath(new URL('playtest-artifact.mjs', import.meta.url)), assembled, bundle,
@@ -487,4 +515,8 @@ test('packages the exact tested Pages build as a playable review ZIP', async ({ 
   const served = await request.get(game.replace('index.html', 'content.json'));
   expect(served.ok()).toBe(true);
   expect(await served.text()).toBe(contents);
+  const adventure = execFileSync('unzip', ['-p', bundle, 'games/midnight-greenhouse/adventure.json'], { encoding: 'utf8' });
+  const shipped = await request.get(game.replace('index.html', 'adventure.json'));
+  expect(shipped.ok()).toBe(true);
+  expect(await shipped.text()).toBe(adventure);
 });

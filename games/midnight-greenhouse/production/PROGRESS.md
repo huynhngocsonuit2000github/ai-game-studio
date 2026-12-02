@@ -125,3 +125,11 @@ ADV-10 ships the E01–E02 slice in the private build. After Sân Mưa, the play
 The technical G2 candidate is `1947b535731da491581fa00e8c476afada2c6bca`. The privately assembled game tree and the independent rebuild of that commit match byte for byte. The production build omits the adventure entry and room data. [Technical G2 evidence](../reports/QA_REPORT.md#gh-adventure-01-adv-10-candidate) · [Draft PR #45](https://github.com/huynhngocsonuit2000github/ai-game-studio/pull/45)
 
 Technical G2 passed for this slice. Producer G2 playtest and acceptance of that exact runtime are pending. Continue ADV-20 on `midnight-greenhouse/greenhouse-expedition` and PR #45 after the recorded decision. ADV-30, G4, manual merge and post-merge live smoke keep their original prerequisites.
+
+## GH-ADVENTURE-01 · Public Pages preview
+
+PR #45 merged at `602ded5af434a36a9f36fa49f2e56d1552ed1a5a`. GitHub Actions verified that revision and the HTTP routes on Pages at 20:49 ICT on 2 December 2026. The normal build omitted the preview marker and room data, so it omitted the Phiêu lưu entry. [Baseline deployment](https://github.com/huynhngocsonuit2000github/ai-game-studio/actions/runs/46893860322/job/143510964349)
+
+Under [GH-D09](DECISIONS.md#gh-d09--e01e02-public-pages-preview), the production build now includes the two-room adventure. The assembled game matches the previously verified ADV-10 build at `1947b535731da491581fa00e8c476afada2c6bca` byte for byte. The public build test verifies the Sân Mưa unlock, E01 entry and exact two-room roster under `/ai-game-studio/`. [Packaging QA](../reports/QA_REPORT.md#gh-adventure-01-public-pages-preview)
+
+After manual merge, compare the Pages marker to the new merge commit. Enter the existing game route and verify the Phiêu lưu lock hint on a fresh profile and the two-room map after a Sân Mưa win. Record gameplay independently from the HTTP and revision smoke. Producer G2 for ADV-20 and final G4 release are pending.
